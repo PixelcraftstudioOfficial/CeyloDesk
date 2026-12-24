@@ -1,541 +1,827 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Gigs — CeyloDesk</title>
-    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-<link rel="apple-touch-icon" href="favicon.jpg" />
-<meta property="og:image" content="logo.png" />
-    <link rel="icon" type="image/png" href="Favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Services — ceylodesk.</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-2: #161F33;
+      --border: #1F2937;
+      --border-light: #334155;
+      --accent: #00D084;
+      --accent-hover: #00b372;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --gold: #F59E0B;
+      --danger: #EF4444;
+    }
 
-    <style>
-        :root {
-            --bg: #0B0F19;
-            --bg-elevated: #111827;
-            --card: rgba(255, 255, 255, 0.035);
-            --border: rgba(255, 255, 255, 0.09);
-            --border-accent: rgba(0, 208, 132, 0.4);
-            --emerald: #00D084;
-            --emerald-dark: #00b372;
-            --emerald-soft: rgba(0, 208, 132, 0.12);
-            --text: #F8FAFC;
-            --muted: #94A3B8;
-            --gold: #F59E0B;
-            --radius: 16px;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            min-height: 100vh;
-            position: relative;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 48px 48px;
-            pointer-events: none;
-            z-index: -1;
-        }
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand .c-green { color: var(--accent); }
+    .brand .c-white { color: var(--text); }
 
-        h1, h2, h3, h4, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
-        a { color: inherit; text-decoration: none; }
+    .nav-search {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 4px 6px 4px 14px;
+      gap: 8px;
+    }
+    .nav-search:focus-within { border-color: var(--accent); }
+    .nav-search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 0;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 820px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-search { order: 3; max-width: 100%; width: 100%; }
+    }
 
-        /* Navbar */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 5%;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-        .wordmark {
-            font-size: 1.7rem;
-            font-weight: 800;
-            letter-spacing: -0.055em;
-            line-height: 1;
-        }
-        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
-        .wordmark .desk { color: #FFF; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #062118; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            list-style: none;
-        }
-        .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 500; transition: 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .curr-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 2px;
+    }
+    .curr-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .curr-btn.active {
+      background: var(--accent);
+      color: #062118;
+    }
 
-        .currency-toggle {
-            display: inline-flex;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 3px;
-            gap: 2px;
-        }
-        .currency-toggle button {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 5px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .currency-toggle button.active { background: var(--emerald); color: #052016; }
+    /* Main Layout */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: 0.2s;
-        }
-        .btn-primary { background: var(--emerald); color: #052016; }
-        .btn-primary:hover { background: var(--emerald-dark); }
-        .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
-        .btn-outline:hover { border-color: var(--border-accent); }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .page-head h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .page-sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
 
-        .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
-        .menu-toggle span { width: 25px; height: 2px; background: var(--text); }
-        @media (max-width: 900px) {
-            .menu-toggle { display: flex; }
-            .nav-links {
-                position: absolute; top: 100%; left: 0; width: 100%;
-                flex-direction: column; background: rgba(11,15,25,0.98);
-                border-bottom: 1px solid var(--border);
-                max-height: 0; overflow: hidden; padding: 0 5%; gap: 14px;
-                transition: max-height 0.3s ease, padding 0.3s ease;
-            }
-            .nav-links.open { max-height: 460px; padding: 20px 5% 26px; }
-        }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .sort-select:focus { border-color: var(--accent); }
 
-        main {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 112px 5% 80px;
-        }
+    /* Dynamic Category Pills */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .cat-pill.active {
+      background: rgba(0, 208, 132, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
 
-        .page-top {
-            margin-bottom: 28px;
-        }
-        .page-top h1 {
-            font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-        .page-top h1 span { color: var(--emerald); }
-        .page-top p { color: var(--muted); font-size: 0.96rem; }
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
 
-        /* Controls Bar */
-        .controls-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 18px;
-            align-items: center;
-        }
-        .search-wrap {
-            flex: 1;
-            min-width: 240px;
-            display: flex;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 4px 6px 4px 14px;
-        }
-        .search-wrap:focus-within { border-color: var(--emerald); }
-        .search-wrap input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text);
-            font-size: 0.94rem;
-            outline: none;
-            min-width: 0;
-            padding: 8px 0;
-        }
-        .search-wrap button {
-            background: var(--emerald);
-            color: #052016;
-            border: none;
-            border-radius: 8px;
-            padding: 8px 16px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
+    /* Gig Grid */
+    .gig-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 1180px) { .gig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .gig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .gig-grid { grid-template-columns: 1fr; } }
 
-        select.sort-select {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 0.9rem;
-            outline: none;
-            cursor: pointer;
-        }
+    .gig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+    .gig-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 208, 132, 0.5);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .gig-card.promoted {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
 
-        /* Category Chips */
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 26px;
-        }
-        .chip {
-            padding: 7px 15px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: rgba(255,255,255,0.03);
-            color: var(--muted);
-            font-size: 0.84rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .chip:hover { color: var(--text); border-color: var(--border-accent); }
-        .chip.active {
-            background: var(--emerald-soft);
-            border-color: var(--emerald);
-            color: var(--emerald);
-            font-weight: 600;
-        }
+    .gig-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .gig-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .gig-card:hover .gig-thumb { transform: scale(1.04); }
 
-        .results-meta {
-            font-size: 0.86rem;
-            color: var(--muted);
-            margin-bottom: 18px;
-        }
+    .promoted-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0B0F19;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
 
-        /* Gigs Grid */
-        .gigs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-            gap: 22px;
-        }
-        .gig-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: 0.22s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .gig-card:hover {
-            border-color: var(--border-accent);
-            transform: translateY(-4px);
-        }
-        .gig-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            background: #111827;
-            overflow: hidden;
-        }
-        .gig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .gig-body { padding: 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-        .gig-seller { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
-        .verified-badge { color: var(--emerald); font-weight: 600; font-size: 0.74rem; }
-        .gig-title { font-size: 0.96rem; font-weight: 600; color: var(--text); line-height: 1.4; }
-        .gig-cat { font-size: 0.72rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; }
-        .gig-footer {
-            margin-top: auto;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-        }
-        .rating { color: var(--gold); font-weight: 600; }
-        .price strong { color: var(--text); font-size: 1rem; }
+    .save-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(6px);
+      color: #F8FAFC;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .save-btn:hover { transform: scale(1.08); }
+    .save-btn.saved {
+      color: #FB7185;
+      border-color: rgba(251, 113, 133, 0.6);
+      background: rgba(11, 15, 25, 0.88);
+    }
 
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 60px 24px;
-            background: var(--card);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius);
-        }
-        .empty-state h3 { font-size: 1.25rem; margin-bottom: 8px; }
-        .empty-state p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    .gig-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .gig-designer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .designer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #E2E8F0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .avatar-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 208, 132, 0.18);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
 
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 5%;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.82rem;
-        }
-    </style>
+    .gig-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.52em;
+    }
+
+    .gig-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+    .rating-pill {
+      color: var(--gold);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .gig-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .price-label { color: var(--muted); font-size: 0.72rem; }
+    .price-val { color: var(--accent); font-weight: 800; font-size: 0.98rem; }
+
+    /* Empty / Skeleton */
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-light);
+      border-radius: 16px;
+    }
+    .empty-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .empty-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 14px;
+      height: 295px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--accent); margin: 0 8px; }
+  </style>
 </head>
 <body>
 
-    <header class="navbar">
-        <a href="index.html" class="wordmark">
-            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
-        </a>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="c-green">ceylo</span><span class="c-white">desk</span><span class="c-green">.</span>
+      </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-        </button>
+      <form class="nav-search" id="searchForm">
+        <input type="text" id="searchInput" placeholder="Search logos, social media posts, UI/UX, video editing..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="explore.html" class="active">Explore Gigs</a></li>
-            <li><a href="designer-apply.html">Become a Designer</a></li>
-            <li>
-                <div class="currency-toggle">
-                    <button type="button" id="curUSD" onclick="setCurrency('USD')">USD</button>
-                    <button type="button" id="curLKR" onclick="setCurrency('LKR')">LKR</button>
-                </div>
-            </li>
-            <li id="navSignIn"><a href="auth.html" class="btn btn-outline">Sign In</a></li>
-            <li id="navDash" style="display:none;"><a href="client-dashboard.html" class="btn btn-primary" id="dashLink">Dashboard</a></li>
-        </ul>
-    </header>
-
-    <main>
-        <div class="page-top">
-            <h1>Explore <span>Creative Talent</span></h1>
-            <p>Browse verified Sri Lankan designers, video editors, UI/UX specialists, and developers.</p>
+      <div class="nav-right">
+        <div class="curr-toggle" aria-label="Currency toggle">
+          <button type="button" class="curr-btn" data-curr="LKR">LKR</button>
+          <button type="button" class="curr-btn" data-curr="USD">USD</button>
         </div>
+        <a href="auth.html" class="btn btn-ghost btn-sm" id="navAuthBtn">Sign In</a>
+        <a href="designer-apply.html" class="btn btn-primary btn-sm" id="navCtaBtn">Become a Designer</a>
+      </div>
+    </div>
+  </nav>
 
-        <div class="controls-bar">
-            <form class="search-wrap" id="searchForm">
-                <input type="text" id="searchInput" placeholder="Search logo, video editing, UI/UX, flyer...">
-                <button type="submit">Search</button>
-            </form>
-            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
-                <option value="newest">Sort: Newest</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-            </select>
-        </div>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Explore Verified Designers</h1>
+        <p class="page-sub">Hire top Sri Lankan creative talent with escrow protection & 24-hour fast designer payouts.</p>
+      </div>
+      <div class="controls-row">
+        <select class="sort-select" id="sortSelect" aria-label="Sort gigs">
+          <option value="recommended">Sort: Recommended</option>
+          <option value="rating">Highest Rated</option>
+          <option value="orders">Most Completed Orders</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
 
-        <div class="chips" id="categoryChips">
-            <button type="button" class="chip active" data-cat="all" onclick="selectCategory('all')">All Services</button>
-            <button type="button" class="chip" data-cat="logo-branding" onclick="selectCategory('logo-branding')">Logo & Branding</button>
-            <button type="button" class="chip" data-cat="social-media" onclick="selectCategory('social-media')">Social Media</button>
-            <button type="button" class="chip" data-cat="video-editing" onclick="selectCategory('video-editing')">Video & Reels</button>
-            <button type="button" class="chip" data-cat="ui-ux" onclick="selectCategory('ui-ux')">UI/UX Design</button>
-            <button type="button" class="chip" data-cat="web-dev" onclick="selectCategory('web-dev')">Web & Systems</button>
-            <button type="button" class="chip" data-cat="ai-automation" onclick="selectCategory('ai-automation')">AI & Automation</button>
-        </div>
+    <!-- Live synced categories from site_settings/categories -->
+    <div class="cat-bar" id="catBar">
+      <button type="button" class="cat-pill active" data-cat="All">All Services</button>
+    </div>
 
-        <div class="results-meta" id="resultsMeta">Loading gigs...</div>
+    <div class="results-meta">
+      <span id="resultsCount">Loading services...</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn" style="display:none;">Clear Filters</button>
+    </div>
 
-        <div class="gigs-grid" id="gigsGrid"></div>
-    </main>
+    <section class="gig-grid" id="gigGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </section>
+  </main>
 
-    <footer>
-        &copy; 2026 CeyloDesk (ceylodesk.com) — Escrow-protected Sri Lankan creative marketplace.
-    </footer>
+  <footer>
+    <span>© 2026 ceylodesk. • Sri Lanka's Escrow-Protected Design Marketplace</span>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Help & Dispute</a>
+  </footer>
 
-    <script>
-        document.getElementById('menuToggle').addEventListener('click', () => {
-            document.getElementById('navLinks').classList.toggle('open');
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, query, where, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+      authDomain: "ceylodesk.firebaseapp.com",
+      projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app",
+      messagingSenderId: "668943767347",
+      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+      measurementId: "G-3KVGMPNH0W"
+    };
+
+    const DEFAULT_CATEGORIES = [
+      "Logo & Branding",
+      "Social Media Design",
+      "UI/UX Design",
+      "Video Editing",
+      "Flyers & Posters",
+      "Packaging Design",
+      "Photo Editing",
+      "Motion Graphics"
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(window.location.search);
+
+    let allGigs = [];
+    let categories = [...DEFAULT_CATEGORIES];
+    let activeCategory = params.get("cat") || "All";
+    let searchTerm = (params.get("q") || "").trim();
+    let sortMode = "recommended";
+    let currency = localStorage.getItem("cd_currency") || "LKR";
+    let savedGigs = JSON.parse(localStorage.getItem("cd_saved_gigs") || "[]");
+
+    if (searchTerm) $("searchInput").value = searchTerm;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function updateCurrencyButtons() {
+      document.querySelectorAll(".curr-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.curr === currency);
+      });
+    }
+
+    document.querySelectorAll(".curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currency = btn.dataset.curr;
+        localStorage.setItem("cd_currency", currency);
+        updateCurrencyButtons();
+        renderGigs();
+      });
+    });
+    updateCurrencyButtons();
+
+    function getStartingPrice(g) {
+      if (currency === "USD") {
+        const u = Number(g.basicPriceUsd ?? g.priceUsd ?? g.startingPriceUsd ?? 0);
+        if (u > 0) return u;
+        const l = Number(g.basicPriceLkr ?? g.priceLkr ?? g.startingPriceLkr ?? g.price ?? 0);
+        return l > 0 ? Math.max(5, Math.round(l / 300)) : 0;
+      }
+      const l = Number(g.basicPriceLkr ?? g.priceLkr ?? g.startingPriceLkr ?? g.price ?? 0);
+      if (l > 0) return l;
+      const u = Number(g.basicPriceUsd ?? g.priceUsd ?? g.startingPriceUsd ?? 0);
+      return u > 0 ? Math.round(u * 300) : 0;
+    }
+
+    function formatPrice(amount) {
+      if (currency === "USD") return `$${Number(amount).toLocaleString("en-US")}`;
+      return `Rs. ${Math.round(Number(amount)).toLocaleString("en-US")}`;
+    }
+
+    // Exact same smart ranking formula as index.html
+    function isPromotedActive(g) {
+      if (!g.isPromoted) return false;
+      if (!g.promotedUntil) return true;
+      const untilMs = g.promotedUntil.toMillis
+        ? g.promotedUntil.toMillis()
+        : new Date(g.promotedUntil).getTime();
+      return !Number.isNaN(untilMs) && untilMs > Date.now();
+    }
+
+    function getGigRankScore(g) {
+      const promotedScore = isPromotedActive(g) ? (10000 + Number(g.boostPriority || 0)) : 0;
+      const completedOrders = Number(g.completedOrders || 0);
+      const rating = Number(g.rating || 0);
+      const reviewCount = Number(g.reviewCount || 0);
+      return promotedScore + (completedOrders * 10) + (rating * 4) + (reviewCount * 2);
+    }
+
+    function getCreatedMs(g) {
+      if (!g.createdAt) return 0;
+      if (g.createdAt.toMillis) return g.createdAt.toMillis();
+      const t = new Date(g.createdAt).getTime();
+      return Number.isNaN(t) ? 0 : t;
+    }
+
+    function renderCategories() {
+      const bar = $("catBar");
+      const allList = ["All", ...categories];
+      bar.innerHTML = allList.map((cat) => {
+        const label = cat === "All" ? "All Services" : cat;
+        const isActive = activeCategory.toLowerCase() === cat.toLowerCase();
+        return `<button type="button" class="cat-pill ${isActive ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+      }).join("");
+
+      bar.querySelectorAll(".cat-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.dataset.cat;
+          renderCategories();
+          renderGigs();
+          syncUrl();
         });
+      });
+    }
 
-        window.currentCurrency = localStorage.getItem('cd_currency') || 'USD';
-        function syncCurrency() {
-            document.getElementById('curUSD').classList.toggle('active', window.currentCurrency === 'USD');
-            document.getElementById('curLKR').classList.toggle('active', window.currentCurrency === 'LKR');
+    function syncUrl() {
+      const u = new URL(window.location.href);
+      if (activeCategory && activeCategory !== "All") u.searchParams.set("cat", activeCategory);
+      else u.searchParams.delete("cat");
+      if (searchTerm) u.searchParams.set("q", searchTerm);
+      else u.searchParams.delete("q");
+      window.history.replaceState({}, "", u.toString());
+    }
+
+    function toggleSaveGig(gigId, btn) {
+      const idx = savedGigs.indexOf(gigId);
+      if (idx >= 0) {
+        savedGigs.splice(idx, 1);
+        btn.classList.remove("saved");
+        btn.textContent = "♡";
+      } else {
+        savedGigs.push(gigId);
+        btn.classList.add("saved");
+        btn.textContent = "♥";
+      }
+      localStorage.setItem("cd_saved_gigs", JSON.stringify(savedGigs));
+    }
+
+    function renderGigs() {
+      const grid = $("gigGrid");
+      const q = searchTerm.toLowerCase();
+
+      let filtered = allGigs.filter((g) => {
+        if (g.status && g.status !== "active") return false;
+        if (activeCategory !== "All" && String(g.category || "").toLowerCase() !== activeCategory.toLowerCase()) {
+          return false;
         }
-        window.setCurrency = function(cur) {
-            window.currentCurrency = cur;
-            localStorage.setItem('cd_currency', cur);
-            syncCurrency();
-            if (window.applyFilters) window.applyFilters();
-        };
-        syncCurrency();
-
-        const params = new URLSearchParams(window.location.search);
-        window.activeCategory = params.get('cat') || 'all';
-        const initialQuery = params.get('q') || '';
-        document.getElementById('searchInput').value = initialQuery;
-
-        function syncCategoryChips() {
-            document.querySelectorAll('#categoryChips .chip').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.cat === window.activeCategory);
-            });
+        if (q) {
+          const hay = [
+            g.title,
+            g.description,
+            g.category,
+            g.designerName,
+            Array.isArray(g.tags) ? g.tags.join(" ") : (g.tags || "")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-        syncCategoryChips();
+        return true;
+      });
 
-        window.selectCategory = function(cat) {
-            window.activeCategory = cat;
-            syncCategoryChips();
-            if (window.applyFilters) window.applyFilters();
-        };
+      // Sort
+      filtered.sort((a, b) => {
+        if (sortMode === "rating") return Number(b.rating || 0) - Number(a.rating || 0) || Number(b.reviewCount || 0) - Number(a.reviewCount || 0);
+        if (sortMode === "orders") return Number(b.completedOrders || 0) - Number(a.completedOrders || 0);
+        if (sortMode === "price_asc") return getStartingPrice(a) - getStartingPrice(b);
+        if (sortMode === "price_desc") return getStartingPrice(b) - getStartingPrice(a);
+        if (sortMode === "newest") return getCreatedMs(b) - getCreatedMs(a);
+        // Default: Smart Ranking Formula synced with index.html
+        return getGigRankScore(b) - getGigRankScore(a) || getCreatedMs(b) - getCreatedMs(a);
+      });
 
-        document.getElementById('searchForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (window.applyFilters) window.applyFilters();
+      const hasFilters = activeCategory !== "All" || Boolean(searchTerm);
+      $("resetFiltersBtn").style.display = hasFilters ? "inline-flex" : "none";
+      $("resultsCount").textContent = `${filtered.length} service${filtered.length === 1 ? "" : "s"} found${activeCategory !== "All" ? ` in ${activeCategory}` : ""}${searchTerm ? ` for "${searchTerm}"` : ""}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <h3>No services found</h3>
+            <p>Try a different keyword or switch back to All Services.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">Show All Services</button>
+          </div>
+        `;
+        $("emptyResetBtn")?.addEventListener("click", resetFilters);
+        return;
+      }
+
+      grid.innerHTML = filtered.map((g) => {
+        const promoted = isPromotedActive(g);
+        const isSaved = savedGigs.includes(g.id);
+        const cover = g.coverUrl || g.imageUrl || "logo.png";
+        const designerName = g.designerName || "Verified Designer";
+        const initial = designerName.charAt(0).toUpperCase();
+        const rating = Number(g.rating || 0);
+        const reviewCount = Number(g.reviewCount || 0);
+        const completed = Number(g.completedOrders || 0);
+        const price = getStartingPrice(g);
+
+        return `
+          <article class="gig-card ${promoted ? "promoted" : ""}">
+            <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-thumb-wrap">
+              <img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title)}" class="gig-thumb" loading="lazy" onerror="this.src='logo.png'" />
+              ${promoted ? `<span class="promoted-badge">★ PROMOTED</span>` : ""}
+              <button type="button" class="save-btn ${isSaved ? "saved" : ""}" data-save-id="${escapeHtml(g.id)}" aria-label="Save gig">${isSaved ? "♥" : "♡"}</button>
+            </a>
+            <div class="gig-body">
+              <div class="gig-designer-row">
+                <span class="designer-chip">
+                  <span class="avatar-dot">${escapeHtml(initial)}</span>
+                  <span>${escapeHtml(designerName)}</span>
+                </span>
+                <span class="cat-tag">${escapeHtml(g.category || "Design")}</span>
+              </div>
+              <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title || "Design Service")}</a>
+              <div class="gig-stats">
+                <span class="rating-pill">★ ${rating > 0 ? rating.toFixed(1) : "New"}</span>
+                <span>(${reviewCount})</span>
+                ${completed > 0 ? `<span>• ${completed} sold</span>` : ""}
+              </div>
+              <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-footer">
+                <span class="price-label">Starting at</span>
+                <span class="price-val">${price > 0 ? formatPrice(price) : "View Pricing"}</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".save-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleSaveGig(btn.dataset.saveId, btn);
         });
-    </script>
+      });
+    }
 
-    <!-- Firebase v13.5.1 -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    function resetFilters() {
+      activeCategory = "All";
+      searchTerm = "";
+      $("searchInput").value = "";
+      sortMode = "recommended";
+      $("sortSelect").value = "recommended";
+      renderCategories();
+      renderGigs();
+      syncUrl();
+    }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-            authDomain: "ceylodesk.firebaseapp.com",
-            projectId: "ceylodesk",
-            storageBucket: "ceylodesk.firebasestorage.app",
-            messagingSenderId: "668943767347",
-            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-            measurementId: "G-3KVGMPNH0W"
-        };
+    $("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchTerm = $("searchInput").value.trim();
+      renderGigs();
+      syncUrl();
+    });
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    $("searchInput").addEventListener("input", () => {
+      searchTerm = $("searchInput").value.trim();
+      renderGigs();
+    });
 
-        onAuthStateChanged(auth, async (user) => {
-            const signInEl = document.getElementById('navSignIn');
-            const dashEl = document.getElementById('navDash');
-            const dashLink = document.getElementById('dashLink');
-            if (user) {
-                signInEl.style.display = 'none';
-                dashEl.style.display = 'block';
-                try {
-                    const snap = await getDoc(doc(db, 'users', user.uid));
-                    const role = snap.exists() ? snap.data().role : 'client';
-                    if (role === 'admin') { dashLink.href = 'admin.html'; dashLink.textContent = 'Admin Panel'; }
-                    else if (role === 'designer') { dashLink.href = 'designer-dashboard.html'; dashLink.textContent = 'Designer Hub'; }
-                    else { dashLink.href = 'client-dashboard.html'; dashLink.textContent = 'My Orders'; }
-                } catch {}
-            } else {
-                signInEl.style.display = 'block';
-                dashEl.style.display = 'none';
-            }
-        });
+    $("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderGigs();
+    });
 
-        let allGigs = [];
+    $("resetFiltersBtn").addEventListener("click", resetFilters);
 
-        const catNames = {
-            'logo-branding': 'Logo & Branding',
-            'social-media': 'Social Media',
-            'video-editing': 'Video & Reels',
-            'ui-ux': 'UI/UX Design',
-            'web-dev': 'Web & Systems',
-            'ai-automation': 'AI & Automation'
-        };
+    // Live sync categories from site_settings/categories
+    onSnapshot(doc(db, "site_settings", "categories"), (snap) => {
+      if (snap.exists() && Array.isArray(snap.data()?.list) && snap.data().list.length > 0) {
+        categories = snap.data().list.map((c) => String(c).trim()).filter(Boolean);
+      } else {
+        categories = [...DEFAULT_CATEGORIES];
+      }
+      renderCategories();
+      renderGigs();
+    }, () => {
+      categories = [...DEFAULT_CATEGORIES];
+      renderCategories();
+    });
 
-        function getPrice(g) {
-            const b = g.packages?.basic || {};
-            return window.currentCurrency === 'LKR' ? Number(b.priceLKR || 0) : Number(b.priceUSD || 0);
-        }
+    // Live active gigs listener
+    onSnapshot(query(collection(db, "gigs"), where("status", "==", "active")), (snap) => {
+      allGigs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderGigs();
+    }, (err) => {
+      console.warn("Filtered gigs query failed, loading all gigs:", err);
+      onSnapshot(collection(db, "gigs"), (snap2) => {
+        allGigs = snap2.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderGigs();
+      });
+    });
 
-        window.applyFilters = function() {
-            const term = document.getElementById('searchInput').value.trim().toLowerCase();
-            const sort = document.getElementById('sortSelect').value;
-            const cat = window.activeCategory;
-
-            let filtered = allGigs.filter(g => {
-                const matchCat = cat === 'all' || g.category === cat;
-                const matchText = !term ||
-                    (g.title || '').toLowerCase().includes(term) ||
-                    (g.description || '').toLowerCase().includes(term) ||
-                    (g.designerName || '').toLowerCase().includes(term) ||
-                    (g.category || '').toLowerCase().includes(term);
-                return matchCat && matchText;
-            });
-
-            if (sort === 'price_asc') filtered.sort((a, b) => getPrice(a) - getPrice(b));
-            else if (sort === 'price_desc') filtered.sort((a, b) => getPrice(b) - getPrice(a));
-            else if (sort === 'rating') filtered.sort((a, b) => Number(b.ratingAvg || 0) - Number(a.ratingAvg || 0));
-
-            document.getElementById('resultsMeta').textContent = `${filtered.length} service${filtered.length === 1 ? '' : 's'} available`;
-
-            const grid = document.getElementById('gigsGrid');
-            if (!filtered.length) {
-                grid.innerHTML = `
-                    <div class="empty-state">
-                        <h3>No matching gigs yet</h3>
-                        <p>Try another keyword/category, or apply as a designer to list the first service here.</p>
-                        <a href="designer-apply.html" class="btn btn-primary">Become a Designer</a>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(g => {
-                const p = getPrice(g);
-                const priceText = window.currentCurrency === 'LKR' ? `Rs. ${p.toLocaleString()}` : `$${p.toLocaleString()}`;
-                const ratingText = g.ratingCount > 0 ? `★ ${Number(g.ratingAvg || 5).toFixed(1)} (${g.ratingCount})` : '★ New';
-                const cover = g.coverImage || 'Favicon.png';
-                const safeTitle = (g.title || 'Creative Service').replace(/[<>]/g, '');
-                const safeSeller = (g.designerName || 'Creator').replace(/[<>]/g, '');
-                const catLabel = catNames[g.category] || 'Creative';
-
-                return `
-                    <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-card">
-                        <div class="gig-thumb"><img src="${cover}" alt="${safeTitle}" loading="lazy"></div>
-                        <div class="gig-body">
-                            <div class="gig-seller">
-                                <span>@${safeSeller}</span>
-                                <span class="verified-badge">✓ Verified</span>
-                            </div>
-                            <div class="gig-title">${safeTitle}</div>
-                            <div class="gig-cat">${catLabel}</div>
-                            <div class="gig-footer">
-                                <span class="rating">${ratingText}</span>
-                                <span class="price">From <strong>${priceText}</strong></span>
-                            </div>
-                        </div>
-                    </a>
-                `;
-            }).join('');
-        };
-
-        async function loadGigs() {
-            try {
-                const q = query(collection(db, 'gigs'), where('status', '==', 'active'));
-                const snap = await getDocs(q);
-                allGigs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                window.applyFilters();
-            } catch (err) {
-                console.error(err);
-                document.getElementById('resultsMeta').textContent = 'Could not load gigs right now.';
-                document.getElementById('gigsGrid').innerHTML = `<div class="empty-state"><h3>Connection error</h3><p>Please check your Firestore rules and try refreshing.</p></div>`;
-            }
-        }
-
-        loadGigs();
-    </script>
+    // Auth-aware navbar
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      let dashUrl = "client-dashboard.html";
+      let dashLabel = "Dashboard";
+      try {
+        const uSnap = await getDoc(doc(db, "users", user.uid));
+        const role = uSnap.data()?.role;
+        if (role === "admin") { dashUrl = "admin.html"; dashLabel = "Admin Panel"; }
+        else if (role === "designer") { dashUrl = "designer-dashboard.html"; dashLabel = "Designer Hub"; }
+      } catch (e) {}
+      $("navAuthBtn").href = dashUrl;
+      $("navAuthBtn").textContent = dashLabel;
+      $("navCtaBtn").style.display = dashUrl === "client-dashboard.html" ? "inline-flex" : "none";
+    });
+  </script>
 </body>
 </html>
