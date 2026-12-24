@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Room — CeyloDesk</title>
+  <title>Order Room — ceylodesk.</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  <link rel="apple-touch-icon" href="favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,285 +12,754 @@
     :root {
       --bg: #0B0F19;
       --surface: #111827;
-      --surface-2: #161f33;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(0, 208, 132, 0.35);
+      --surface-2: #161F33;
+      --border: #1F2937;
+      --border-light: #334155;
       --accent: #00D084;
       --accent-hover: #00b372;
-      --accent-soft: rgba(0, 208, 132, 0.12);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --gold: #F59E0B;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --info: #38BDF8;
-      --info-soft: rgba(56, 189, 248, 0.14);
       --danger: #EF4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --radius: 14px;
-      --max-w: 1220px;
+      --info: #38BDF8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    a { color: var(--accent); text-decoration: none; }
+    h1, h2, h3, h4, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
 
+    /* Navbar */
     .navbar {
-      position: sticky; top: 0; z-index: 60;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: var(--max-w); margin: 0 auto; padding: 13px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; color: var(--text); }
-    .brand .ceylo, .brand .dot { color: var(--accent); }
-
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 24px 24px 60px; }
-
-    #accessGate {
-      max-width: 480px; margin: 80px auto; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px; padding: 34px; text-align: center;
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    #roomShell { display: none; }
-    .room-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 22px; align-items: start; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 18px;
+    .brand .c-green { color: var(--accent); }
+    .brand .c-white { color: var(--text); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .card h2 { font-size: 1.15rem; margin-bottom: 10px; }
-    .card h3 { font-size: 1rem; margin-bottom: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #062118;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .btn-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .btn-gold:hover:not(:disabled) { background: rgba(245, 158, 11, 0.25); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.24); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
 
-    .order-head {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    /* Container & Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .state-box {
+      max-width: 560px;
+      margin: 80px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .state-box h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .state-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+
+    .header-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .order-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .order-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
     }
     .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
     }
-    .b-emerald { background: var(--accent-soft); color: var(--accent); }
-    .b-gold { background: var(--gold-soft); color: var(--gold); }
-    .b-info { background: var(--info-soft); color: var(--info); }
-    .b-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-pending { background: rgba(245, 158, 11, 0.14); color: var(--gold); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-review { background: rgba(56, 189, 248, 0.14); color: var(--info); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-progress { background: rgba(0, 208, 132, 0.14); color: var(--accent); border-color: rgba(0, 208, 132, 0.35); }
+    .badge-delivered { background: rgba(168, 85, 247, 0.15); color: #D8B4FE; border-color: rgba(168, 85, 247, 0.4); }
+    .badge-completed { background: rgba(0, 208, 132, 0.22); color: #6EE7B7; border-color: rgba(0, 208, 132, 0.55); }
+    .badge-cancelled { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.38); }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 16px; border-radius: 9px; font-family: inherit; font-weight: 700;
-      font-size: 0.85rem; border: none; cursor: pointer; transition: all 0.16s ease;
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
     }
-    .btn-primary { background: var(--accent); color: #062117; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--border-strong); color: var(--accent); }
-    .btn-gold { background: var(--gold); color: #1A1200; }
-    .btn-danger { background: var(--danger-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step.active { border-color: var(--accent); background: rgba(0, 208, 132, 0.08); }
+    .step.done { border-color: rgba(0, 208, 132, 0.45); }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step.active .step-num, .step.done .step-num {
+      background: var(--accent);
+      color: #062118;
+    }
+    .step-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .step.active .step-label, .step.done .step-label { color: var(--text); }
 
     /* Chat */
-    .chat-box {
-      height: 360px; overflow-y: auto; background: var(--bg);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      height: 540px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .shield-note {
+      font-size: 0.73rem;
+      color: var(--accent);
+      background: rgba(0, 208, 132, 0.1);
+      border: 1px solid rgba(0, 208, 132, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0D1322;
     }
     .msg {
-      max-width: 78%; padding: 10px 13px; border-radius: 12px; font-size: 0.89rem; word-wrap: break-word;
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-break: break-word;
     }
-    .msg.mine { align-self: flex-end; background: var(--accent-soft); border: 1px solid rgba(0,208,132,0.3); color: #ECFDF5; }
-    .msg.other { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-    .msg-meta { font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .msg-me {
+      align-self: flex-end;
+      background: rgba(0, 208, 132, 0.16);
+      border: 1px solid rgba(0, 208, 132, 0.35);
+      color: var(--text);
+      border-bottom-right-radius: 4px;
+    }
+    .msg-them {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-system {
+      align-self: center;
+      max-width: 92%;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #BAE6FD;
+      font-size: 0.8rem;
+      text-align: center;
+      border-radius: 10px;
+    }
+    .msg-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chat-warning {
+      display: none;
+      margin: 0 16px 8px;
+      padding: 9px 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+    .chat-form {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
 
-    .chat-form { display: flex; gap: 8px; }
-    .chat-form input {
-      flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 13px; color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none;
+    /* Forms & Inputs */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
-    .chat-form input:focus { border-color: var(--accent); }
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 78px; }
 
-    .warn-box {
-      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 9px;
-      background: var(--danger-soft); border: 1px solid rgba(239,68,68,0.35);
-      color: #FECACA; font-size: 0.82rem;
+    /* Bank / Summary rows */
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.85rem;
+      gap: 12px;
     }
-
-    .info-row {
-      display: flex; justify-content: space-between; padding: 8px 0;
-      border-bottom: 1px solid var(--border); font-size: 0.87rem;
-    }
-    .info-row:last-child { border-bottom: none; }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 600; text-align: right; word-break: break-word; }
 
     .bank-box {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 13px; font-size: 0.84rem; margin: 10px 0 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.83rem;
+    }
+    .slip-preview {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg);
+      margin-top: 10px;
     }
 
-    input[type="url"], input[type="file"], textarea, select {
-      width: 100%; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 11px; color: var(--text);
-      font-family: inherit; font-size: 0.86rem; outline: none; margin-bottom: 10px;
+    /* R2 Upload Dropzone */
+    .upload-box {
+      border: 1.5px dashed var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: #CBD5E1; margin-bottom: 5px; }
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: rgba(0, 208, 132, 0.05);
+    }
+    .upload-box input[type="file"] { display: none; }
+    .upload-status {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .upload-status.ok { color: var(--accent); font-weight: 600; }
+    .upload-status.err { color: #FCA5A5; font-weight: 600; }
+    .r2-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
 
-    .locked-box {
-      padding: 14px; border-radius: 10px; background: var(--surface-2);
-      border: 1px dashed rgba(245, 158, 11, 0.45); color: #FDE68A; font-size: 0.85rem; margin-top: 10px;
+    /* Locked file banner */
+    .lock-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #FDE68A;
+      margin: 10px 0;
     }
-    .unlocked-box {
-      padding: 14px; border-radius: 10px; background: var(--accent-soft);
-      border: 1px solid rgba(0, 208, 132, 0.45); color: #D1FAE5; font-size: 0.88rem; margin-top: 10px;
+    .unlock-banner {
+      background: rgba(0, 208, 132, 0.1);
+      border: 1px solid rgba(0, 208, 132, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #A7F3D0;
+      margin: 10px 0;
     }
 
+    /* Stars */
+    .star-row {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .star-btn {
+      font-size: 1.65rem;
+      background: none;
+      border: none;
+      color: #334155;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+      padding: 0 2px;
+    }
+    .star-btn.active { color: var(--gold); }
+    .star-btn:hover { transform: scale(1.12); }
+
+    /* Toast */
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--surface-2);
-      border: 1px solid var(--border-strong); color: var(--text); padding: 12px 18px;
-      border-radius: 12px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 150;
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      display: none;
+      max-width: 360px;
     }
     .toast.show { display: block; }
-
-    @media (max-width: 900px) { .room-grid { grid-template-columns: 1fr; } }
+    .toast.ok { border-color: var(--accent); }
+    .toast.err { border-color: var(--danger); color: #FCA5A5; }
   </style>
 </head>
 <body>
 
-  <header class="navbar">
+  <nav class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand"><span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span></a>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <a href="support.html" class="btn btn-outline">Report Dispute</a>
-        <a id="backDashBtn" href="client-dashboard.html" class="btn btn-outline">Dashboard</a>
+      <a href="index.html" class="brand">
+        <span class="c-green">ceylo</span><span class="c-white">desk</span><span class="c-green">.</span>
+      </a>
+      <div class="nav-right">
+        <a href="client-dashboard.html" class="btn btn-ghost btn-sm" id="navBackBtn">← Dashboard</a>
+        <a href="support.html" class="btn btn-ghost btn-sm">Help & Dispute</a>
       </div>
     </div>
-  </header>
+  </nav>
 
   <main class="container">
-    <div id="accessGate">
-      <h2 id="gateTitle" style="margin-bottom:8px;">Opening Order Room...</h2>
-      <p id="gateDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;">Verifying order access permissions.</p>
-      <a id="gateBtn" href="auth.html" class="btn btn-primary" style="display:none;">Sign In</a>
+    <!-- Loading -->
+    <div id="loadingState" class="state-box">
+      <h2>Loading Order Room...</h2>
+      <p>Verifying escrow access and syncing messages.</p>
     </div>
 
-    <div id="roomShell">
-      <div class="order-head">
+    <!-- Error / Unauthorized -->
+    <div id="errorState" class="state-box" style="display:none;">
+      <h2 id="errorTitle">Access Denied</h2>
+      <p id="errorDesc">You don't have permission to view this order.</p>
+      <a href="index.html" class="btn btn-primary">Back to Marketplace</a>
+    </div>
+
+    <!-- Main Room -->
+    <div id="roomContent" style="display:none;">
+      <div class="header-bar">
         <div>
-          <div style="font-size:0.8rem;color:var(--muted);font-weight:600;">Order ID: <span id="oIdLabel" style="color:var(--accent);"></span></div>
-          <h1 id="oTitle" style="font-size:1.45rem;font-weight:800;">Design Order</h1>
+          <h1 class="order-title" id="orderTitle">Order</h1>
+          <div class="order-meta">
+            <span id="orderIdText">#CD-0000</span>
+            <span>•</span>
+            <span id="orderPkgText">Package</span>
+            <span>•</span>
+            <span id="orderRoleBadge">Viewing as Client</span>
+          </div>
         </div>
-        <span id="oStatusBadge" class="badge b-gold">Pending</span>
+        <div id="statusBadge" class="badge badge-pending">Pending Payment</div>
       </div>
 
-      <div class="room-grid">
-        <!-- Left Column: Monitored Chat & Delivery -->
+      <!-- Status Timeline -->
+      <div class="timeline" id="timeline">
+        <div class="step" id="st1"><div class="step-num">1</div><div class="step-label">Escrow Paid</div></div>
+        <div class="step" id="st2"><div class="step-num">2</div><div class="step-label">In Progress</div></div>
+        <div class="step" id="st3"><div class="step-num">3</div><div class="step-label">Delivered</div></div>
+        <div class="step" id="st4"><div class="step-num">4</div><div class="step-label">Completed</div></div>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT COLUMN: Chat + Review -->
         <div>
-          <section class="card">
-            <h2>Monitored Order Room Chat</h2>
-            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">
-              🛡 For your escrow safety, sharing phone numbers, emails, WhatsApp/Telegram links, or external drive links is blocked (3-strike ban policy).
-            </p>
-            <div id="chatBox" class="chat-box"></div>
-            <form id="chatForm" class="chat-form">
-              <input type="text" id="chatInput" placeholder="Write a message about this project..." autocomplete="off" />
-              <button type="submit" class="btn btn-primary">Send</button>
-            </form>
-            <div id="filterWarn" class="warn-box"></div>
-          </section>
-
-          <!-- Designer Delivery Form -->
-          <section id="designerDeliveryCard" class="card" style="display:none;">
-            <h3>Submit Delivery</h3>
-            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-              Final file URL stays locked until the Client clicks <strong>Approve Delivery</strong>.
-            </p>
-            <form id="deliveryForm">
-              <label>Preview Draft Link / Note (visible before approval)</label>
-              <input type="url" id="delPreview" placeholder="Watermarked preview image URL (optional)" />
-              <label>Final Locked Deliverable Link *</label>
-              <input type="url" id="delFinal" placeholder="Final high-res file link (locked until approval)" required />
-              <label>Delivery Message</label>
-              <textarea id="delNote" rows="2" placeholder="Explain what is included in this delivery..."></textarea>
-              <button type="submit" class="btn btn-primary">Deliver Order</button>
-            </form>
-          </section>
-
-          <!-- Client Delivery View & Approval -->
-          <section id="deliveryViewCard" class="card" style="display:none;">
-            <h3>Delivered Work</h3>
-            <p id="delNoteView" style="font-size:0.88rem;color:#CBD5E1;margin-bottom:8px;"></p>
-            <div id="delPreviewWrap" style="margin-bottom:10px;"></div>
-            <div id="finalFileWrap"></div>
-
-            <div id="clientDecisionBtns" style="display:none;gap:10px;margin-top:14px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="approveOrder()">✓ Approve Delivery &amp; Unlock Final Files</button>
-              <button type="button" class="btn btn-outline" onclick="requestRevision()">Request Revision</button>
+          <div class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <div style="font-weight:700;font-size:0.98rem;">Monitored Order Chat</div>
+                <div class="muted" id="chatSubtitle" style="font-size:0.78rem;">All messages are protected by CeyloDesk Escrow.</div>
+              </div>
+              <span class="shield-note">🛡 Anti-Circumvention Active</span>
             </div>
-          </section>
-
-          <!-- Verified Review Form (Client, after completion) -->
-          <section id="reviewCard" class="card" style="display:none;">
-            <h3>Leave a Verified Review</h3>
-            <form id="reviewForm">
-              <label>Rating</label>
-              <select id="revRating">
-                <option value="5">★★★★★ (5 - Excellent)</option>
-                <option value="4">★★★★ (4 - Good)</option>
-                <option value="3">★★★ (3 - Average)</option>
-                <option value="2">★★ (2 - Below Average)</option>
-                <option value="1">★ (1 - Poor)</option>
-              </select>
-              <label>Comment</label>
-              <textarea id="revComment" rows="2" placeholder="How was your experience with this designer?" required></textarea>
-              <button type="submit" class="btn btn-primary">Submit Review</button>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg msg-system">Loading conversation...</div>
+            </div>
+            <div class="chat-warning" id="chatWarning"></div>
+            <form class="chat-form" id="chatForm">
+              <input type="text" class="chat-input" id="chatInput" placeholder="Write a message about your project..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
             </form>
-          </section>
+          </div>
+
+          <!-- Post-completion Review Card (Client only) -->
+          <div class="card" id="reviewCard" style="display:none;">
+            <div class="card-title">
+              <span>Rate & Review This Designer</span>
+              <span class="muted" style="font-size:0.75rem;">Auto-updates gig rating</span>
+            </div>
+            <div id="reviewFormWrap">
+              <p class="muted" style="margin-bottom:8px;">How was your experience? Your review helps verified Sri Lankan designers grow.</p>
+              <div class="star-row" id="starRow">
+                <button type="button" class="star-btn active" data-val="1">★</button>
+                <button type="button" class="star-btn active" data-val="2">★</button>
+                <button type="button" class="star-btn active" data-val="3">★</button>
+                <button type="button" class="star-btn active" data-val="4">★</button>
+                <button type="button" class="star-btn active" data-val="5">★</button>
+              </div>
+              <div class="field">
+                <label for="reviewComment">Review Comment</label>
+                <textarea class="textarea" id="reviewComment" placeholder="Share what went well (quality, communication, delivery speed)..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+            </div>
+            <div id="reviewDoneWrap" style="display:none;">
+              <div class="unlock-banner">✓ Thank you! Your review has been submitted and the gig rating has been updated.</div>
+              <div id="submittedReviewText" class="muted"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- Right Column: Order Details & Escrow Slip -->
+        <!-- RIGHT COLUMN: Summary, Payment Slip, Delivery & Approval -->
         <div>
-          <section class="card">
-            <h3>Order Summary</h3>
-            <div class="info-row"><span>Package</span><strong id="oPkg">—</strong></div>
-            <div class="info-row"><span>Client</span><span id="oClient">—</span></div>
-            <div class="info-row"><span>Designer</span><span id="oDesigner">—</span></div>
-            <div class="info-row"><span>Payment Method</span><span id="oMethod">—</span></div>
-            <div class="info-row"><span>Total Amount</span><strong id="oTotal" style="color:var(--accent);">—</strong></div>
-            <div class="info-row" id="clearanceRow" style="display:none;"><span>24h Payout</span><span id="oClearance" style="color:var(--gold);font-weight:700;">—</span></div>
-          </section>
+          <!-- Order Summary -->
+          <div class="card">
+            <div class="card-title">Order Summary</div>
+            <div class="kv"><span class="k">Client</span><span class="v" id="sumClient">-</span></div>
+            <div class="kv"><span class="k">Designer</span><span class="v" id="sumDesigner">-</span></div>
+            <div class="kv"><span class="k">Package</span><span class="v" id="sumPackage">-</span></div>
+            <div class="kv"><span class="k">Payment Method</span><span class="v" id="sumMethod">-</span></div>
+            <div class="kv"><span class="k">Base Price</span><span class="v" id="sumBase">-</span></div>
+            <div class="kv"><span class="k">Escrow Fee (6%)</span><span class="v" id="sumClientFee">-</span></div>
+            <div class="kv" id="sumDiscountRow" style="display:none;"><span class="k">Promo Discount</span><span class="v" style="color:var(--accent);" id="sumDiscount">-</span></div>
+            <div class="kv"><span class="k" style="color:var(--text);font-weight:700;">Total Paid</span><span class="v" style="color:var(--accent);font-size:1rem;" id="sumTotal">-</span></div>
+            <div class="kv" id="sumPayoutRow" style="display:none;"><span class="k">Designer Net (after 15%)</span><span class="v" style="color:var(--gold);" id="sumNet">-</span></div>
+            <div class="kv" id="sumClearanceRow" style="display:none;"><span class="k">Payout Clearance</span><span class="v" id="sumClearance">24h after completion</span></div>
+          </div>
 
-          <!-- Payment Slip Upload (Client) -->
-          <section id="paymentCard" class="card" style="display:none;">
-            <h3>Escrow Payment Slip</h3>
-            <div id="bankInstructions" class="bank-box"></div>
-            <form id="slipForm">
-              <label>Upload Payment Slip (JPG/PNG)</label>
-              <input type="file" id="slipFile" accept="image/*" required />
-              <button type="submit" id="uploadSlipBtn" class="btn btn-gold" style="width:100%;">Submit Slip for Admin Verification</button>
-            </form>
-            <div id="slipPreviewWrap" style="margin-top:10px;"></div>
-          </section>
+          <!-- Escrow Payment Card (Pending / Payment Review) -->
+          <div class="card" id="paymentCard" style="display:none;">
+            <div class="card-title">
+              <span>Escrow Payment Verification</span>
+              <span class="muted" style="font-size:0.72rem;">🔒 Private (Firestore)</span>
+            </div>
+
+            <div class="bank-box" id="bankDetailsBox"></div>
+
+            <!-- Client slip upload -->
+            <div id="clientSlipUploadWrap" style="display:none;">
+              <p class="muted" style="margin-bottom:10px;">Upload a clear screenshot or photo of your transfer slip. Kept private and only visible to Admin.</p>
+              <label class="upload-box" style="display:block;">
+                <input type="file" id="slipFileInput" accept="image/*" />
+                <div style="font-weight:600;font-size:0.86rem;">📤 Click to select Payment Slip</div>
+                <div class="muted" style="font-size:0.75rem;margin-top:4px;">JPG / PNG • Auto-compressed securely</div>
+              </label>
+              <div class="upload-status" id="slipUploadStatus"></div>
+              <img id="slipPreviewImg" class="slip-preview" style="display:none;" alt="Payment slip preview" />
+              <div class="field" style="margin-top:10px;">
+                <label for="slipRefInput">Transfer Reference / Note (Optional)</label>
+                <input type="text" class="input" id="slipRefInput" placeholder="e.g., BOC Ref #123456" />
+              </div>
+              <button type="button" class="btn btn-primary" id="submitSlipBtn" style="width:100%;">Submit Payment Slip for Review</button>
+            </div>
+
+            <!-- Existing slip display -->
+            <div id="existingSlipWrap" style="display:none;margin-top:10px;">
+              <div class="lock-banner" id="slipStatusMsg">Payment slip submitted. Waiting for Admin verification.</div>
+              <img id="existingSlipImg" class="slip-preview" style="display:none;" alt="Submitted payment slip" />
+            </div>
+          </div>
+
+          <!-- Designer Delivery Upload Card (Cloudflare R2) -->
+          <div class="card" id="designerDeliveryCard" style="display:none;">
+            <div class="card-title">
+              <span>Deliver Final Work</span>
+              <span class="r2-pill">⚡ Cloudflare R2 • 25MB</span>
+            </div>
+            <p class="muted" style="margin-bottom:12px;">
+              Upload your final deliverable directly to CeyloDesk R2. The download link stays <strong>locked</strong> until the client approves delivery.
+            </p>
+
+            <!-- Final File Upload -->
+            <div class="field">
+              <label>1. Final Deliverable File (ZIP, PDF, PSD, AI, PNG, JPG, SVG, etc.)</label>
+              <label class="upload-box" style="display:block;" id="finalDropBox">
+                <input type="file" id="r2FinalInput" />
+                <div style="font-weight:600;font-size:0.86rem;">☁️ Upload Final File to R2</div>
+                <div class="muted" style="font-size:0.74rem;margin-top:3px;">Direct upload • Max 25 MB</div>
+              </label>
+              <div class="progress-bar" id="finalProgWrap"><div class="progress-bar-fill" id="finalProgFill"></div></div>
+              <div class="upload-status" id="r2FinalStatus"></div>
+            </div>
+
+            <div class="field">
+              <label for="deliveryFileUrl">Final File URL (Auto-filled from R2)</label>
+              <input type="url" class="input" id="deliveryFileUrl" placeholder="https://pub-...r2.dev/deliveries/..." />
+            </div>
+
+            <!-- Optional Preview Image Upload -->
+            <div class="field">
+              <label>2. Watermarked Preview Image (Optional — visible before approval)</label>
+              <label class="upload-box" style="display:block;padding:11px;">
+                <input type="file" id="r2PreviewInput" accept="image/*" />
+                <div style="font-weight:600;font-size:0.82rem;">🖼 Upload Preview Image to R2</div>
+                <div class="muted" style="font-size:0.72rem;margin-top:2px;">Optional • JPG/PNG/WebP</div>
+              </label>
+              <div class="upload-status" id="r2PreviewStatus"></div>
+              <img id="deliveryPreviewThumb" class="slip-preview" style="display:none;max-height:160px;" alt="Delivery preview" />
+            </div>
+
+            <div class="field">
+              <label for="deliveryNote">Delivery Message</label>
+              <textarea class="textarea" id="deliveryNote" placeholder="Summarize what's included in this delivery..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="submitDeliveryBtn" style="width:100%;">Submit Delivery to Client</button>
+          </div>
+
+          <!-- Delivery View & Client Approval Card -->
+          <div class="card" id="deliveryViewCard" style="display:none;">
+            <div class="card-title">
+              <span>Order Delivery</span>
+              <span class="badge badge-delivered" id="deliveryBadge">Delivered</span>
+            </div>
+
+            <div id="deliveryNoteView" class="muted" style="margin-bottom:10px;white-space:pre-wrap;"></div>
+            <img id="deliveryImgView" class="slip-preview" style="display:none;" alt="Work preview" />
+
+            <!-- Locked state for client before approval -->
+            <div id="lockedFileBox" class="lock-banner" style="display:none;">
+              🔒 <strong>Final File Locked</strong><br/>
+              Review the preview & message carefully. Click <strong>Approve Delivery</strong> below to unlock the high-res final file download and complete the order.
+            </div>
+
+            <!-- Unlocked state -->
+            <div id="unlockedFileBox" class="unlock-banner" style="display:none;">
+              <div style="font-weight:700;margin-bottom:8px;">✅ Final Deliverable Ready</div>
+              <a id="downloadFinalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;">
+                ⬇ Download Final File
+              </a>
+              <div id="finalFileNameText" class="muted" style="font-size:0.74rem;margin-top:6px;text-align:center;"></div>
+            </div>
+
+            <!-- Client Approval & Revision Actions -->
+            <div id="clientApprovalActions" style="display:none;margin-top:12px;">
+              <button type="button" class="btn btn-primary" id="approveDeliveryBtn" style="width:100%;margin-bottom:10px;">
+                ✓ Approve Delivery & Unlock File
+              </button>
+              <div class="field" style="margin-bottom:8px;">
+                <label for="revisionReason">Need changes? Request a Revision</label>
+                <textarea class="textarea" id="revisionReason" style="min-height:64px;" placeholder="Explain what adjustments you need..."></textarea>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" id="requestRevisionBtn" style="width:100%;">
+                ↻ Request Revision
+              </button>
+            </div>
+          </div>
+
+          <!-- Requirements / Brief -->
+          <div class="card">
+            <div class="card-title">Project Requirements</div>
+            <p class="muted" id="orderBriefText" style="white-space:pre-wrap;">No additional brief provided.</p>
+          </div>
         </div>
       </div>
     </div>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <div class="toast" id="toast"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, updateDoc, addDoc,
-      collection, query, orderBy, onSnapshot,
-      serverTimestamp, Timestamp, increment
+      getFirestore, doc, getDoc, updateDoc, addDoc, setDoc,
+      collection, query, where, orderBy, onSnapshot, getDocs,
+      serverTimestamp, increment, Timestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -304,315 +772,756 @@
       measurementId: "G-3KVGMPNH0W"
     };
 
+    const R2_WORKER_URL = "https://ceylodesk-upload.lakmalvivo.workers.dev";
+    const R2_MAX_BYTES = 25 * 1024 * 1024; // 25 MB
+    const DESIGNER_FEE_RATE = 0.15;
+    const PAYOUT_CLEARANCE_MS = 24 * 60 * 60 * 1000; // 24 hours fast payout
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     const params = new URLSearchParams(window.location.search);
-    const orderId = params.get('id');
+    const orderId = params.get("id");
+
+    // DOM refs
+    const $ = (id) => document.getElementById(id);
+    const loadingState = $("loadingState");
+    const errorState = $("errorState");
+    const roomContent = $("roomContent");
+    const toastEl = $("toast");
 
     let currentUser = null;
-    let userRole = 'client';
-    let orderData = null;
+    let currentUserData = null;
+    let currentOrder = null;
+    let userRoleInOrder = "client"; // 'client' | 'designer' | 'admin'
+    let unsubOrder = null;
+    let unsubMsgs = null;
+    let pendingSlipBase64 = "";
+    let uploadedPreviewUrl = "";
+    let uploadedFinalName = "";
+    let selectedRating = 5;
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
-    function esc(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function showToast(msg, type = "ok") {
+      toastEl.textContent = msg;
+      toastEl.className = `toast show ${type}`;
+      setTimeout(() => { toastEl.className = "toast"; }, 3800);
     }
 
-    // Anti-circumvention detector
-    function detectViolation(text) {
-      const t = text.toLowerCase();
-      if (/\b(whatsapp|wa\.me|telegram|t\.me|viber|signal|instagram|facebook|fb\.com)\b/i.test(t)) return 'Off-platform contact/social mention';
-      if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(t)) return 'Email address sharing';
-      if (/(\+?94|0)?\s*7[0-9][\s\-]?[0-9]{3}[\s\-]?[0-9]{4}/.test(t) || /\d{8,}/.test(t.replace(/[\s\-()]/g, ''))) return 'Phone number sharing';
-      if (/(drive\.google\.com|wetransfer\.com|mega\.nz|mediafire\.com|dropbox\.com|onedrive\.live\.com)/i.test(t)) return 'External file-sharing link';
+    function showError(title, desc) {
+      loadingState.style.display = "none";
+      roomContent.style.display = "none";
+      $("errorTitle").textContent = title;
+      $("errorDesc").textContent = desc;
+      errorState.style.display = "block";
+    }
+
+    function formatMoney(amount, currency = "LKR") {
+      const num = Number(amount || 0);
+      if (currency === "USD") {
+        return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+      return `Rs. ${Math.round(num).toLocaleString("en-US")}`;
+    }
+
+    function formatDate(ts) {
+      if (!ts) return "";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Anti-circumvention filter
+    function checkAntiCircumvention(text) {
+      const lower = text.toLowerCase();
+      const phoneRegex = /(\+?\d[\d\s\-().]{6,}\d)/;
+      const emailRegex = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+      const socialRegex = /\b(whatsapp|what's app|wa\.me|telegram|t\.me|viber|imo|signal|instagram|insta|facebook|fb\.com|messenger|wechat|skype)\b/i;
+      const extLinkRegex = /(drive\.google\.com|docs\.google\.com|wetransfer\.com|mega\.nz|mediafire\.com|dropbox\.com|onedrive\.live\.com|1drv\.ms)/i;
+
+      if (phoneRegex.test(text)) return "Phone numbers are blocked in Order Chat.";
+      if (emailRegex.test(text)) return "Email addresses are blocked in Order Chat.";
+      if (socialRegex.test(lower)) return "External messaging / social media apps are blocked.";
+      if (extLinkRegex.test(lower)) return "External file-sharing links are blocked. Please use CeyloDesk R2 delivery.";
       return null;
     }
 
-    function renderOrder(o) {
-      orderData = o;
-      document.getElementById('oIdLabel').textContent = orderId;
-      document.getElementById('oTitle').textContent = o.gigTitle || 'Design Order';
-      document.getElementById('oPkg').textContent = (o.package || o.tier || 'Standard').toUpperCase();
-      document.getElementById('oClient').textContent = o.clientName || 'Client';
-      document.getElementById('oDesigner').textContent = o.designerName || 'Designer';
-      document.getElementById('oMethod').textContent = o.paymentMethod || 'BOC_LKR';
+    async function logChatViolation(messageText, reason) {
+      try {
+        await addDoc(collection(db, "chat_flags"), {
+          orderId,
+          userId: currentUser.uid,
+          userEmail: currentUser.email || "",
+          userName: currentUserData?.name || currentUser.displayName || "User",
+          message: messageText,
+          reason,
+          createdAt: serverTimestamp()
+        });
 
-      const curr = (o.currency || 'LKR').toUpperCase();
-      const tot = Number(o.totalAmount ?? o.clientTotal ?? o.price ?? 0);
-      document.getElementById('oTotal').textContent = curr === 'USD' ? `$${tot.toLocaleString()}` : `Rs. ${tot.toLocaleString()}`;
-
-      const st = (o.status || 'pending').toLowerCase();
-      const badge = document.getElementById('oStatusBadge');
-      badge.textContent = st.toUpperCase();
-      badge.className = 'badge ' + (st === 'completed' ? 'b-emerald' : st === 'delivered' ? 'b-info' : st === 'cancelled' ? 'b-danger' : 'b-gold');
-
-      const isClient = currentUser.uid === o.clientId;
-      const isDesigner = currentUser.uid === o.designerId;
-      const isAdmin = userRole === 'admin';
-
-      // Payment Slip Card
-      const payCard = document.getElementById('paymentCard');
-      if ((isClient || isAdmin) && ['pending', 'awaiting_payment', 'payment_review'].includes(st)) {
-        payCard.style.display = 'block';
-        const method = (o.paymentMethod || 'BOC_LKR').toUpperCase();
-        document.getElementById('bankInstructions').innerHTML = method.includes('WISE') || method.includes('PAYONEER')
-          ? `<strong>Global Transfer (${esc(method)})</strong><br>Send exact USD amount to CeyloDesk Admin and upload your confirmation screenshot.`
-          : `<strong>Bank of Ceylon (BOC) — Escrow Account</strong><br>Account Name: <strong>Lakmal Madhushan Kumara</strong><br>Branch: Peradeniya<br>Account No: <strong>91493785</strong>`;
-        if (o.paymentSlip) {
-          document.getElementById('slipPreviewWrap').innerHTML = `<div style="font-size:0.78rem;color:var(--accent);margin-bottom:4px;">Uploaded Slip:</div><img src="${esc(o.paymentSlip)}" style="max-width:100%;border-radius:8px;border:1px solid var(--border);" />`;
-        }
-      } else {
-        payCard.style.display = 'none';
+        const uRef = doc(db, "users", currentUser.uid);
+        const uSnap = await getDoc(uRef);
+        const prevStrikes = Number(uSnap.data()?.strikes || 0);
+        const newStrikes = prevStrikes + 1;
+        await updateDoc(uRef, {
+          strikes: newStrikes,
+          ...(newStrikes >= 3 ? { banned: true, bannedAt: serverTimestamp() } : {})
+        });
+      } catch (err) {
+        console.warn("Could not log chat flag:", err);
       }
-
-      // Designer Delivery Form
-      document.getElementById('designerDeliveryCard').style.display =
-        isDesigner && ['in progress', 'in_progress', 'delivered'].includes(st) ? 'block' : 'none';
-
-      // Delivery View & Locked Final Files
-      const dvCard = document.getElementById('deliveryViewCard');
-      if (o.deliveryNote || o.deliveryPreview || o.deliveryFinalUrl) {
-        dvCard.style.display = 'block';
-        document.getElementById('delNoteView').textContent = o.deliveryNote || '';
-        document.getElementById('delPreviewWrap').innerHTML = o.deliveryPreview
-          ? `<a href="${esc(o.deliveryPreview)}" target="_blank" class="btn btn-outline btn-sm">Open Preview Draft ↗</a>`
-          : '';
-        document.getElementById('finalFileWrap').innerHTML = (st === 'completed' || isDesigner || isAdmin)
-          ? `<div class="unlocked-box"><strong>✓ Final Deliverable Unlocked</strong><br><a href="${esc(o.deliveryFinalUrl || '#')}" target="_blank" style="text-decoration:underline;font-weight:700;">Download Final Files ↗</a></div>`
-          : `<div class="locked-box">🔒 <strong>Final high-res file is locked.</strong> Click <strong>Approve Delivery</strong> below once you're satisfied to unlock your download.</div>`;
-
-        document.getElementById('clientDecisionBtns').style.display =
-          isClient && st === 'delivered' ? 'flex' : 'none';
-      } else {
-        dvCard.style.display = 'none';
-      }
-
-      // 24h Clearance display
-      if (st === 'completed' && o.clearanceAt) {
-        const ms = o.clearanceAt?.toMillis ? o.clearanceAt.toMillis() : new Date(o.clearanceAt).getTime();
-        document.getElementById('clearanceRow').style.display = 'flex';
-        document.getElementById('oClearance').textContent = ms > Date.now()
-          ? `${Math.ceil((ms - Date.now()) / (1000 * 60 * 60))}h remaining`
-          : 'Cleared & Ready';
-      }
-
-      // Review card
-      document.getElementById('reviewCard').style.display =
-        isClient && st === 'completed' && !o.reviewed ? 'block' : 'none';
     }
 
-    // Chat listener
+    async function postSystemMessage(text) {
+      try {
+        await addDoc(collection(db, "orders", orderId, "messages"), {
+          senderId: "system",
+          senderName: "CeyloDesk Escrow",
+          senderRole: "system",
+          text,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn("System message skipped:", err);
+      }
+    }
+
+    // Compress private payment slip into Base64 (for Firestore)
+    function compressImageToBase64(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read image"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Upload file directly to Cloudflare R2 Worker
+    async function uploadToR2(file, folder = "deliveries") {
+      if (file.size > R2_MAX_BYTES) {
+        throw new Error(`File too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Max allowed is 25 MB.`);
+      }
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", folder);
+
+      const res = await fetch(R2_WORKER_URL, {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok || !data.url) {
+        throw new Error(data.error || `Upload failed (HTTP ${res.status})`);
+      }
+      return data; // { ok, key, url }
+    }
+
+    function renderStatusBadge(status) {
+      const map = {
+        pending_payment: ["Pending Payment", "badge-pending"],
+        payment_review: ["Payment Under Review", "badge-review"],
+        in_progress: ["In Progress", "badge-progress"],
+        delivered: ["Delivered — Awaiting Approval", "badge-delivered"],
+        completed: ["Completed", "badge-completed"],
+        cancelled: ["Cancelled", "badge-cancelled"]
+      };
+      const [label, cls] = map[status] || [status || "Pending", "badge-pending"];
+      const el = $("statusBadge");
+      el.textContent = label;
+      el.className = `badge ${cls}`;
+    }
+
+    function renderTimeline(status) {
+      const stages = {
+        pending_payment: 0,
+        payment_review: 0,
+        in_progress: 2,
+        delivered: 3,
+        completed: 4,
+        cancelled: 0
+      };
+      const cur = stages[status] ?? 0;
+      for (let i = 1; i <= 4; i++) {
+        const el = $(`st${i}`);
+        el.classList.remove("active", "done");
+        if (i < cur) el.classList.add("done");
+        else if (i === cur) el.classList.add("active");
+      }
+    }
+
+    function renderBankDetails(method) {
+      const box = $("bankDetailsBox");
+      if (method === "WISE_USD") {
+        box.innerHTML = `
+          <div style="font-weight:700;color:var(--accent);margin-bottom:6px;">Wise Transfer (USD Escrow)</div>
+          <div>Send exact total via Wise to: <strong>lakmalvivo@gmail.com</strong></div>
+          <div class="muted" style="margin-top:4px;font-size:0.78rem;">Reference: <strong>${escapeHtml(orderId)}</strong></div>
+        `;
+      } else if (method === "PAYONEER_USD") {
+        box.innerHTML = `
+          <div style="font-weight:700;color:var(--accent);margin-bottom:6px;">Payoneer Transfer (USD Escrow)</div>
+          <div>Send exact total via Payoneer to: <strong>lakmalvivo@gmail.com</strong></div>
+          <div class="muted" style="margin-top:4px;font-size:0.78rem;">Reference: <strong>${escapeHtml(orderId)}</strong></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="font-weight:700;color:var(--accent);margin-bottom:6px;">Bank of Ceylon (BOC) — Escrow Account</div>
+          <div><strong>Bank:</strong> Bank of Ceylon (BOC)</div>
+          <div><strong>Branch:</strong> Peradeniya</div>
+          <div><strong>Account Name:</strong> Lakmal Madhushan Kumara</div>
+          <div><strong>Account No:</strong> <span style="font-family:monospace;font-size:0.95rem;color:var(--text);">91493785</span></div>
+          <div class="muted" style="margin-top:4px;font-size:0.78rem;">Reference: <strong>${escapeHtml(orderId)}</strong></div>
+        `;
+      }
+    }
+
+    function renderOrder(o) {
+      currentOrder = o;
+      const status = o.status || "pending_payment";
+      const currency = o.currency || (String(o.paymentMethod || "").includes("USD") ? "USD" : "LKR");
+
+      $("orderTitle").textContent = o.gigTitle || "Custom Design Order";
+      $("orderIdText").textContent = `#${orderId}`;
+      $("orderPkgText").textContent = o.packageName || o.tier || "Standard";
+      $("orderRoleBadge").textContent =
+        userRoleInOrder === "admin" ? "Viewing as Admin" :
+        userRoleInOrder === "designer" ? "Viewing as Designer" : "Viewing as Client";
+
+      if (userRoleInOrder === "designer") $("navBackBtn").href = "designer-dashboard.html";
+      else if (userRoleInOrder === "admin") $("navBackBtn").href = "admin.html";
+      else $("navBackBtn").href = "client-dashboard.html";
+
+      renderStatusBadge(status);
+      renderTimeline(status);
+
+      // Summary
+      $("sumClient").textContent = o.clientName || o.clientEmail || "Client";
+      $("sumDesigner").textContent = o.designerName || o.designerEmail || "Designer";
+      $("sumPackage").textContent = o.packageName || o.tier || "Standard";
+      $("sumMethod").textContent = o.paymentMethod || "BOC_LKR";
+
+      const basePrice = Number(o.basePrice ?? o.price ?? 0);
+      const clientFee = Number(o.clientFee ?? Math.round(basePrice * 0.06 * 100) / 100);
+      const discount = Number(o.discountAmount ?? 0);
+      const totalPaid = Number(o.totalAmount ?? o.total ?? Math.max(0, basePrice + clientFee - discount));
+      const designerNet = Number(o.designerNet ?? Math.max(0, basePrice * (1 - DESIGNER_FEE_RATE)));
+
+      $("sumBase").textContent = formatMoney(basePrice, currency);
+      $("sumClientFee").textContent = formatMoney(clientFee, currency);
+      if (discount > 0) {
+        $("sumDiscountRow").style.display = "flex";
+        $("sumDiscount").textContent = `-${formatMoney(discount, currency)}`;
+      } else {
+        $("sumDiscountRow").style.display = "none";
+      }
+      $("sumTotal").textContent = formatMoney(totalPaid, currency);
+
+      if (userRoleInOrder === "designer" || userRoleInOrder === "admin") {
+        $("sumPayoutRow").style.display = "flex";
+        $("sumNet").textContent = formatMoney(designerNet, currency);
+        $("sumClearanceRow").style.display = "flex";
+        if (status === "completed" && o.clearanceAt) {
+          $("sumClearance").textContent = `Clears ${formatDate(o.clearanceAt)}`;
+        } else {
+          $("sumClearance").textContent = "24h after client approval";
+        }
+      }
+
+      $("orderBriefText").textContent = o.requirements || o.brief || o.notes || "No additional brief provided.";
+
+      // Payment Card
+      const showPayment = status === "pending_payment" || status === "payment_review" || (userRoleInOrder === "admin" && o.paymentSlipData);
+      $("paymentCard").style.display = showPayment ? "block" : "none";
+      if (showPayment) {
+        renderBankDetails(o.paymentMethod || "BOC_LKR");
+        const canUploadSlip = userRoleInOrder === "client" && status === "pending_payment";
+        $("clientSlipUploadWrap").style.display = canUploadSlip ? "block" : "none";
+
+        if (o.paymentSlipData || status === "payment_review") {
+          $("existingSlipWrap").style.display = "block";
+          $("slipStatusMsg").textContent =
+            status === "payment_review"
+              ? "⏳ Payment slip submitted. Waiting for Admin verification."
+              : status === "pending_payment"
+                ? "Payment slip required."
+                : "✅ Payment verified.";
+          if (o.paymentSlipData) {
+            $("existingSlipImg").src = o.paymentSlipData;
+            $("existingSlipImg").style.display = "block";
+          } else {
+            $("existingSlipImg").style.display = "none";
+          }
+        } else {
+          $("existingSlipWrap").style.display = "none";
+        }
+      }
+
+      // Designer Delivery Card
+      const canDeliver = userRoleInOrder === "designer" && (status === "in_progress" || status === "delivered");
+      $("designerDeliveryCard").style.display = canDeliver ? "block" : "none";
+      if (canDeliver && o.deliveryUrl && !$("deliveryFileUrl").value) {
+        $("deliveryFileUrl").value = o.deliveryUrl;
+      }
+
+      // Delivery View Card
+      const hasDelivery = Boolean(o.deliveryUrl || status === "delivered" || status === "completed");
+      $("deliveryViewCard").style.display = hasDelivery ? "block" : "none";
+      if (hasDelivery) {
+        const dBadge = $("deliveryBadge");
+        if (status === "completed") {
+          dBadge.textContent = "Approved";
+          dBadge.className = "badge badge-completed";
+        } else {
+          dBadge.textContent = "Delivered";
+          dBadge.className = "badge badge-delivered";
+        }
+
+        $("deliveryNoteView").textContent = o.deliveryNote || "";
+        if (o.deliveryPreviewUrl) {
+          $("deliveryImgView").src = o.deliveryPreviewUrl;
+          $("deliveryImgView").style.display = "block";
+        } else {
+          $("deliveryImgView").style.display = "none";
+        }
+
+        const isUnlocked = status === "completed" || userRoleInOrder === "designer" || userRoleInOrder === "admin";
+        $("lockedFileBox").style.display = !isUnlocked && status === "delivered" ? "block" : "none";
+        $("unlockedFileBox").style.display = isUnlocked && o.deliveryUrl ? "block" : "none";
+        if (isUnlocked && o.deliveryUrl) {
+          $("downloadFinalLink").href = o.deliveryUrl;
+          $("finalFileNameText").textContent = o.deliveryFileName || "Hosted securely on CeyloDesk R2";
+        }
+
+        $("clientApprovalActions").style.display =
+          userRoleInOrder === "client" && status === "delivered" ? "block" : "none";
+      }
+
+      // Review Card (Client only after completed)
+      const showReview = userRoleInOrder === "client" && status === "completed";
+      $("reviewCard").style.display = showReview ? "block" : "none";
+      if (showReview) {
+        if (o.reviewed) {
+          $("reviewFormWrap").style.display = "none";
+          $("reviewDoneWrap").style.display = "block";
+          $("submittedReviewText").textContent = `${"★".repeat(o.reviewRating || 5)}${"☆".repeat(5 - (o.reviewRating || 5))} — "${o.reviewComment || ""}"`;
+        } else {
+          $("reviewFormWrap").style.display = "block";
+          $("reviewDoneWrap").style.display = "none";
+        }
+      }
+
+      // Banned user check
+      if (currentUserData?.banned && userRoleInOrder !== "admin") {
+        $("chatInput").disabled = true;
+        $("chatSendBtn").disabled = true;
+        $("chatWarning").style.display = "block";
+        $("chatWarning").textContent = "Your account has been suspended due to repeated policy violations.";
+      }
+
+      loadingState.style.display = "none";
+      errorState.style.display = "none";
+      roomContent.style.display = "block";
+    }
+
     function listenMessages() {
-      const q = query(collection(db, 'orders', orderId, 'messages'), orderBy('createdAt', 'asc'));
-      onSnapshot(q, (snap) => {
-        const box = document.getElementById('chatBox');
+      const q = query(collection(db, "orders", orderId, "messages"), orderBy("createdAt", "asc"));
+      unsubMsgs = onSnapshot(q, (snap) => {
+        const box = $("chatMessages");
         if (snap.empty) {
-          box.innerHTML = '<div style="margin:auto;color:var(--muted);font-size:0.86rem;">No messages yet. Start discussing your project!</div>';
+          box.innerHTML = `<div class="msg msg-system">Order room ready. Use this monitored chat to share project details safely.</div>`;
           return;
         }
         box.innerHTML = snap.docs.map((d) => {
           const m = d.data();
-          const mine = m.senderId === currentUser.uid;
+          if (m.senderRole === "system" || m.senderId === "system") {
+            return `<div class="msg msg-system">${escapeHtml(m.text)}</div>`;
+          }
+          const isMe = m.senderId === currentUser.uid;
           return `
-            <div class="msg ${mine ? 'mine' : 'other'}">
-              <div class="msg-meta">${esc(m.senderName || (mine ? 'You' : 'User'))}</div>
-              <div>${esc(m.text || '')}</div>
+            <div class="msg ${isMe ? "msg-me" : "msg-them"}">
+              <div>${escapeHtml(m.text)}</div>
+              <div class="msg-meta">
+                <span>${escapeHtml(isMe ? "You" : (m.senderName || "User"))}</span>
+                <span>${escapeHtml(formatDate(m.createdAt))}</span>
+              </div>
             </div>
           `;
-        }).join('');
+        }).join("");
         box.scrollTop = box.scrollHeight;
       });
     }
 
-    // Send chat message with filter
-    document.getElementById('chatForm').addEventListener('submit', async (e) => {
+    // Chat submit
+    $("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const input = document.getElementById('chatInput');
-      const warn = document.getElementById('filterWarn');
+      const input = $("chatInput");
+      const warn = $("chatWarning");
       const text = input.value.trim();
       if (!text) return;
 
-      const violation = detectViolation(text);
-      if (violation) {
-        warn.style.display = 'block';
-        warn.innerHTML = `<strong>Message Blocked:</strong> ${esc(violation)}. This attempt has been logged under CeyloDesk's 3-strike anti-circumvention policy.`;
-        try {
-          await addDoc(collection(db, 'chat_flags'), {
-            orderId,
-            senderId: currentUser.uid,
-            senderName: currentUser.displayName || currentUser.email || 'User',
-            reason: violation,
-            text,
-            reviewed: false,
-            createdAt: serverTimestamp()
-          });
-        } catch {}
+      warn.style.display = "none";
+      const violation = checkAntiCircumvention(text);
+      if (violation && userRoleInOrder !== "admin") {
+        warn.textContent = `⚠ Blocked: ${violation} Repeated violations result in an automatic 3-strike ban.`;
+        warn.style.display = "block";
+        await logChatViolation(text, violation);
+        showToast("Message blocked by anti-circumvention filter.", "err");
         return;
       }
 
-      warn.style.display = 'none';
-      input.value = '';
-      await addDoc(collection(db, 'orders', orderId, 'messages'), {
-        senderId: currentUser.uid,
-        senderName: currentUser.displayName || currentUser.email?.split('@')[0] || 'User',
-        text,
-        createdAt: serverTimestamp()
-      });
+      $("chatSendBtn").disabled = true;
+      try {
+        await addDoc(collection(db, "orders", orderId, "messages"), {
+          senderId: currentUser.uid,
+          senderName: currentUserData?.name || currentUser.displayName || currentUser.email,
+          senderRole: userRoleInOrder,
+          text,
+          createdAt: serverTimestamp()
+        });
+        input.value = "";
+      } catch (err) {
+        showToast("Failed to send message: " + err.message, "err");
+      } finally {
+        $("chatSendBtn").disabled = false;
+      }
     });
 
-    // Upload payment slip (compressed JPG)
-    document.getElementById('slipForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const file = document.getElementById('slipFile').files?.[0];
+    // Payment slip selection (private Base64 in Firestore)
+    $("slipFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      const btn = document.getElementById('uploadSlipBtn');
+      const st = $("slipUploadStatus");
+      st.className = "upload-status";
+      st.textContent = "Compressing slip securely...";
+      try {
+        pendingSlipBase64 = await compressImageToBase64(file, 1000, 0.72);
+        $("slipPreviewImg").src = pendingSlipBase64;
+        $("slipPreviewImg").style.display = "block";
+        st.className = "upload-status ok";
+        st.textContent = "✓ Slip ready to submit (stored privately in Firestore).";
+      } catch (err) {
+        pendingSlipBase64 = "";
+        st.className = "upload-status err";
+        st.textContent = err.message;
+      }
+    });
+
+    $("submitSlipBtn").addEventListener("click", async () => {
+      if (!pendingSlipBase64) {
+        showToast("Please select a payment slip image first.", "err");
+        return;
+      }
+      const btn = $("submitSlipBtn");
       btn.disabled = true;
-      btn.textContent = 'Uploading...';
-
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const img = new Image();
-        img.onload = async () => {
-          const scale = Math.min(1, 900 / img.width);
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          const dataUrl = c.toDataURL('image/jpeg', 0.65);
-
-          try {
-            await updateDoc(doc(db, 'orders', orderId), {
-              paymentSlip: dataUrl,
-              status: 'payment_review',
-              slipUploadedAt: serverTimestamp()
-            });
-            showToast('Payment slip submitted! Waiting for Admin verification.');
-          } catch (err) {
-            showToast('Failed to upload slip.');
-          } finally {
-            btn.disabled = false;
-            btn.textContent = 'Submit Slip for Admin Verification';
-          }
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(file);
+      btn.textContent = "Submitting...";
+      try {
+        const refText = $("slipRefInput").value.trim();
+        await updateDoc(doc(db, "orders", orderId), {
+          paymentSlipData: pendingSlipBase64,
+          paymentRef: refText,
+          status: "payment_review",
+          slipSubmittedAt: serverTimestamp()
+        });
+        await postSystemMessage(`Payment slip submitted by Client${refText ? ` (Ref: ${refText})` : ""}. Waiting for Admin verification.`);
+        showToast("Payment slip submitted for Admin review!");
+      } catch (err) {
+        showToast("Error submitting slip: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Payment Slip for Review";
+      }
     });
 
-    // Designer delivery submit
-    document.getElementById('deliveryForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await updateDoc(doc(db, 'orders', orderId), {
-        deliveryPreview: document.getElementById('delPreview').value.trim(),
-        deliveryFinalUrl: document.getElementById('delFinal').value.trim(),
-        deliveryNote: document.getElementById('delNote').value.trim(),
-        status: 'delivered',
-        deliveredAt: serverTimestamp()
-      });
-      showToast('Order delivered! Waiting for client approval.');
-    });
+    // Cloudflare R2 Final Deliverable Upload
+    $("r2FinalInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const st = $("r2FinalStatus");
+      const pWrap = $("finalProgWrap");
+      const pFill = $("finalProgFill");
 
-    // Client approve order (24h clearance + completedOrders +1)
-    window.approveOrder = async function() {
-      if (!confirm('Approve this design and unlock the final download?')) return;
-      const clearDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
-      const orderRef = doc(db, 'orders', orderId);
-
-      await updateDoc(orderRef, {
-        status: 'completed',
-        clearanceAt: Timestamp.fromDate(clearDate)
-      });
+      st.className = "upload-status";
+      st.textContent = `Uploading "${file.name}" (${(file.size / 1024 / 1024).toFixed(2)} MB) to Cloudflare R2...`;
+      pWrap.style.display = "block";
+      pFill.style.width = "35%";
 
       try {
-        const oSnap = await getDoc(orderRef);
-        const gigId = oSnap.exists() ? oSnap.data().gigId : null;
-        if (gigId) {
-          await updateDoc(doc(db, 'gigs', gigId), {
-            completedOrders: increment(1)
-          });
-        }
+        const result = await uploadToR2(file, "deliveries");
+        pFill.style.width = "100%";
+        $("deliveryFileUrl").value = result.url;
+        uploadedFinalName = file.name;
+        st.className = "upload-status ok";
+        st.textContent = `✓ Uploaded to R2: ${file.name}`;
+        showToast("Final deliverable uploaded to Cloudflare R2!");
       } catch (err) {
-        console.warn('Could not increment completedOrders:', err);
+        pFill.style.width = "0%";
+        pWrap.style.display = "none";
+        st.className = "upload-status err";
+        st.textContent = err.message;
+        showToast("R2 upload failed: " + err.message, "err");
       }
-
-      showToast('Order approved! Final files unlocked & 24h designer payout started.');
-    };
-
-    window.requestRevision = async function() {
-      await updateDoc(doc(db, 'orders', orderId), { status: 'in progress' });
-      showToast('Revision requested. Please explain changes in chat.');
-    };
-
-    // Review submit
-    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const rating = Number(document.getElementById('revRating').value);
-      const comment = document.getElementById('revComment').value.trim();
-      await addDoc(collection(db, 'reviews'), {
-        orderId,
-        gigId: orderData.gigId || null,
-        clientId: currentUser.uid,
-        clientName: currentUser.displayName || 'Client',
-        designerId: orderData.designerId || null,
-        rating,
-        comment,
-        createdAt: serverTimestamp()
-      });
-      await updateDoc(doc(db, 'orders', orderId), { reviewed: true });
-      showToast('Thank you for your review!');
     });
 
-    // Boot
-    onAuthStateChanged(auth, async (user) => {
-      if (!orderId) {
-        document.getElementById('gateTitle').textContent = 'Invalid Order Link';
-        document.getElementById('gateDesc').textContent = 'No Order ID found in the URL.';
+    // Cloudflare R2 Optional Preview Image Upload
+    $("r2PreviewInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const st = $("r2PreviewStatus");
+      st.className = "upload-status";
+      st.textContent = "Uploading preview image to Cloudflare R2...";
+      try {
+        const result = await uploadToR2(file, "deliveries");
+        uploadedPreviewUrl = result.url;
+        $("deliveryPreviewThumb").src = result.url;
+        $("deliveryPreviewThumb").style.display = "block";
+        st.className = "upload-status ok";
+        st.textContent = `✓ Preview uploaded: ${file.name}`;
+        showToast("Preview image uploaded!");
+      } catch (err) {
+        st.className = "upload-status err";
+        st.textContent = err.message;
+        showToast("Preview upload failed: " + err.message, "err");
+      }
+    });
+
+    // Submit Delivery
+    $("submitDeliveryBtn").addEventListener("click", async () => {
+      const deliveryUrl = $("deliveryFileUrl").value.trim();
+      const deliveryNote = $("deliveryNote").value.trim();
+      if (!deliveryUrl) {
+        showToast("Please upload a final file to R2 or paste a valid URL.", "err");
         return;
       }
+
+      const btn = $("submitDeliveryBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Delivery...";
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          deliveryUrl,
+          deliveryFileName: uploadedFinalName || currentOrder.deliveryFileName || "Final Deliverable",
+          deliveryPreviewUrl: uploadedPreviewUrl || currentOrder.deliveryPreviewUrl || "",
+          deliveryNote,
+          status: "delivered",
+          deliveredAt: serverTimestamp()
+        });
+        await postSystemMessage("Designer submitted the final delivery. Please review and approve to unlock the final file.");
+        showToast("Delivery submitted to client!");
+      } catch (err) {
+        showToast("Failed to submit delivery: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Delivery to Client";
+      }
+    });
+
+    // Client Approve Delivery (24-hour payout clearance + gig completedOrders +1)
+    $("approveDeliveryBtn").addEventListener("click", async () => {
+      if (!confirm("Approve this delivery? This will unlock the final file download and complete the order.")) return;
+      const btn = $("approveDeliveryBtn");
+      btn.disabled = true;
+      btn.textContent = "Approving...";
+      try {
+        const clearanceAt = Timestamp.fromMillis(Date.now() + PAYOUT_CLEARANCE_MS);
+        await updateDoc(doc(db, "orders", orderId), {
+          status: "completed",
+          completedAt: serverTimestamp(),
+          clearanceAt
+        });
+
+        if (currentOrder?.gigId) {
+          try {
+            await updateDoc(doc(db, "gigs", currentOrder.gigId), {
+              completedOrders: increment(1)
+            });
+          } catch (gErr) {
+            console.warn("Could not increment gig completedOrders:", gErr);
+          }
+        }
+
+        await postSystemMessage("Order approved & completed! Final deliverable is now unlocked. Designer payout clears in 24 hours.");
+        showToast("Delivery approved! Final file unlocked.");
+      } catch (err) {
+        showToast("Failed to approve delivery: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✓ Approve Delivery & Unlock File";
+      }
+    });
+
+    // Request Revision
+    $("requestRevisionBtn").addEventListener("click", async () => {
+      const reason = $("revisionReason").value.trim();
+      if (!reason) {
+        showToast("Please describe the revision changes you need.", "err");
+        return;
+      }
+      const btn = $("requestRevisionBtn");
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          status: "in_progress",
+          lastRevisionNote: reason,
+          revisionRequestedAt: serverTimestamp()
+        });
+        await postSystemMessage(`Client requested a revision: ${reason}`);
+        $("revisionReason").value = "";
+        showToast("Revision requested. Order moved back to In Progress.");
+      } catch (err) {
+        showToast("Failed to request revision: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Star Rating Picker
+    document.querySelectorAll(".star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedRating = Number(btn.dataset.val);
+        document.querySelectorAll(".star-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.val) <= selectedRating);
+        });
+      });
+    });
+
+    // Submit Review + Auto-recalculate gig rating & reviewCount
+    $("submitReviewBtn").addEventListener("click", async () => {
+      const comment = $("reviewComment").value.trim();
+      if (!comment) {
+        showToast("Please write a short review comment.", "err");
+        return;
+      }
+
+      const btn = $("submitReviewBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Review...";
+
+      try {
+        // 1. Save review doc (one per order)
+        await setDoc(doc(db, "reviews", orderId), {
+          orderId,
+          gigId: currentOrder.gigId || "",
+          gigTitle: currentOrder.gigTitle || "",
+          designerId: currentOrder.designerId || "",
+          clientId: currentUser.uid,
+          clientName: currentUserData?.name || currentUser.displayName || "Client",
+          rating: selectedRating,
+          comment,
+          createdAt: serverTimestamp()
+        });
+
+        // 2. Mark order reviewed
+        await updateDoc(doc(db, "orders", orderId), {
+          reviewed: true,
+          reviewRating: selectedRating,
+          reviewComment: comment,
+          reviewedAt: serverTimestamp()
+        });
+
+        // 3. Auto-recalculate average rating & reviewCount on gigs/{gigId}
+        if (currentOrder.gigId) {
+          try {
+            const rq = query(collection(db, "reviews"), where("gigId", "==", currentOrder.gigId));
+            const rSnap = await getDocs(rq);
+            let sum = 0;
+            let count = 0;
+            rSnap.forEach((docItem) => {
+              const rVal = Number(docItem.data()?.rating || 0);
+              if (rVal > 0) {
+                sum += rVal;
+                count += 1;
+              }
+            });
+            const avgRating = count > 0 ? Math.round((sum / count) * 10) / 10 : selectedRating;
+            await updateDoc(doc(db, "gigs", currentOrder.gigId), {
+              rating: avgRating,
+              reviewCount: count
+            });
+          } catch (gErr) {
+            console.warn("Gig rating auto-update warning (check Firestore rules):", gErr);
+          }
+        }
+
+        await postSystemMessage(`Client left a ${selectedRating}★ review for this order.`);
+        showToast("Review submitted & gig rating updated!");
+      } catch (err) {
+        showToast("Failed to submit review: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Review";
+      }
+    });
+
+    // Auth & Init
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        document.getElementById('gateTitle').textContent = 'Sign In Required';
-        document.getElementById('gateDesc').textContent = 'Order Rooms are private. Sign in to view this order.';
-        document.getElementById('gateBtn').href = `auth.html?next=${encodeURIComponent(location.pathname + location.search)}`;
-        document.getElementById('gateBtn').style.display = 'inline-flex';
+        const nextUrl = encodeURIComponent(window.location.href);
+        window.location.href = `auth.html?next=${nextUrl}`;
+        return;
+      }
+      if (!orderId) {
+        showError("Missing Order ID", "Please open this Order Room from your dashboard.");
         return;
       }
 
       currentUser = user;
-      const uSnap = await getDoc(doc(db, 'users', user.uid));
-      userRole = uSnap.exists() ? uSnap.data().role : 'client';
-      document.getElementById('backDashBtn').href =
-        userRole === 'admin' ? 'admin.html' : userRole === 'designer' ? 'designer-dashboard.html' : 'client-dashboard.html';
+      try {
+        const uSnap = await getDoc(doc(db, "users", user.uid));
+        currentUserData = uSnap.exists() ? uSnap.data() : { role: "client", name: user.displayName || user.email };
 
-      onSnapshot(doc(db, 'orders', orderId), (snap) => {
-        if (!snap.exists()) {
-          document.getElementById('gateTitle').textContent = 'Order Not Found';
-          document.getElementById('gateDesc').textContent = 'This order does not exist or has been removed.';
+        const oRef = doc(db, "orders", orderId);
+        const initialSnap = await getDoc(oRef);
+        if (!initialSnap.exists()) {
+          showError("Order Not Found", `No order found with ID #${orderId}.`);
           return;
         }
-        const o = snap.data();
-        if (userRole !== 'admin' && o.clientId !== user.uid && o.designerId !== user.uid) {
-          document.getElementById('gateTitle').textContent = 'Access Denied';
-          document.getElementById('gateDesc').textContent = 'You are not a participant in this Order Room.';
+
+        const initialData = initialSnap.data();
+        const isAdmin = currentUserData.role === "admin";
+        const isDesigner = initialData.designerId === user.uid;
+        const isClient = initialData.clientId === user.uid;
+
+        if (!isAdmin && !isDesigner && !isClient) {
+          showError("Access Denied", "Only the Client, Designer, or Admin can view this Order Room.");
           return;
         }
-        document.getElementById('accessGate').style.display = 'none';
-        document.getElementById('roomShell').style.display = 'block';
-        renderOrder(o);
-      }, () => {
-        document.getElementById('gateTitle').textContent = 'Permission Denied';
-        document.getElementById('gateDesc').textContent = 'Check your account login or Firestore rules.';
-      });
 
-      listenMessages();
+        userRoleInOrder = isAdmin ? "admin" : isDesigner ? "designer" : "client";
+
+        // Realtime order listener
+        unsubOrder = onSnapshot(oRef, (snap) => {
+          if (snap.exists()) renderOrder(snap.data());
+        });
+        listenMessages();
+      } catch (err) {
+        showError("Error Loading Order", err.message || "Please try again later.");
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (unsubOrder) unsubOrder();
+      if (unsubMsgs) unsubMsgs();
     });
   </script>
 </body>
