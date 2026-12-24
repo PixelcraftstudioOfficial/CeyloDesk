@@ -27,6 +27,7 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:10px; font-family:inherit; font-weight:700; font-size:.86rem; border:none; cursor:pointer; white-space:nowrap; }
     .btn-primary { background:var(--accent); color:#062117; }
     .btn-primary:hover:not(:disabled) { background:var(--accent-hover); }
+    .btn-primary:disabled { opacity:.55; cursor:not-allowed; }
     .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
     .btn-outline:hover { border-color:var(--border-strong); color:var(--accent); }
     .btn-danger { background:var(--danger-soft); color:#FCA5A5; border:1px solid rgba(239,68,68,.35); }
@@ -40,9 +41,7 @@
     .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; white-space:nowrap; }
     .b-emerald { background:var(--accent-soft); color:var(--accent); border:1px solid var(--border-strong); }
     .b-gold { background:var(--gold-soft); color:var(--gold); }
-    .b-info { background:var(--info-soft); color:var(--info); }
     .b-danger { background:var(--danger-soft); color:var(--danger); }
-    .b-purple { background:rgba(167,139,250,.16); color:#C4B5FD; }
     .kyc-banner { display:none; margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--gold-soft); border:1px solid rgba(245,158,11,.35); color:#FEF3C7; font-size:.88rem; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
     .kyc-banner.show { display:flex; }
     .kpi-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:20px; }
@@ -73,9 +72,9 @@
     .balance-big { font-family:'Plus Jakarta Sans',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); margin:6px 0; }
     .countdown { font-size:.78rem; font-weight:700; color:var(--gold); background:var(--gold-soft); padding:3px 8px; border-radius:6px; display:inline-block; }
     .empty-state { text-align:center; padding:46px 24px; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); color:var(--muted); }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(5,8,15,.8); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; z-index:120; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(5,8,15,.82); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; z-index:120; }
     .modal-backdrop.open { display:flex; }
-    .modal-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:100%; max-width:760px; max-height:90vh; overflow-y:auto; padding:26px; }
+    .modal-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:100%; max-width:780px; max-height:90vh; overflow-y:auto; padding:26px; }
     .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
     .close-btn { background:none; border:none; color:var(--muted); font-size:1.5rem; cursor:pointer; }
     .form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -85,6 +84,9 @@
     .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
     label { font-size:.78rem; font-weight:600; color:#CBD5E1; }
     input,select,textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:9px 11px; color:var(--text); font-family:inherit; font-size:.88rem; outline:none; }
+    .upload-zone { border:1px dashed var(--border-strong); border-radius:12px; padding:14px; background:rgba(0,208,132,.04); margin-bottom:12px; }
+    .upload-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    #gCoverPreview { width:128px; height:80px; object-fit:cover; border-radius:8px; border:1px solid var(--border); display:none; }
     .toast { position:fixed; bottom:22px; right:22px; background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text); padding:12px 18px; border-radius:12px; font-size:.86rem; font-weight:600; display:none; z-index:150; }
     .toast.show { display:block; }
     footer { margin-top:auto; border-top:1px solid var(--border); background:rgba(17,24,39,.6); padding:20px 24px; color:var(--muted); font-size:.84rem; }
@@ -139,7 +141,7 @@
     <section id="tab-orders" class="tab-panel active"><div id="ordersContainer"><div class="empty-state">Loading orders...</div></div></section>
     <section id="tab-gigs" class="tab-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-        <p style="font-size:.88rem;color:var(--muted);">Complete more orders to rank higher automatically. Contact Admin for <strong>PROMOTED</strong> boost.</p>
+        <p style="font-size:.88rem;color:var(--muted);">Upload cover images directly to Cloudflare R2. Click <strong>Edit</strong> anytime to update pricing or details.</p>
         <button type="button" id="tabCreateGigBtn" class="btn btn-primary btn-sm">+ Create New Gig</button>
       </div>
       <div id="gigsContainer" class="gig-grid"><div class="empty-state" style="grid-column:1/-1;">Loading gigs...</div></div>
@@ -166,7 +168,7 @@
           <form id="payoutForm">
             <div class="form-group"><label>Amount (LKR) *</label><input type="number" id="payAmount" min="1000" step="50" required /></div>
             <div class="form-group"><label>Note (Optional)</label><input type="text" id="payNote" placeholder="Bank note" maxlength="100" /></div>
-            <button type="submit" id="requestPayoutBtn" class="btn btn-primary" style="width:100%;">Request Bank Payout</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Request Bank Payout</button>
           </form>
         </div>
         <div class="table-card"><div style="padding:18px 20px;border-bottom:1px solid var(--border);"><h3>Payout History</h3><p style="font-size:.82rem;color:var(--muted);">Target SLA: Within 24 hours after approval.</p></div><div id="payoutsContainer">Loading...</div></div>
@@ -174,15 +176,29 @@
     </section>
   </main>
 
+  <!-- Create / Edit Gig Modal -->
   <div id="gigModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-head"><h2>Create New Gig</h2><button type="button" id="closeGigModal" class="close-btn">×</button></div>
+      <div class="modal-head"><h2 id="gigModalTitle">Create New Gig</h2><button type="button" id="closeGigModal" class="close-btn">×</button></div>
       <form id="gigForm">
+        <input type="hidden" id="editingGigId" value="" />
         <div class="form-grid-2">
           <div class="form-group"><label>Gig Title *</label><input type="text" id="gTitle" placeholder="I will design a modern minimalist logo" required maxlength="90" /></div>
           <div class="form-group"><label>Category *</label><select id="gCategory" required><option value="Logo & Branding">Logo &amp; Branding</option></select></div>
         </div>
-        <div class="form-group"><label>Cover Image URL *</label><input type="url" id="gCover" placeholder="https://..." required /></div>
+
+        <div class="upload-zone">
+          <label style="margin-bottom:8px;display:block;color:var(--accent);">Cover Image Upload (Cloudflare R2 — JPG/PNG/WebP)</label>
+          <div class="upload-row">
+            <img id="gCoverPreview" alt="Cover preview" />
+            <div style="flex:1;min-width:200px;">
+              <input type="file" id="gCoverFile" accept="image/*" style="margin-bottom:6px;" />
+              <div id="uploadStatus" style="font-size:.78rem;color:var(--muted);">Or paste an image URL below:</div>
+              <input type="url" id="gCover" placeholder="https://pub-...r2.dev/gigs/..." required style="margin-top:6px;" />
+            </div>
+          </div>
+        </div>
+
         <div class="form-group"><label>Description *</label><textarea id="gDesc" rows="3" required></textarea></div>
         <div class="row-3">
           <div class="pkg-box"><h4>Basic</h4><div class="form-group"><label>USD</label><input type="number" id="bUSD" value="15" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="bLKR" value="4500" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="bDays" value="3" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="bRevs" value="2" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="bDesc" value="1 concept + PNG/JPG" required /></div></div>
@@ -201,19 +217,62 @@
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, addDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+    const R2_UPLOAD_URL = "https://ceylodesk-upload.lakmalvivo.workers.dev";
     const firebaseConfig = { apiKey:"AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain:"ceylodesk.firebaseapp.com", projectId:"ceylodesk", storageBucket:"ceylodesk.firebasestorage.app", messagingSenderId:"668943767347", appId:"1:668943767347:web:63f7f953d9479e5f8d5046", measurementId:"G-3KVGMPNH0W" };
     const DEFAULT_CATS=['Logo & Branding','Social Media','UI/UX Design','Video Editing','Print & Flyers','Thumbnails','Web Design','Typing & Data Entry','Business Cards'];
     const DESIGNER_FEE_RATE=0.15, MIN_PAYOUT_LKR=1000;
     const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 
-    let currentUser=null, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], earningsChart=null;
+    let currentUser=null, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], gigsCache=[], earningsChart=null, isUploading=false;
     function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
     function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-    // Dynamic categories dropdown synced from Admin
+    // Upload helper to Cloudflare R2
+    async function uploadToR2(file, folder='gigs'){
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('folder', folder);
+      const res = await fetch(R2_UPLOAD_URL, { method:'POST', body:fd });
+      const data = await res.json();
+      if(!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+      return data.url;
+    }
+
+    document.getElementById('gCoverFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if(!file) return;
+      const status = document.getElementById('uploadStatus');
+      const btn = document.getElementById('publishGigBtn');
+      const prev = document.getElementById('gCoverPreview');
+      isUploading = true; btn.disabled = true;
+      status.style.color = 'var(--gold)';
+      status.textContent = 'Uploading image to Cloudflare R2...';
+      try {
+        const url = await uploadToR2(file, 'gigs');
+        document.getElementById('gCover').value = url;
+        prev.src = url; prev.style.display = 'block';
+        status.style.color = 'var(--accent)';
+        status.textContent = '✓ Uploaded to R2 successfully!';
+      } catch(err) {
+        status.style.color = 'var(--danger)';
+        status.textContent = 'Upload failed: ' + err.message;
+      } finally {
+        isUploading = false; btn.disabled = false;
+      }
+    });
+
+    document.getElementById('gCover').addEventListener('input', (e) => {
+      const prev = document.getElementById('gCoverPreview');
+      if(e.target.value.trim()) { prev.src = e.target.value.trim(); prev.style.display = 'block'; }
+      else prev.style.display = 'none';
+    });
+
+    // Dynamic categories dropdown
     onSnapshot(doc(db,'site_settings','categories'),snap=>{
       const list=snap.exists()&&Array.isArray(snap.data().list)&&snap.data().list.length?snap.data().list:DEFAULT_CATS;
-      document.getElementById('gCategory').innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      const sel=document.getElementById('gCategory'); const currVal=sel.value;
+      sel.innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if(currVal && list.includes(currVal)) sel.value=currVal;
     },()=>{ document.getElementById('gCategory').innerHTML=DEFAULT_CATS.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); });
 
     document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
@@ -226,29 +285,66 @@
     document.getElementById('logoutBtn').addEventListener('click',async()=>{ await signOut(auth); location.href='index.html'; });
 
     const gigModal=document.getElementById('gigModal');
-    ['openGigModalBtn','heroCreateGigBtn','tabCreateGigBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>gigModal.classList.add('open')));
+    function openCreateModal(){
+      document.getElementById('editingGigId').value='';
+      document.getElementById('gigModalTitle').textContent='Create New Gig';
+      document.getElementById('publishGigBtn').textContent='Publish Gig';
+      document.getElementById('gigForm').reset();
+      document.getElementById('gCoverPreview').style.display='none';
+      document.getElementById('uploadStatus').textContent='Or paste an image URL below:';
+      document.getElementById('uploadStatus').style.color='var(--muted)';
+      gigModal.classList.add('open');
+    }
+    window.openEditGig = (id) => {
+      const g = gigsCache.find(x => x.id === id);
+      if(!g) return;
+      document.getElementById('editingGigId').value = id;
+      document.getElementById('gigModalTitle').textContent = 'Edit Gig';
+      document.getElementById('publishGigBtn').textContent = 'Save Changes';
+      document.getElementById('gTitle').value = g.title || '';
+      document.getElementById('gCategory').value = g.category || DEFAULT_CATS[0];
+      document.getElementById('gCover').value = g.coverImage || g.cover || '';
+      document.getElementById('gDesc').value = g.description || '';
+      const prev = document.getElementById('gCoverPreview');
+      if(g.coverImage || g.cover){ prev.src = g.coverImage || g.cover; prev.style.display = 'block'; }
+      const b=g.packages?.basic||{}, s=g.packages?.standard||{}, p=g.packages?.premium||{};
+      bUSD.value=b.usd??15; bLKR.value=b.lkr??4500; bDays.value=b.days??3; bRevs.value=b.revisions??2; bDesc.value=b.desc||'';
+      sUSD.value=s.usd??30; sLKR.value=s.lkr??9000; sDays.value=s.days??5; sRevs.value=s.revisions??4; sDesc.value=s.desc||'';
+      pUSD.value=p.usd??55; pLKR.value=p.lkr??16500; pDays.value=p.days??7; pRevs.value=p.revisions??99; pDesc.value=p.desc||'';
+      gigModal.classList.add('open');
+    };
+    ['openGigModalBtn','heroCreateGigBtn','tabCreateGigBtn'].forEach(id=>document.getElementById(id).addEventListener('click',openCreateModal));
     ['closeGigModal','cancelGigModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>gigModal.classList.remove('open')));
 
     document.getElementById('gigForm').addEventListener('submit',async e=>{
-      e.preventDefault(); if(!currentUser)return;
-      const btn=document.getElementById('publishGigBtn'); btn.disabled=true; btn.textContent='Publishing...';
+      e.preventDefault(); if(!currentUser || isUploading) return;
+      const editId = document.getElementById('editingGigId').value;
+      const btn=document.getElementById('publishGigBtn'); btn.disabled=true; btn.textContent=editId?'Saving...':'Publishing...';
+      const payload = {
+        title:document.getElementById('gTitle').value.trim(),
+        category:document.getElementById('gCategory').value,
+        coverImage:document.getElementById('gCover').value.trim(),
+        description:document.getElementById('gDesc').value.trim(),
+        packages:{
+          basic:{usd:Number(bUSD.value),lkr:Number(bLKR.value),days:Number(bDays.value),revisions:Number(bRevs.value),desc:bDesc.value.trim()},
+          standard:{usd:Number(sUSD.value),lkr:Number(sLKR.value),days:Number(sDays.value),revisions:Number(sRevs.value),desc:sDesc.value.trim()},
+          premium:{usd:Number(pUSD.value),lkr:Number(pLKR.value),days:Number(pDays.value),revisions:Number(pRevs.value),desc:pDesc.value.trim()}
+        }
+      };
       try {
-        await addDoc(collection(db,'gigs'),{
-          designerId:currentUser.uid, designerName,
-          title:document.getElementById('gTitle').value.trim(),
-          category:document.getElementById('gCategory').value,
-          coverImage:document.getElementById('gCover').value.trim(),
-          description:document.getElementById('gDesc').value.trim(),
-          status:'active', completedOrders:0, rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0,
-          packages:{
-            basic:{usd:Number(bUSD.value),lkr:Number(bLKR.value),days:Number(bDays.value),revisions:Number(bRevs.value),desc:bDesc.value.trim()},
-            standard:{usd:Number(sUSD.value),lkr:Number(sLKR.value),days:Number(sDays.value),revisions:Number(sRevs.value),desc:sDesc.value.trim()},
-            premium:{usd:Number(pUSD.value),lkr:Number(pLKR.value),days:Number(pDays.value),revisions:Number(pRevs.value),desc:pDesc.value.trim()}
-          },
-          createdAt:serverTimestamp()
-        });
-        document.getElementById('gigForm').reset(); gigModal.classList.remove('open'); showToast('Gig published!');
-      } catch { showToast('Failed to publish gig.'); } finally { btn.disabled=false; btn.textContent='Publish Gig'; }
+        if(editId){
+          await updateDoc(doc(db,'gigs',editId), payload);
+          showToast('Gig updated!');
+        } else {
+          await addDoc(collection(db,'gigs'), {
+            ...payload, designerId:currentUser.uid, designerName, status:'active',
+            completedOrders:0, rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0,
+            createdAt:serverTimestamp()
+          });
+          showToast('Gig published live!');
+        }
+        gigModal.classList.remove('open');
+      } catch { showToast('Failed to save gig.'); } finally { btn.disabled=false; btn.textContent=editId?'Save Changes':'Publish Gig'; }
     });
 
     window.toggleGigStatus=async(id,st)=>{ await updateDoc(doc(db,'gigs',id),{status:st==='active'?'paused':'active'}); showToast('Updated.'); };
@@ -315,11 +411,11 @@
       } catch {}
       onSnapshot(query(collection(db,'orders'),where('designerId','==',user.uid)),s=>{ ordersCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); recalc(); });
       onSnapshot(query(collection(db,'gigs'),where('designerId','==',user.uid)),s=>{
-        const gs=s.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('cntGigs').textContent=gs.length;
-        document.getElementById('gigsContainer').innerHTML=!gs.length?'<div class="empty-state" style="grid-column:1/-1;"><h3>No gigs yet</h3></div>':gs.map(g=>{
+        gigsCache=s.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('cntGigs').textContent=gigsCache.length;
+        document.getElementById('gigsContainer').innerHTML=!gigsCache.length?'<div class="empty-state" style="grid-column:1/-1;"><h3>No gigs yet</h3></div>':gigsCache.map(g=>{
           const cover=g.coverImage||g.cover||'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
           const promo=g.isPromoted&&(!g.promotedUntil||(g.promotedUntil.toMillis?g.promotedUntil.toMillis():new Date(g.promotedUntil).getTime())>Date.now());
-          return `<article class="gig-card ${promo?'promoted':''}"><div class="gig-media"><img src="${escapeHtml(cover)}" /><div class="gig-badge-top"><span class="badge ${g.status==='active'?'b-emerald':'b-gold'}">${escapeHtml(g.status||'active')}</span>${promo?'<span class="badge" style="background:#F59E0B;color:#1a1200;">★ Promoted</span>':''}</div></div><div class="gig-body"><div style="font-weight:700;">${escapeHtml(g.title)}</div><div style="font-size:.8rem;color:var(--muted);">${escapeHtml(g.category||'')} • ${Number(g.completedOrders||0)} orders</div><div class="gig-actions"><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-sm">View</a><button type="button" class="btn btn-outline btn-sm" onclick="toggleGigStatus('${escapeHtml(g.id)}','${escapeHtml(g.status||'active')}')">${g.status==='active'?'Pause':'Enable'}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteGig('${escapeHtml(g.id)}')">Del</button></div></div></article>`;
+          return `<article class="gig-card ${promo?'promoted':''}"><div class="gig-media"><img src="${escapeHtml(cover)}" /><div class="gig-badge-top"><span class="badge ${g.status==='active'?'b-emerald':'b-gold'}">${escapeHtml(g.status||'active')}</span>${promo?'<span class="badge" style="background:#F59E0B;color:#1a1200;">★ Promoted</span>':''}</div></div><div class="gig-body"><div style="font-weight:700;">${escapeHtml(g.title)}</div><div style="font-size:.8rem;color:var(--muted);">${escapeHtml(g.category||'')} • ${Number(g.completedOrders||0)} orders</div><div class="gig-actions"><button type="button" class="btn btn-primary btn-sm" onclick="openEditGig('${escapeHtml(g.id)}')">Edit</button><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-sm">View</a><button type="button" class="btn btn-outline btn-sm" onclick="toggleGigStatus('${escapeHtml(g.id)}','${escapeHtml(g.status||'active')}')">${g.status==='active'?'Pause':'Enable'}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteGig('${escapeHtml(g.id)}')">Del</button></div></div></article>`;
         }).join('');
       });
       onSnapshot(query(collection(db,'payouts'),where('designerId','==',user.uid)),s=>{
