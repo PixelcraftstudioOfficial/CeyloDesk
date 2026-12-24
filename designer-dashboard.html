@@ -4,456 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Designer Hub &amp; ERP — CeyloDesk</title>
-  <meta name="description" content="Manage your CeyloDesk gigs, active orders, earnings chart, 24-hour clearance countdown, and bank payouts." />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="apple-touch-icon" href="favicon.jpg" />
-  <meta property="og:image" content="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
-    :root {
-      --bg: #0B0F19;
-      --surface: #111827;
-      --surface-2: #161f33;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(0, 208, 132, 0.35);
-      --accent: #00D084;
-      --accent-hover: #00b372;
-      --accent-soft: rgba(0, 208, 132, 0.12);
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --gold: #F59E0B;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --info: #38BDF8;
-      --info-soft: rgba(56, 189, 248, 0.14);
-      --danger: #EF4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --radius: 14px;
-      --max-w: 1260px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 5%, rgba(0, 208, 132, 0.09), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.05), transparent 30%);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    a { color: inherit; text-decoration: none; }
-
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 70;
-      background: rgba(11, 15, 25, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 13px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      display: inline-flex;
-      align-items: baseline;
-    }
-    .brand .ceylo, .brand .dot { color: var(--accent); }
-    .brand .hub-tag {
-      margin-left: 8px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .nav-link { color: var(--muted); font-size: 0.88rem; font-weight: 500; }
-    .nav-link:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-    .btn-primary { background: var(--accent); color: #062117; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--border-strong); color: var(--accent); }
-    .btn-danger { background: var(--danger-soft); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .btn-danger:hover { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
-
-    /* Profile Header */
-    .hero-card {
-      margin-top: 26px;
-      background: linear-gradient(135deg, rgba(0, 208, 132, 0.12), rgba(17, 24, 39, 0.96) 55%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .hero-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0; }
-    .avatar-lg {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #062117;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.7rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 3px solid rgba(0, 208, 132, 0.4);
-    }
-    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-left h1 { font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .hero-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-    .b-emerald { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
-    .b-gold { background: var(--gold-soft); color: var(--gold); }
-    .b-info { background: var(--info-soft); color: var(--info); }
-    .b-danger { background: var(--danger-soft); color: var(--danger); }
-    .b-purple { background: rgba(167, 139, 250, 0.16); color: #C4B5FD; }
-
-    /* KYC Alert Strip */
-    .kyc-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #FEF3C7;
-      font-size: 0.88rem;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .kyc-banner.show { display: flex; }
-
-    /* KPI Row */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
-    .kpi-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-    .kpi-val.emerald { color: var(--accent); }
-    .kpi-val.gold { color: var(--gold); }
-    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-top: 26px;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 12px 18px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-    .tab-count {
-      margin-left: 6px;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-    .tab-btn.active .tab-count { background: var(--accent-soft); color: var(--accent); }
-
-    .tab-panel { display: none; padding: 24px 0 60px; }
-    .tab-panel.active { display: block; }
-
-    /* Table Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 20px;
-    }
-    .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.87rem; }
-    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { background: var(--surface-2); color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .order-id { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--accent); }
-
-    /* Gigs Grid */
-    .gig-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .gig-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .gig-card.promoted { border-color: rgba(245, 158, 11, 0.6); }
-    .gig-media { position: relative; aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; }
-    .gig-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .gig-badge-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      display: flex;
-      gap: 6px;
-    }
-    .gig-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .gig-title { font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
-    .gig-stats-row { display: flex; gap: 10px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
-    .gig-actions {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* Payout Box */
-    .payout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .balance-big {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 6px 0;
-    }
-
-    .countdown {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 46px 24px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-    .empty-state h3 { color: var(--text); margin-bottom: 6px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 15, 0.8);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 120;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
-    .close-btn:hover { color: var(--text); }
-
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-    .pkg-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .pkg-box h4 { font-size: 0.92rem; color: var(--accent); margin-bottom: 10px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    label { font-size: 0.78rem; font-weight: 600; color: #CBD5E1; }
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: none;
-      z-index: 150;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-    .toast.show { display: block; }
-
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      background: rgba(17, 24, 39, 0.6);
-      padding: 20px 24px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-    @media (max-width: 1080px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .gig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .payout-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .row-3, .form-grid-2, .gig-grid { grid-template-columns: 1fr; }
-    }
-    @media print {
-      .navbar, .tabs, .btn, .kyc-banner, footer, .modal-backdrop { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card, .table-card, .kpi-card, .hero-card { border: 1px solid #ddd; background: #fff; color: #000; }
-      .tab-panel { display: none !important; }
-      #tab-earnings { display: block !important; }
-    }
+    :root { --bg:#0B0F19; --surface:#111827; --surface-2:#161f33; --border:rgba(148,163,184,.14); --border-strong:rgba(0,208,132,.35); --accent:#00D084; --accent-hover:#00b372; --accent-soft:rgba(0,208,132,.12); --text:#F8FAFC; --muted:#94A3B8; --gold:#F59E0B; --gold-soft:rgba(245,158,11,.14); --info:#38BDF8; --info-soft:rgba(56,189,248,.14); --danger:#EF4444; --danger-soft:rgba(239,68,68,.14); --radius:14px; --max-w:1260px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; line-height:1.55; min-height:100vh; display:flex; flex-direction:column; }
+    h1,h2,h3,h4,.brand { font-family:'Plus Jakarta Sans','Inter',sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:var(--max-w); margin:0 auto; padding:0 24px; width:100%; }
+    .navbar { position:sticky; top:0; z-index:70; background:rgba(11,15,25,.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:var(--max-w); margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-size:1.5rem; font-weight:800; letter-spacing:-.04em; display:inline-flex; align-items:baseline; }
+    .brand .ceylo,.brand .dot { color:var(--accent); }
+    .hub-tag { margin-left:8px; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); }
+    .nav-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .nav-link { color:var(--muted); font-size:.88rem; font-weight:500; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:10px; font-family:inherit; font-weight:700; font-size:.86rem; border:none; cursor:pointer; white-space:nowrap; }
+    .btn-primary { background:var(--accent); color:#062117; }
+    .btn-primary:hover:not(:disabled) { background:var(--accent-hover); }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--border-strong); color:var(--accent); }
+    .btn-danger { background:var(--danger-soft); color:#FCA5A5; border:1px solid rgba(239,68,68,.35); }
+    .btn-sm { padding:6px 11px; font-size:.78rem; border-radius:8px; }
+    .hero-card { margin-top:26px; background:linear-gradient(135deg,rgba(0,208,132,.12),rgba(17,24,39,.96) 55%); border:1px solid var(--border); border-radius:18px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .hero-left { display:flex; align-items:center; gap:18px; flex:1; min-width:0; }
+    .avatar-lg { width:72px; height:72px; border-radius:50%; background:var(--accent); color:#062117; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
+    .avatar-lg img { width:100%; height:100%; object-fit:cover; }
+    .hero-left h1 { font-size:1.45rem; font-weight:800; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .hero-meta { font-size:.85rem; color:var(--muted); margin-top:4px; display:flex; gap:14px; flex-wrap:wrap; }
+    .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; white-space:nowrap; }
+    .b-emerald { background:var(--accent-soft); color:var(--accent); border:1px solid var(--border-strong); }
+    .b-gold { background:var(--gold-soft); color:var(--gold); }
+    .b-info { background:var(--info-soft); color:var(--info); }
+    .b-danger { background:var(--danger-soft); color:var(--danger); }
+    .b-purple { background:rgba(167,139,250,.16); color:#C4B5FD; }
+    .kyc-banner { display:none; margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--gold-soft); border:1px solid rgba(245,158,11,.35); color:#FEF3C7; font-size:.88rem; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .kyc-banner.show { display:flex; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:20px; }
+    .kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; }
+    .kpi-label { font-size:.78rem; color:var(--muted); font-weight:600; margin-bottom:5px; }
+    .kpi-val { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.38rem; font-weight:800; line-height:1.2; }
+    .kpi-val.emerald { color:var(--accent); } .kpi-val.gold { color:var(--gold); } .kpi-sub { font-size:.74rem; color:var(--muted); margin-top:4px; }
+    .tabs { display:flex; gap:6px; margin-top:26px; border-bottom:1px solid var(--border); overflow-x:auto; }
+    .tab-btn { background:none; border:none; border-bottom:2px solid transparent; color:var(--muted); font-family:inherit; font-size:.92rem; font-weight:600; padding:12px 18px; cursor:pointer; white-space:nowrap; }
+    .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .tab-count { margin-left:6px; font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--surface-2); color:var(--muted); }
+    .tab-panel { display:none; padding:24px 0 60px; } .tab-panel.active { display:block; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px; margin-bottom:20px; }
+    .table-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:.87rem; }
+    th,td { padding:13px 16px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    th { background:var(--surface-2); color:var(--muted); font-size:.76rem; text-transform:uppercase; font-weight:700; white-space:nowrap; }
+    .gig-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .gig-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
+    .gig-card.promoted { border-color:rgba(245,158,11,.6); }
+    .gig-media { position:relative; aspect-ratio:16/10; background:var(--surface-2); overflow:hidden; }
+    .gig-media img { width:100%; height:100%; object-fit:cover; display:block; }
+    .gig-badge-top { position:absolute; top:10px; left:10px; display:flex; gap:6px; }
+    .gig-body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .gig-actions { margin-top:auto; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:6px; flex-wrap:wrap; }
+    .payout-grid { display:grid; grid-template-columns:1fr 1.35fr; gap:20px; align-items:start; }
+    .balance-big { font-family:'Plus Jakarta Sans',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); margin:6px 0; }
+    .countdown { font-size:.78rem; font-weight:700; color:var(--gold); background:var(--gold-soft); padding:3px 8px; border-radius:6px; display:inline-block; }
+    .empty-state { text-align:center; padding:46px 24px; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); color:var(--muted); }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(5,8,15,.8); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; z-index:120; }
+    .modal-backdrop.open { display:flex; }
+    .modal-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:100%; max-width:760px; max-height:90vh; overflow-y:auto; padding:26px; }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .close-btn { background:none; border:none; color:var(--muted); font-size:1.5rem; cursor:pointer; }
+    .form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .row-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:10px; }
+    .pkg-box { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .pkg-box h4 { font-size:.92rem; color:var(--accent); margin-bottom:10px; }
+    .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+    label { font-size:.78rem; font-weight:600; color:#CBD5E1; }
+    input,select,textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:9px 11px; color:var(--text); font-family:inherit; font-size:.88rem; outline:none; }
+    .toast { position:fixed; bottom:22px; right:22px; background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text); padding:12px 18px; border-radius:12px; font-size:.86rem; font-weight:600; display:none; z-index:150; }
+    .toast.show { display:block; }
+    footer { margin-top:auto; border-top:1px solid var(--border); background:rgba(17,24,39,.6); padding:20px 24px; color:var(--muted); font-size:.84rem; }
+    .footer-inner { max-width:var(--max-w); margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media (max-width:1080px){ .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .gig-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .payout-grid{grid-template-columns:1fr;} }
+    @media (max-width:760px){ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .row-3,.form-grid-2,.gig-grid{grid-template-columns:1fr;} }
+    @media print { .navbar,.tabs,.btn,.kyc-banner,footer,.modal-backdrop{display:none!important;} body{background:#fff;color:#000;} .tab-panel{display:none!important;} #tab-earnings{display:block!important;} }
   </style>
 </head>
 <body>
-
-  <!-- Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
-        <span class="hub-tag">Designer ERP</span>
-      </a>
+      <a href="index.html" class="brand"><span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span><span class="hub-tag">Designer ERP</span></a>
       <nav class="nav-right">
         <a href="index.html" class="nav-link">Marketplace</a>
         <a href="support.html" class="nav-link">Support</a>
@@ -464,784 +108,225 @@
   </header>
 
   <main class="container">
-    <!-- Hero Profile -->
     <section class="hero-card">
       <div class="hero-left">
         <div id="dAvatar" class="avatar-lg">D</div>
         <div>
-          <h1>
-            <span id="dName">Loading...</span>
-            <span id="kycBadge" class="badge b-gold">Checking KYC...</span>
-          </h1>
-          <div class="hero-meta">
-            <span id="dEmail">...</span>
-            <span id="dRating">★ 5.0 avg</span>
-            <span id="dCommission">15% Platform Commission</span>
-            <span>⚡ 24h Fast Payout</span>
-          </div>
+          <h1><span id="dName">Loading...</span><span id="kycBadge" class="badge b-gold">Checking KYC...</span></h1>
+          <div class="hero-meta"><span id="dEmail">...</span><span>15% Platform Commission</span><span>⚡ 24h Fast Payout</span></div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="designer-apply.html" id="kycLinkBtn" class="btn btn-outline">KYC Profile</a>
-        <button type="button" id="heroCreateGigBtn" class="btn btn-primary">+ Create New Gig</button>
-      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="designer-apply.html" class="btn btn-outline">KYC Profile</a><button type="button" id="heroCreateGigBtn" class="btn btn-primary">+ Create New Gig</button></div>
     </section>
 
-    <!-- KYC Warning Banner -->
-    <div id="kycBanner" class="kyc-banner">
-      <div id="kycBannerText">Complete your private Designer KYC (NIC + Sri Lankan Bank Details) to unlock bank payouts.</div>
-      <a href="designer-apply.html" class="btn btn-primary btn-sm">Complete KYC →</a>
-    </div>
+    <div id="kycBanner" class="kyc-banner"><div id="kycBannerText">Complete private Designer KYC (NIC + Bank Details) to unlock payouts.</div><a href="designer-apply.html" class="btn btn-primary btn-sm">Complete KYC →</a></div>
 
-    <!-- KPI Row -->
     <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Active Orders</div>
-        <div id="kpiActive" class="kpi-val gold">0</div>
-        <div class="kpi-sub">In progress / delivered</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Completed Orders</div>
-        <div id="kpiCompleted" class="kpi-val">0</div>
-        <div class="kpi-sub">Boosts your gig ranking</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Available Balance</div>
-        <div id="kpiAvailable" class="kpi-val emerald" style="font-size:1.15rem;">Rs. 0</div>
-        <div class="kpi-sub">Ready for bank payout</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">In 24h Clearance</div>
-        <div id="kpiClearing" class="kpi-val gold" style="font-size:1.15rem;">Rs. 0</div>
-        <div class="kpi-sub">Unlocks 24h post-approval</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Net Earned</div>
-        <div id="kpiTotalEarned" class="kpi-val" style="font-size:1.15rem;">Rs. 0</div>
-        <div class="kpi-sub">After 15% commission</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-label">Active Orders</div><div id="kpiActive" class="kpi-val gold">0</div><div class="kpi-sub">In progress / delivered</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val">0</div><div class="kpi-sub">Boosts gig ranking</div></div>
+      <div class="kpi-card"><div class="kpi-label">Available Balance</div><div id="kpiAvailable" class="kpi-val emerald" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">Ready for payout</div></div>
+      <div class="kpi-card"><div class="kpi-label">In 24h Clearance</div><div id="kpiClearing" class="kpi-val gold" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">24h post-approval</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Net Earned</div><div id="kpiTotalEarned" class="kpi-val" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">After 15% commission</div></div>
     </section>
 
-    <!-- Tabs -->
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="orders">
-        Orders <span id="cntOrders" class="tab-count">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="gigs">
-        My Gigs <span id="cntGigs" class="tab-count">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="earnings">
-        Earnings &amp; Analytics
-      </button>
-      <button type="button" class="tab-btn" data-tab="payouts">
-        Payouts (24h) <span id="cntPayouts" class="tab-count">0</span>
-      </button>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="orders">Orders <span id="cntOrders" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="gigs">My Gigs <span id="cntGigs" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="earnings">Earnings &amp; Analytics</button>
+      <button type="button" class="tab-btn" data-tab="payouts">Payouts (24h) <span id="cntPayouts" class="tab-count">0</span></button>
     </div>
 
-    <!-- Orders Tab -->
-    <section id="tab-orders" class="tab-panel active">
-      <div id="ordersContainer">
-        <div class="empty-state">Loading your orders...</div>
-      </div>
-    </section>
-
-    <!-- My Gigs Tab -->
+    <section id="tab-orders" class="tab-panel active"><div id="ordersContainer"><div class="empty-state">Loading orders...</div></div></section>
     <section id="tab-gigs" class="tab-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-        <p style="font-size:0.88rem;color:var(--muted);">
-          Tip: Complete more orders to rank higher automatically. Want top-of-page <strong>PROMOTED</strong> placement? Contact Admin via Support.
-        </p>
+        <p style="font-size:.88rem;color:var(--muted);">Complete more orders to rank higher automatically. Contact Admin for <strong>PROMOTED</strong> boost.</p>
         <button type="button" id="tabCreateGigBtn" class="btn btn-primary btn-sm">+ Create New Gig</button>
       </div>
-      <div id="gigsContainer" class="gig-grid">
-        <div class="empty-state" style="grid-column:1/-1;">Loading your gigs...</div>
-      </div>
+      <div id="gigsContainer" class="gig-grid"><div class="empty-state" style="grid-column:1/-1;">Loading gigs...</div></div>
     </section>
-
-    <!-- Earnings & Chart Tab -->
     <section id="tab-earnings" class="tab-panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-          <div>
-            <h2>Monthly Net Earnings</h2>
-            <p style="font-size:0.84rem;color:var(--muted);">Completed order earnings after 15% CeyloDesk platform commission.</p>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <select id="chartCurrency" style="width:auto;padding:7px 12px;">
-              <option value="LKR">LKR (Rs.)</option>
-              <option value="USD">USD ($)</option>
-            </select>
-            <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print Statement</button>
-          </div>
+          <div><h2>Monthly Net Earnings</h2><p style="font-size:.84rem;color:var(--muted);">Completed order earnings after 15% commission.</p></div>
+          <div style="display:flex;gap:8px;"><select id="chartCurrency" style="width:auto;padding:7px 12px;"><option value="LKR">LKR</option><option value="USD">USD</option></select><button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print Statement</button></div>
         </div>
-        <div style="height:290px;position:relative;">
-          <canvas id="earningsChart"></canvas>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-bottom:10px;">Earnings Breakdown Policy</h3>
-        <ul style="margin-left:18px;font-size:0.88rem;color:#CBD5E1;display:flex;flex-direction:column;gap:6px;">
-          <li><strong>15% Platform Commission:</strong> Deducted automatically from the order base price.</li>
-          <li><strong>24-Hour Fast Payout:</strong> Earnings enter clearance once the client clicks Approve Delivery and unlock 24 hours later.</li>
-          <li><strong>No Off-Platform Deals:</strong> Keep all messages and files inside Order Rooms to protect your account under our 3-strike policy.</li>
-        </ul>
+        <div style="height:290px;position:relative;"><canvas id="earningsChart"></canvas></div>
       </div>
     </section>
-
-    <!-- Payouts Tab -->
     <section id="tab-payouts" class="tab-panel">
       <div class="payout-grid">
         <div class="card">
           <h3>Request Bank Payout</h3>
-          <p style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Minimum payout: <strong>Rs. 1,000</strong>. Sent to your verified Sri Lankan bank account matching your NIC.</p>
-
+          <p style="font-size:.84rem;color:var(--muted);margin-top:4px;">Minimum: <strong>Rs. 1,000</strong>. Sent to your verified Sri Lankan bank account.</p>
           <div style="margin:18px 0;padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
-            <div style="font-size:0.78rem;color:var(--muted);font-weight:600;">Available LKR Balance</div>
+            <div style="font-size:.78rem;color:var(--muted);font-weight:600;">Available LKR Balance</div>
             <div id="payAvailLKR" class="balance-big">Rs. 0</div>
-            <div id="payAvailUSD" style="font-size:0.82rem;color:var(--muted);">USD Balance: $0 (settled separately)</div>
+            <div id="payAvailUSD" style="font-size:.82rem;color:var(--muted);">USD Cleared: $0</div>
           </div>
-
           <form id="payoutForm">
-            <div class="form-group">
-              <label for="payAmount">Amount to Withdraw (LKR) *</label>
-              <input type="number" id="payAmount" min="1000" step="50" placeholder="1000" required />
-            </div>
-            <div class="form-group">
-              <label for="payNote">Bank Note (Optional)</label>
-              <input type="text" id="payNote" placeholder="e.g., BOC Peradeniya account on KYC" maxlength="100" />
-            </div>
-            <button type="submit" id="requestPayoutBtn" class="btn btn-primary" style="width:100%;margin-top:8px;">
-              Request Bank Payout
-            </button>
+            <div class="form-group"><label>Amount (LKR) *</label><input type="number" id="payAmount" min="1000" step="50" required /></div>
+            <div class="form-group"><label>Note (Optional)</label><input type="text" id="payNote" placeholder="Bank note" maxlength="100" /></div>
+            <button type="submit" id="requestPayoutBtn" class="btn btn-primary" style="width:100%;">Request Bank Payout</button>
           </form>
         </div>
-
-        <div class="table-card">
-          <div style="padding:18px 20px;border-bottom:1px solid var(--border);">
-            <h3>Payout History</h3>
-            <p style="font-size:0.82rem;color:var(--muted);">Target SLA: Processed within 24 hours after approval.</p>
-          </div>
-          <div id="payoutsContainer">
-            <div style="padding:28px;text-align:center;color:var(--muted);font-size:0.88rem;">Loading payouts...</div>
-          </div>
-        </div>
+        <div class="table-card"><div style="padding:18px 20px;border-bottom:1px solid var(--border);"><h3>Payout History</h3><p style="font-size:.82rem;color:var(--muted);">Target SLA: Within 24 hours after approval.</p></div><div id="payoutsContainer">Loading...</div></div>
       </div>
     </section>
   </main>
 
-  <!-- Create Gig Modal -->
-  <div id="gigModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="gigModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-head">
-        <h2>Create New Gig</h2>
-        <button type="button" id="closeGigModal" class="close-btn">×</button>
-      </div>
+      <div class="modal-head"><h2>Create New Gig</h2><button type="button" id="closeGigModal" class="close-btn">×</button></div>
       <form id="gigForm">
         <div class="form-grid-2">
-          <div class="form-group">
-            <label for="gTitle">Gig Title *</label>
-            <input type="text" id="gTitle" placeholder="I will design a modern minimalist logo" required maxlength="90" />
-          </div>
-          <div class="form-group">
-            <label for="gCategory">Category *</label>
-            <select id="gCategory" required>
-              <option value="Logo & Branding">Logo &amp; Branding</option>
-              <option value="Social Media">Social Media</option>
-              <option value="UI/UX Design">UI/UX Design</option>
-              <option value="Video Editing">Video Editing</option>
-              <option value="Print & Flyers">Print &amp; Flyers</option>
-              <option value="Thumbnails">Thumbnails</option>
-              <option value="Web Design">Web Design</option>
-            </select>
-          </div>
+          <div class="form-group"><label>Gig Title *</label><input type="text" id="gTitle" placeholder="I will design a modern minimalist logo" required maxlength="90" /></div>
+          <div class="form-group"><label>Category *</label><select id="gCategory" required><option value="Logo & Branding">Logo &amp; Branding</option></select></div>
         </div>
-
-        <div class="form-group">
-          <label for="gCover">Cover Image URL *</label>
-          <input type="url" id="gCover" placeholder="https://..." required />
-        </div>
-
-        <div class="form-group">
-          <label for="gDesc">Service Description *</label>
-          <textarea id="gDesc" rows="3" placeholder="Explain clearly what clients will receive..." required></textarea>
-        </div>
-
+        <div class="form-group"><label>Cover Image URL *</label><input type="url" id="gCover" placeholder="https://..." required /></div>
+        <div class="form-group"><label>Description *</label><textarea id="gDesc" rows="3" required></textarea></div>
         <div class="row-3">
-          <div class="pkg-box">
-            <h4>Basic</h4>
-            <div class="form-group"><label>Price (USD)</label><input type="number" id="bUSD" value="15" min="1" required /></div>
-            <div class="form-group"><label>Price (LKR)</label><input type="number" id="bLKR" value="4500" min="100" required /></div>
-            <div class="form-group"><label>Delivery Days</label><input type="number" id="bDays" value="3" min="1" required /></div>
-            <div class="form-group"><label>Revisions</label><input type="number" id="bRevs" value="2" min="1" required /></div>
-            <div class="form-group"><label>Short Details</label><input type="text" id="bDesc" value="1 concept + PNG/JPG" required /></div>
-          </div>
-
-          <div class="pkg-box">
-            <h4>Standard</h4>
-            <div class="form-group"><label>Price (USD)</label><input type="number" id="sUSD" value="30" min="1" required /></div>
-            <div class="form-group"><label>Price (LKR)</label><input type="number" id="sLKR" value="9000" min="100" required /></div>
-            <div class="form-group"><label>Delivery Days</label><input type="number" id="sDays" value="5" min="1" required /></div>
-            <div class="form-group"><label>Revisions</label><input type="number" id="sRevs" value="4" min="1" required /></div>
-            <div class="form-group"><label>Short Details</label><input type="text" id="sDesc" value="2 concepts + Source files" required /></div>
-          </div>
-
-          <div class="pkg-box">
-            <h4>Premium</h4>
-            <div class="form-group"><label>Price (USD)</label><input type="number" id="pUSD" value="55" min="1" required /></div>
-            <div class="form-group"><label>Price (LKR)</label><input type="number" id="pLKR" value="16500" min="100" required /></div>
-            <div class="form-group"><label>Delivery Days</label><input type="number" id="pDays" value="7" min="1" required /></div>
-            <div class="form-group"><label>Revisions</label><input type="number" id="pRevs" value="99" min="1" required /></div>
-            <div class="form-group"><label>Short Details</label><input type="text" id="pDesc" value="Full brand kit + Priority" required /></div>
-          </div>
+          <div class="pkg-box"><h4>Basic</h4><div class="form-group"><label>USD</label><input type="number" id="bUSD" value="15" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="bLKR" value="4500" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="bDays" value="3" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="bRevs" value="2" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="bDesc" value="1 concept + PNG/JPG" required /></div></div>
+          <div class="pkg-box"><h4>Standard</h4><div class="form-group"><label>USD</label><input type="number" id="sUSD" value="30" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="sLKR" value="9000" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="sDays" value="5" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="sRevs" value="4" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="sDesc" value="2 concepts + Source" required /></div></div>
+          <div class="pkg-box"><h4>Premium</h4><div class="form-group"><label>USD</label><input type="number" id="pUSD" value="55" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="pLKR" value="16500" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="pDays" value="7" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="pRevs" value="99" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="pDesc" value="Full kit + Priority" required /></div></div>
         </div>
-
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
-          <button type="button" id="cancelGigModal" class="btn btn-outline">Cancel</button>
-          <button type="submit" id="publishGigBtn" class="btn btn-primary">Publish Gig</button>
-        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"><button type="button" id="cancelGigModal" class="btn btn-outline">Cancel</button><button type="submit" id="publishGigBtn" class="btn btn-primary">Publish Gig</button></div>
       </form>
     </div>
   </div>
-
   <div id="toast" class="toast"></div>
-
-  <footer>
-    <div class="footer-inner">
-      <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="terms.html">Terms &amp; Policies</a>
-        <a href="support.html">Support</a>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com).</div><div style="display:flex;gap:18px;"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div></div></footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, addDoc, updateDoc, deleteDoc,
-      collection, query, where, onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, addDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-      authDomain: "ceylodesk.firebaseapp.com",
-      projectId: "ceylodesk",
-      storageBucket: "ceylodesk.firebasestorage.app",
-      messagingSenderId: "668943767347",
-      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-      measurementId: "G-3KVGMPNH0W"
-    };
+    const firebaseConfig = { apiKey:"AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain:"ceylodesk.firebaseapp.com", projectId:"ceylodesk", storageBucket:"ceylodesk.firebasestorage.app", messagingSenderId:"668943767347", appId:"1:668943767347:web:63f7f953d9479e5f8d5046", measurementId:"G-3KVGMPNH0W" };
+    const DEFAULT_CATS=['Logo & Branding','Social Media','UI/UX Design','Video Editing','Print & Flyers','Thumbnails','Web Design','Typing & Data Entry','Business Cards'];
+    const DESIGNER_FEE_RATE=0.15, MIN_PAYOUT_LKR=1000;
+    const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 
-    const DESIGNER_FEE_RATE = 0.15;
-    const MIN_PAYOUT_LKR = 1000;
+    let currentUser=null, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], earningsChart=null;
+    function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
+    function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    // Dynamic categories dropdown synced from Admin
+    onSnapshot(doc(db,'site_settings','categories'),snap=>{
+      const list=snap.exists()&&Array.isArray(snap.data().list)&&snap.data().list.length?snap.data().list:DEFAULT_CATS;
+      document.getElementById('gCategory').innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    },()=>{ document.getElementById('gCategory').innerHTML=DEFAULT_CATS.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); });
 
-    let currentUser = null;
-    let designerName = 'Designer';
-    let kycStatus = 'none';
-    let ordersCache = [];
-    let payoutsCache = [];
-    let earningsChart = null;
+    document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      if(btn.dataset.tab==='earnings') renderEarningsChart();
+    }));
+    document.getElementById('logoutBtn').addEventListener('click',async()=>{ await signOut(auth); location.href='index.html'; });
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
+    const gigModal=document.getElementById('gigModal');
+    ['openGigModalBtn','heroCreateGigBtn','tabCreateGigBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>gigModal.classList.add('open')));
+    ['closeGigModal','cancelGigModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>gigModal.classList.remove('open')));
 
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${target}`).classList.add('active');
-        if (target === 'earnings') renderEarningsChart();
-      });
-    });
-
-    // Logout
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await signOut(auth);
-      window.location.href = 'index.html';
-    });
-
-    // Modal controls
-    const gigModal = document.getElementById('gigModal');
-    const openGig = () => gigModal.classList.add('open');
-    const closeGig = () => gigModal.classList.remove('open');
-    document.getElementById('openGigModalBtn').addEventListener('click', openGig);
-    document.getElementById('heroCreateGigBtn').addEventListener('click', openGig);
-    document.getElementById('tabCreateGigBtn').addEventListener('click', openGig);
-    document.getElementById('closeGigModal').addEventListener('click', closeGig);
-    document.getElementById('cancelGigModal').addEventListener('click', closeGig);
-    gigModal.addEventListener('click', (e) => { if (e.target === gigModal) closeGig(); });
-
-    // Create Gig
-    document.getElementById('gigForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const btn = document.getElementById('publishGigBtn');
-      btn.disabled = true;
-      btn.textContent = 'Publishing...';
-
+    document.getElementById('gigForm').addEventListener('submit',async e=>{
+      e.preventDefault(); if(!currentUser)return;
+      const btn=document.getElementById('publishGigBtn'); btn.disabled=true; btn.textContent='Publishing...';
       try {
-        await addDoc(collection(db, 'gigs'), {
-          designerId: currentUser.uid,
-          designerName,
-          title: document.getElementById('gTitle').value.trim(),
-          category: document.getElementById('gCategory').value,
-          coverImage: document.getElementById('gCover').value.trim(),
-          description: document.getElementById('gDesc').value.trim(),
-          status: 'active',
-          completedOrders: 0,
-          rating: 5.0,
-          reviewCount: 0,
-          isPromoted: false,
-          boostPriority: 0,
-          packages: {
-            basic: {
-              usd: Number(document.getElementById('bUSD').value),
-              lkr: Number(document.getElementById('bLKR').value),
-              days: Number(document.getElementById('bDays').value),
-              revisions: Number(document.getElementById('bRevs').value),
-              desc: document.getElementById('bDesc').value.trim()
-            },
-            standard: {
-              usd: Number(document.getElementById('sUSD').value),
-              lkr: Number(document.getElementById('sLKR').value),
-              days: Number(document.getElementById('sDays').value),
-              revisions: Number(document.getElementById('sRevs').value),
-              desc: document.getElementById('sDesc').value.trim()
-            },
-            premium: {
-              usd: Number(document.getElementById('pUSD').value),
-              lkr: Number(document.getElementById('pLKR').value),
-              days: Number(document.getElementById('pDays').value),
-              revisions: Number(document.getElementById('pRevs').value),
-              desc: document.getElementById('pDesc').value.trim()
-            }
+        await addDoc(collection(db,'gigs'),{
+          designerId:currentUser.uid, designerName,
+          title:document.getElementById('gTitle').value.trim(),
+          category:document.getElementById('gCategory').value,
+          coverImage:document.getElementById('gCover').value.trim(),
+          description:document.getElementById('gDesc').value.trim(),
+          status:'active', completedOrders:0, rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0,
+          packages:{
+            basic:{usd:Number(bUSD.value),lkr:Number(bLKR.value),days:Number(bDays.value),revisions:Number(bRevs.value),desc:bDesc.value.trim()},
+            standard:{usd:Number(sUSD.value),lkr:Number(sLKR.value),days:Number(sDays.value),revisions:Number(sRevs.value),desc:sDesc.value.trim()},
+            premium:{usd:Number(pUSD.value),lkr:Number(pLKR.value),days:Number(pDays.value),revisions:Number(pRevs.value),desc:pDesc.value.trim()}
           },
-          createdAt: serverTimestamp()
+          createdAt:serverTimestamp()
         });
-        document.getElementById('gigForm').reset();
-        closeGig();
-        showToast('Gig published live on CeyloDesk!');
-      } catch (err) {
-        console.error(err);
-        showToast('Failed to publish gig.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Publish Gig';
-      }
+        document.getElementById('gigForm').reset(); gigModal.classList.remove('open'); showToast('Gig published!');
+      } catch { showToast('Failed to publish gig.'); } finally { btn.disabled=false; btn.textContent='Publish Gig'; }
     });
 
-    // Gig Actions
-    window.toggleGigStatus = async function(gigId, currentStatus) {
-      const next = currentStatus === 'active' ? 'paused' : 'active';
-      try {
-        await updateDoc(doc(db, 'gigs', gigId), { status: next });
-        showToast(`Gig ${next === 'active' ? 'activated' : 'paused'}.`);
-      } catch {
-        showToast('Could not update gig status.');
-      }
-    };
+    window.toggleGigStatus=async(id,st)=>{ await updateDoc(doc(db,'gigs',id),{status:st==='active'?'paused':'active'}); showToast('Updated.'); };
+    window.deleteGig=async id=>{ if(confirm('Delete gig?')) await deleteDoc(doc(db,'gigs',id)); };
 
-    window.deleteGig = async function(gigId) {
-      if (!confirm('Delete this gig permanently?')) return;
-      try {
-        await deleteDoc(doc(db, 'gigs', gigId));
-        showToast('Gig deleted.');
-      } catch {
-        showToast('Could not delete gig.');
-      }
-    };
+    function getNet(o){ if(o.designerEarning!==undefined&&o.designerEarning!==null)return Number(o.designerEarning); return Math.round(Number(o.basePrice??o.subtotal??o.price??0)*(1-DESIGNER_FEE_RATE)); }
+    function formatClear(o){ if((o.status||'').toLowerCase()!=='completed')return'—'; const ms=o.clearanceAt?.toMillis?o.clearanceAt.toMillis():(o.clearanceAt?new Date(o.clearanceAt).getTime():0); if(!ms||ms<=Date.now())return'<span class="badge b-emerald">Cleared</span>'; return `<span class="countdown">⏳ ${Math.ceil((ms-Date.now())/36e5)}h left</span>`; }
 
-    function getNetEarning(o) {
-      if (o.designerEarning !== undefined && o.designerEarning !== null) {
-        return Number(o.designerEarning);
-      }
-      const base = Number(o.basePrice ?? o.subtotal ?? o.price ?? 0);
-      return Math.round(base * (1 - DESIGNER_FEE_RATE));
-    }
-
-    function formatClearance(o) {
-      if ((o.status || '').toLowerCase() !== 'completed') return '—';
-      const ms = o.clearanceAt?.toMillis
-        ? o.clearanceAt.toMillis()
-        : o.clearanceAt ? new Date(o.clearanceAt).getTime() : 0;
-      if (!ms || ms <= Date.now()) return '<span class="badge b-emerald">Cleared</span>';
-      const diffHrs = Math.ceil((ms - Date.now()) / (1000 * 60 * 60));
-      return `<span class="countdown">⏳ ${diffHrs}h left</span>`;
-    }
-
-    function statusBadge(s = '') {
-      const low = s.toLowerCase();
-      if (low === 'completed') return '<span class="badge b-emerald">Completed</span>';
-      if (low === 'delivered') return '<span class="badge b-info">Delivered</span>';
-      if (low === 'in progress' || low === 'in_progress') return '<span class="badge b-purple">In Progress</span>';
-      if (low === 'payment_review') return '<span class="badge b-gold">Payment Review</span>';
-      if (low === 'cancelled' || low === 'refunded') return `<span class="badge b-danger">${escapeHtml(low)}</span>`;
-      return '<span class="badge b-gold">Awaiting Slip</span>';
-    }
-
-    function recalculateBalancesAndUI() {
-      let activeCount = 0;
-      let completedCount = 0;
-      let earnedLKR = 0, earnedUSD = 0;
-      let clearingLKR = 0, clearingUSD = 0;
-      let clearedLKR = 0, clearedUSD = 0;
-
-      const now = Date.now();
-      ordersCache.forEach((o) => {
-        const st = (o.status || '').toLowerCase();
-        const curr = (o.currency || 'LKR').toUpperCase();
-        const net = getNetEarning(o);
-
-        if (st === 'completed') {
-          completedCount++;
-          if (curr === 'USD') earnedUSD += net;
-          else earnedLKR += net;
-
-          const clearMs = o.clearanceAt?.toMillis
-            ? o.clearanceAt.toMillis()
-            : o.clearanceAt ? new Date(o.clearanceAt).getTime() : 0;
-
-          if (clearMs && clearMs > now) {
-            if (curr === 'USD') clearingUSD += net;
-            else clearingLKR += net;
-          } else {
-            if (curr === 'USD') clearedUSD += net;
-            else clearedLKR += net;
-          }
-        } else if (!['cancelled', 'refunded'].includes(st)) {
-          activeCount++;
-        }
+    function recalc(){
+      let act=0,comp=0,eL=0,eU=0,cL=0,cU=0,clL=0,clU=0,now=Date.now();
+      ordersCache.forEach(o=>{
+        const st=(o.status||'').toLowerCase(), curr=(o.currency||'LKR').toUpperCase(), net=getNet(o);
+        if(st==='completed'){
+          comp++; if(curr==='USD')eU+=net; else eL+=net;
+          const ms=o.clearanceAt?.toMillis?o.clearanceAt.toMillis():(o.clearanceAt?new Date(o.clearanceAt).getTime():0);
+          if(ms&&ms>now){ if(curr==='USD')cU+=net; else cL+=net; } else { if(curr==='USD')clU+=net; else clL+=net; }
+        } else if(!['cancelled','refunded'].includes(st)) act++;
       });
+      let resL=0; payoutsCache.forEach(p=>{ if((p.status||'').toLowerCase()!=='rejected') resL+=Number(p.amount||0); });
+      const availL=Math.max(0,clL-resL); window._availL=availL;
+      document.getElementById('kpiActive').textContent=act; document.getElementById('kpiCompleted').textContent=comp;
+      document.getElementById('kpiAvailable').textContent=`Rs. ${availL.toLocaleString()}`+(clU?` • $${clU}`:'');
+      document.getElementById('kpiClearing').textContent=`Rs. ${cL.toLocaleString()}`+(cU?` • $${cU}`:'');
+      document.getElementById('kpiTotalEarned').textContent=`Rs. ${eL.toLocaleString()}`+(eU?` • $${eU}`:'');
+      document.getElementById('payAvailLKR').textContent=`Rs. ${availL.toLocaleString()}`;
+      document.getElementById('payAvailUSD').textContent=`USD Cleared: $${clU.toLocaleString()}`;
+      document.getElementById('cntOrders').textContent=ordersCache.length;
 
-      let reservedLKR = 0;
-      payoutsCache.forEach((p) => {
-        if ((p.status || '').toLowerCase() !== 'rejected') {
-          reservedLKR += Number(p.amount || 0);
-        }
-      });
-
-      const availableLKR = Math.max(0, clearedLKR - reservedLKR);
-
-      document.getElementById('kpiActive').textContent = activeCount;
-      document.getElementById('kpiCompleted').textContent = completedCount;
-      document.getElementById('kpiAvailable').textContent = `Rs. ${availableLKR.toLocaleString()}` + (clearedUSD ? ` • $${clearedUSD}` : '');
-      document.getElementById('kpiClearing').textContent = `Rs. ${clearingLKR.toLocaleString()}` + (clearingUSD ? ` • $${clearingUSD}` : '');
-      document.getElementById('kpiTotalEarned').textContent = `Rs. ${earnedLKR.toLocaleString()}` + (earnedUSD ? ` • $${earnedUSD}` : '');
-
-      document.getElementById('payAvailLKR').textContent = `Rs. ${availableLKR.toLocaleString()}`;
-      document.getElementById('payAvailUSD').textContent = `USD Cleared Balance: $${clearedUSD.toLocaleString()} (settled separately)`;
-      document.getElementById('cntOrders').textContent = ordersCache.length;
-
-      // Save for payout validation
-      window._availableLKR = availableLKR;
-
-      // Render Orders Table
-      const oc = document.getElementById('ordersContainer');
-      if (!ordersCache.length) {
-        oc.innerHTML = `<div class="empty-state"><h3>No orders yet</h3><p>Share your gig links and deliver top quality to climb rankings.</p></div>`;
-      } else {
-        oc.innerHTML = `
-          <div class="table-card">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Order ID</th>
-                    <th>Gig &amp; Package</th>
-                    <th>Net Earning</th>
-                    <th>Status</th>
-                    <th>24h Payout</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${ordersCache.map((o) => {
-                    const curr = (o.currency || 'LKR').toUpperCase();
-                    const net = getNetEarning(o);
-                    const netStr = curr === 'USD' ? `$${net.toLocaleString()}` : `Rs. ${net.toLocaleString()}`;
-                    return `
-                      <tr>
-                        <td><span class="order-id">${escapeHtml(o.id)}</span></td>
-                        <td>
-                          <div style="font-weight:600;">${escapeHtml(o.gigTitle || 'Design Order')}</div>
-                          <div style="font-size:0.78rem;color:var(--muted);text-transform:capitalize;">${escapeHtml(o.package || o.tier || 'Standard')} • Client: ${escapeHtml(o.clientName || 'Client')}</div>
-                        </td>
-                        <td style="font-weight:700;color:var(--accent);">${netStr}</td>
-                        <td>${statusBadge(o.status)}</td>
-                        <td>${formatClearance(o)}</td>
-                        <td><a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Open Room</a></td>
-                      </tr>
-                    `;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
+      document.getElementById('ordersContainer').innerHTML=!ordersCache.length?'<div class="empty-state"><h3>No orders yet</h3></div>':`<div class="table-card"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Gig</th><th>Net Earning</th><th>Status</th><th>24h Payout</th><th>Action</th></tr></thead><tbody>${ordersCache.map(o=>{
+        const curr=(o.currency||'LKR').toUpperCase(), n=getNet(o);
+        return `<tr><td><strong style="color:var(--accent);">${escapeHtml(o.id)}</strong></td><td>${escapeHtml(o.gigTitle||'Order')}</td><td style="font-weight:700;color:var(--accent);">${curr==='USD'?'$'+n.toLocaleString():'Rs. '+n.toLocaleString()}</td><td><span class="badge ${o.status==='completed'?'b-emerald':'b-gold'}">${escapeHtml(o.status||'pending')}</span></td><td>${formatClear(o)}</td><td><a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Room</a></td></tr>`;
+      }).join('')}</tbody></table></div></div>`;
       renderEarningsChart();
     }
 
-    function renderEarningsChart() {
-      const ctx = document.getElementById('earningsChart');
-      if (!ctx) return;
-      const curr = document.getElementById('chartCurrency').value;
-
-      const months = [];
-      const totals = {};
-      const now = new Date();
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        const label = d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
-        months.push({ key, label });
-        totals[key] = 0;
-      }
-
-      ordersCache.forEach((o) => {
-        if ((o.status || '').toLowerCase() !== 'completed') return;
-        if ((o.currency || 'LKR').toUpperCase() !== curr) return;
-        const dt = o.createdAt?.toDate ? o.createdAt.toDate() : new Date();
-        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-        if (totals[key] !== undefined) {
-          totals[key] += getNetEarning(o);
-        }
-      });
-
-      if (earningsChart) earningsChart.destroy();
-      earningsChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: months.map((m) => m.label),
-          datasets: [{
-            label: `Net Earnings (${curr})`,
-            data: months.map((m) => totals[m.key]),
-            backgroundColor: 'rgba(0, 208, 132, 0.72)',
-            borderColor: '#00D084',
-            borderWidth: 1,
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#CBD5E1' } } },
-          scales: {
-            x: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
-            y: { beginAtZero: true, ticks: { color: '#94A3B8' }, grid: { color: 'rgba(148,163,184,0.08)' } }
-          }
-        }
-      });
+    function renderEarningsChart(){
+      const ctx=document.getElementById('earningsChart'); if(!ctx)return;
+      const curr=document.getElementById('chartCurrency').value, months=[], totals={}, now=new Date();
+      for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; months.push({k,l:d.toLocaleDateString('en-US',{month:'short',year:'2-digit'})}); totals[k]=0; }
+      ordersCache.forEach(o=>{ if((o.status||'').toLowerCase()!=='completed'||(o.currency||'LKR').toUpperCase()!==curr)return; const dt=o.createdAt?.toDate?o.createdAt.toDate():new Date(); const k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; if(totals[k]!==undefined)totals[k]+=getNet(o); });
+      if(earningsChart)earningsChart.destroy();
+      earningsChart=new Chart(ctx,{type:'bar',data:{labels:months.map(m=>m.l),datasets:[{label:`Net (${curr})`,data:months.map(m=>totals[m.k]),backgroundColor:'rgba(0,208,132,.72)',borderColor:'#00D084',borderWidth:1,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#CBD5E1'}}},scales:{x:{ticks:{color:'#94A3B8'},grid:{color:'rgba(148,163,184,.08)'}},y:{beginAtZero:true,ticks:{color:'#94A3B8'},grid:{color:'rgba(148,163,184,.08)'}}}}});
     }
-    document.getElementById('chartCurrency').addEventListener('change', renderEarningsChart);
+    document.getElementById('chartCurrency').addEventListener('change',renderEarningsChart);
 
-    // Request Payout
-    document.getElementById('payoutForm').addEventListener('submit', async (e) => {
+    document.getElementById('payoutForm').addEventListener('submit',async e=>{
       e.preventDefault();
-      if (!currentUser) return;
-      if (kycStatus !== 'approved') {
-        showToast('Please complete & verify your Designer KYC before requesting a payout.');
-        return;
-      }
-      const amt = Number(document.getElementById('payAmount').value);
-      const avail = Number(window._availableLKR || 0);
-      if (amt < MIN_PAYOUT_LKR) {
-        showToast(`Minimum payout amount is Rs. ${MIN_PAYOUT_LKR.toLocaleString()}.`);
-        return;
-      }
-      if (amt > avail) {
-        showToast('Amount exceeds your cleared LKR balance.');
-        return;
-      }
-
-      const btn = document.getElementById('requestPayoutBtn');
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-      try {
-        await addDoc(collection(db, 'payouts'), {
-          designerId: currentUser.uid,
-          designerName,
-          amount: amt,
-          currency: 'LKR',
-          note: document.getElementById('payNote').value.trim(),
-          status: 'requested',
-          transferRef: null,
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('payoutForm').reset();
-        showToast('Payout request submitted! Target SLA: 24 hours.');
-      } catch (err) {
-        console.error(err);
-        showToast('Failed to submit payout request.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Request Bank Payout';
-      }
+      if(kycStatus!=='approved'){showToast('Verify your KYC before requesting payouts.');return;}
+      const amt=Number(document.getElementById('payAmount').value);
+      if(amt<MIN_PAYOUT_LKR||amt>Number(window._availL||0)){showToast('Check minimum Rs. 1,000 & available balance.');return;}
+      await addDoc(collection(db,'payouts'),{designerId:currentUser.uid,designerName,amount:amt,currency:'LKR',note:document.getElementById('payNote').value.trim(),status:'requested',transferRef:null,createdAt:serverTimestamp()});
+      document.getElementById('payoutForm').reset(); showToast('Payout requested!');
     });
 
-    function listenData(uid) {
-      // Orders
-      onSnapshot(query(collection(db, 'orders'), where('designerId', '==', uid)), (snap) => {
-        ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        ordersCache.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        recalculateBalancesAndUI();
-      });
-
-      // Gigs
-      onSnapshot(query(collection(db, 'gigs'), where('designerId', '==', uid)), (snap) => {
-        const gigs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        document.getElementById('cntGigs').textContent = gigs.length;
-        const gc = document.getElementById('gigsContainer');
-        if (!gigs.length) {
-          gc.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No gigs created yet</h3><p style="margin-bottom:14px;">Publish your first design gig to start receiving protected orders.</p><button type="button" class="btn btn-primary" onclick="document.getElementById('openGigModalBtn').click()">+ Create First Gig</button></div>`;
-          return;
-        }
-        gc.innerHTML = gigs.map((g) => {
-          const cover = g.coverImage || g.cover || 'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
-          const promoted = g.isPromoted && (!g.promotedUntil || (g.promotedUntil.toMillis ? g.promotedUntil.toMillis() : new Date(g.promotedUntil).getTime()) > Date.now());
-          const score = (promoted ? 10000 + Number(g.boostPriority || 0) : 0) + (Number(g.completedOrders || 0) * 10) + (Number(g.rating || 5) * 4) + (Number(g.reviewCount || 0) * 2);
-
-          return `
-            <article class="gig-card ${promoted ? 'promoted' : ''}">
-              <div class="gig-media">
-                <img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title)}" />
-                <div class="gig-badge-top">
-                  <span class="badge ${g.status === 'active' ? 'b-emerald' : 'b-gold'}">${escapeHtml(g.status || 'active')}</span>
-                  ${promoted ? '<span class="badge" style="background:#F59E0B;color:#1a1200;">★ Promoted</span>' : ''}
-                </div>
-              </div>
-              <div class="gig-body">
-                <div class="gig-title">${escapeHtml(g.title)}</div>
-                <div class="gig-stats-row">
-                  <span>★ ${Number(g.rating || 5).toFixed(1)} (${Number(g.reviewCount || 0)})</span>
-                  <span>• ${Number(g.completedOrders || 0)} orders</span>
-                  <span>• Score ${Math.round(score)}</span>
-                </div>
-                <div class="gig-actions">
-                  <a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-sm">View</a>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleGigStatus('${escapeHtml(g.id)}','${escapeHtml(g.status || 'active')}')">
-                    ${g.status === 'active' ? 'Pause' : 'Activate'}
-                  </button>
-                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteGig('${escapeHtml(g.id)}')">Delete</button>
-                </div>
-              </div>
-            </article>
-          `;
+    onAuthStateChanged(auth,async user=>{
+      if(!user){location.href='auth.html?next=designer-dashboard.html';return;}
+      currentUser=user; designerName=user.displayName||user.email?.split('@')[0]||'Designer';
+      document.getElementById('dName').textContent=designerName; document.getElementById('dEmail').textContent=user.email||'';
+      const av=document.getElementById('dAvatar'); if(user.photoURL)av.innerHTML=`<img src="${escapeHtml(user.photoURL)}" />`; else av.textContent=designerName.charAt(0).toUpperCase();
+      try {
+        const k=await getDoc(doc(db,'designer_kyc',user.uid)); const b=document.getElementById('kycBadge'), bn=document.getElementById('kycBanner');
+        if(k.exists()){ kycStatus=(k.data().status||'pending').toLowerCase(); if(kycStatus==='approved'){b.className='badge b-emerald';b.textContent='✓ Verified';bn.classList.remove('show');} else {b.className='badge b-gold';b.textContent='KYC '+kycStatus;bn.classList.add('show');} }
+        else { b.textContent='KYC Required'; bn.classList.add('show'); }
+      } catch {}
+      onSnapshot(query(collection(db,'orders'),where('designerId','==',user.uid)),s=>{ ordersCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); recalc(); });
+      onSnapshot(query(collection(db,'gigs'),where('designerId','==',user.uid)),s=>{
+        const gs=s.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('cntGigs').textContent=gs.length;
+        document.getElementById('gigsContainer').innerHTML=!gs.length?'<div class="empty-state" style="grid-column:1/-1;"><h3>No gigs yet</h3></div>':gs.map(g=>{
+          const cover=g.coverImage||g.cover||'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
+          const promo=g.isPromoted&&(!g.promotedUntil||(g.promotedUntil.toMillis?g.promotedUntil.toMillis():new Date(g.promotedUntil).getTime())>Date.now());
+          return `<article class="gig-card ${promo?'promoted':''}"><div class="gig-media"><img src="${escapeHtml(cover)}" /><div class="gig-badge-top"><span class="badge ${g.status==='active'?'b-emerald':'b-gold'}">${escapeHtml(g.status||'active')}</span>${promo?'<span class="badge" style="background:#F59E0B;color:#1a1200;">★ Promoted</span>':''}</div></div><div class="gig-body"><div style="font-weight:700;">${escapeHtml(g.title)}</div><div style="font-size:.8rem;color:var(--muted);">${escapeHtml(g.category||'')} • ${Number(g.completedOrders||0)} orders</div><div class="gig-actions"><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-sm">View</a><button type="button" class="btn btn-outline btn-sm" onclick="toggleGigStatus('${escapeHtml(g.id)}','${escapeHtml(g.status||'active')}')">${g.status==='active'?'Pause':'Enable'}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteGig('${escapeHtml(g.id)}')">Del</button></div></div></article>`;
         }).join('');
       });
-
-      // Payouts
-      onSnapshot(query(collection(db, 'payouts'), where('designerId', '==', uid)), (snap) => {
-        payoutsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        payoutsCache.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        document.getElementById('cntPayouts').textContent = payoutsCache.length;
-        recalculateBalancesAndUI();
-
-        const pc = document.getElementById('payoutsContainer');
-        if (!payoutsCache.length) {
-          pc.innerHTML = '<div style="padding:28px;text-align:center;color:var(--muted);font-size:0.88rem;">No payout requests submitted yet.</div>';
-          return;
-        }
-        pc.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                  <th>Transfer Ref</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${payoutsCache.map((p) => {
-                  const dt = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString() : 'Today';
-                  const st = (p.status || 'requested').toLowerCase();
-                  const bc = st === 'paid' ? 'b-emerald' : st === 'rejected' ? 'b-danger' : 'b-gold';
-                  return `
-                    <tr>
-                      <td>${escapeHtml(dt)}</td>
-                      <td style="font-weight:700;">Rs. ${Number(p.amount || 0).toLocaleString()}</td>
-                      <td><span class="badge ${bc}">${escapeHtml(st)}</span></td>
-                      <td style="font-size:0.82rem;color:var(--muted);">${escapeHtml(p.transferRef || 'Pending')}</td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        `;
+      onSnapshot(query(collection(db,'payouts'),where('designerId','==',user.uid)),s=>{
+        payoutsCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+        document.getElementById('cntPayouts').textContent=payoutsCache.length; recalc();
+        document.getElementById('payoutsContainer').innerHTML=!payoutsCache.length?'<div style="padding:24px;text-align:center;color:var(--muted);">No payouts yet.</div>':`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Status</th><th>Ref</th></tr></thead><tbody>${payoutsCache.map(p=>`<tr><td>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleDateString():'Today'}</td><td style="font-weight:700;">Rs. ${Number(p.amount||0).toLocaleString()}</td><td><span class="badge ${p.status==='paid'?'b-emerald':'b-gold'}">${escapeHtml(p.status)}</span></td><td>${escapeHtml(p.transferRef||'Pending')}</td></tr>`).join('')}</tbody></table></div>`;
       });
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.href = 'auth.html?next=designer-dashboard.html';
-        return;
-      }
-      currentUser = user;
-      designerName = user.displayName || user.email?.split('@')[0] || 'Designer';
-      document.getElementById('dName').textContent = designerName;
-      document.getElementById('dEmail').textContent = user.email || '';
-
-      const av = document.getElementById('dAvatar');
-      if (user.photoURL) av.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="${escapeHtml(designerName)}" />`;
-      else av.textContent = designerName.charAt(0).toUpperCase();
-
-      // Check KYC status
-      try {
-        const kSnap = await getDoc(doc(db, 'designer_kyc', user.uid));
-        const badge = document.getElementById('kycBadge');
-        const banner = document.getElementById('kycBanner');
-        if (kSnap.exists()) {
-          kycStatus = (kSnap.data().status || 'pending').toLowerCase();
-          if (kycStatus === 'approved') {
-            badge.className = 'badge b-emerald';
-            badge.textContent = '✓ Verified Designer';
-            banner.classList.remove('show');
-          } else if (kycStatus === 'rejected') {
-            badge.className = 'badge b-danger';
-            badge.textContent = 'KYC Rejected';
-            document.getElementById('kycBannerText').textContent = 'Your KYC needs updates. Please re-submit clear NIC photos and matching bank details.';
-            banner.classList.add('show');
-          } else {
-            badge.className = 'badge b-gold';
-            badge.textContent = 'KYC Pending Review';
-            document.getElementById('kycBannerText').textContent = 'Your KYC is under Admin review. Payouts unlock immediately once verified.';
-            banner.classList.add('show');
-          }
-        } else {
-          badge.className = 'badge b-gold';
-          badge.textContent = 'KYC Not Submitted';
-          banner.classList.add('show');
-        }
-      } catch {
-        // Ignore gracefully
-      }
-
-      listenData(user.uid);
     });
   </script>
 </body>
