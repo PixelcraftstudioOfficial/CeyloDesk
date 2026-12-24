@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Dispute Center — CeyloDesk</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+  <meta name="description" content="Get help with CeyloDesk orders, payment slip verification, 24-hour designer payouts, KYC verification, disputes, and account strikes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(0, 208, 132, 0.35);
+      --accent: #00D084;
+      --accent-hover: #00b372;
+      --accent-soft: rgba(0, 208, 132, 0.12);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.12);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.12);
+      --radius: 14px;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 208, 132, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.05), transparent 34%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
+    a:hover { color: var(--accent-hover); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .brand .ceylo, .brand .dot { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062117 !important;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 50px 24px 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1rem;
+    }
+
+    /* Quick Help Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      text-align: left;
+    }
+    .quick-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+    .quick-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .qi-emerald { background: var(--accent-soft); color: var(--accent); }
+    .qi-gold { background: var(--gold-soft); color: var(--gold); }
+    .qi-info { background: var(--info-soft); color: var(--info); }
+    .qi-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .quick-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .quick-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    /* Main Layout */
+    .layout {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .card .subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    label .opt { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.14);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+
+    .file-drop {
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 14px;
+      background: rgba(22, 31, 51, 0.6);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .file-drop input[type="file"] {
+      margin-top: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+    .preview-img {
+      margin-top: 10px;
+      max-height: 150px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      display: none;
+    }
+    .alert.success {
+      display: block;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 208, 132, 0.35);
+      color: #D1FAE5;
+    }
+    .alert.error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #FEE2E2;
+    }
+    .alert.info {
+      display: block;
+      background: var(--info-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #E0F2FE;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    /* Ticket List */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ticket-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .ticket-id {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-open { background: var(--info-soft); color: var(--info); }
+    .badge-review { background: var(--gold-soft); color: var(--gold); }
+    .badge-resolved { background: var(--accent-soft); color: var(--accent); }
+    .badge-urgent { background: var(--danger-soft); color: var(--danger); }
+
+    .ticket-item h4 { font-size: 0.94rem; color: var(--text); margin-bottom: 4px; }
+    .ticket-meta { font-size: 0.78rem; color: var(--muted); }
+    .admin-reply {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 2px solid var(--accent);
+      background: rgba(0, 208, 132, 0.06);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: #D1FAE5;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      gap: 12px;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-q .plus {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-q .plus { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .faq-item.open .faq-a { max-height: 260px; padding-bottom: 14px; }
+
+    .note-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: #FEF3C7;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.6);
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .quick-grid, .form-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="CeyloDesk Home">
+        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
+      </a>
+      <nav class="nav-links">
+        <a href="explore.html">Explore Gigs</a>
+        <a href="designer-apply.html">Become a Designer</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html" class="active">Support</a>
+        <a href="auth.html" id="navAuthBtn" class="btn-primary">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="pill">Help &amp; Dispute Resolution</div>
+    <h1>How can we help you?</h1>
+    <p>
+      Report an order dispute, check on a payment slip verification, request payout assistance, or appeal an account strike. All requests go directly to the <strong>CeyloDesk Admin Team</strong>.
+    </p>
+
+    <div class="quick-grid">
+      <button type="button" class="quick-card" onclick="pickCategory('Order Dispute', 'urgent')">
+        <div class="quick-icon qi-danger">⚖</div>
+        <h3>Order Dispute</h3>
+        <p>Delivery mismatch or unfinished work? Raise a dispute before approving the order.</p>
+      </button>
+      <button type="button" class="quick-card" onclick="pickCategory('Payment Slip Issue', 'urgent')">
+        <div class="quick-icon qi-emerald">✓</div>
+        <h3>Payment Verification</h3>
+        <p>Uploaded a BOC, Wise, or Payoneer slip and waiting for Admin approval?</p>
+      </button>
+      <button type="button" class="quick-card" onclick="pickCategory('24h Payout Inquiry', 'normal')">
+        <div class="quick-icon qi-gold">Rs</div>
+        <h3>24h Fast Payout</h3>
+        <p>Questions about cleared balance, Rs. 1,000 minimum, or bank transfer ref?</p>
+      </button>
+      <button type="button" class="quick-card" onclick="pickCategory('Strike / Account Appeal', 'normal')">
+        <div class="quick-icon qi-info">!</div>
+        <h3>KYC &amp; Strike Appeal</h3>
+        <p>Need help with NIC verification or reviewing an automated chat flag?</p>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="layout">
+    <!-- Left: Ticket Submission Form -->
+    <div>
+      <section class="card" id="ticketSection">
+        <h2>Submit a Support Ticket or Dispute</h2>
+        <p class="subtitle">Include your Order ID (e.g., <code>CD-1042</code>) so Admin can review your Order Room faster.</p>
+
+        <div id="authNotice" class="alert info">
+          Sign in with your CeyloDesk account to track ticket status and see Admin replies right on this page. <a href="auth.html" style="font-weight:700;text-decoration:underline;">Sign In →</a>
+        </div>
+
+        <form id="supportForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sName">Your Name *</label>
+              <input type="text" id="sName" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label for="sEmail">Email Address *</label>
+              <input type="email" id="sEmail" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sCategory">Issue Category *</label>
+              <select id="sCategory" required>
+                <option value="Order Dispute">Order Dispute</option>
+                <option value="Payment Slip Issue">Payment Slip Issue</option>
+                <option value="24h Payout Inquiry">24h Payout Inquiry</option>
+                <option value="Designer KYC Help">Designer KYC Help</option>
+                <option value="Strike / Account Appeal">Strike / Account Appeal</option>
+                <option value="Bug / Technical Issue">Bug / Technical Issue</option>
+                <option value="General Question">General Question</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sPriority">Priority *</label>
+              <select id="sPriority" required>
+                <option value="normal">Normal (24h response)</option>
+                <option value="urgent">Urgent (Payment / Dispute)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="sOrderId">Order ID <span class="opt">(optional — e.g. CD-1042)</span></label>
+              <input type="text" id="sOrderId" placeholder="CD-XXXX" />
+            </div>
+
+            <div class="form-group full">
+              <label for="sSubject">Subject *</label>
+              <input type="text" id="sSubject" placeholder="Brief summary of the issue" required maxlength="120" />
+            </div>
+
+            <div class="form-group full">
+              <label for="sMessage">Details *</label>
+              <textarea id="sMessage" placeholder="Describe what happened, relevant dates, and the outcome you need..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="sImage">Evidence / Screenshot <span class="opt">(optional JPG/PNG, auto-compressed)</span></label>
+              <div class="file-drop">
+                Attach a screenshot of the error, bank slip, or design issue.
+                <input type="file" id="sImage" accept="image/*" />
+                <img id="imgPreview" class="preview-img" alt="Attachment preview" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary" style="width:100%;padding:13px;">
+            Submit Ticket
+          </button>
+
+          <div id="formAlert" class="alert"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Right: My Tickets + FAQ -->
+    <div>
+      <section class="card" id="myTicketsCard">
+        <h2>My Submitted Tickets</h2>
+        <p class="subtitle">Track open disputes and Admin responses in real time.</p>
+        <div id="ticketsContainer" class="ticket-list">
+          <div style="color:var(--muted);font-size:0.88rem;">Sign in to view your submitted support tickets.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <p class="subtitle">Quick answers about fees, escrow, payouts, and rules.</p>
+
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>When does the 24-hour fast payout start?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            The 24-hour clearance window begins strictly <strong>after the Client approves delivery</strong> and the order is marked Completed—not when the bank slip is verified. Once cleared (minimum Rs. 1,000), you can request a bank transfer from your Designer Dashboard.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>What are CeyloDesk's marketplace fees?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Clients pay a <strong>6% Escrow Protection Fee</strong> on top of the package price. Designers pay a <strong>15% Platform Commission</strong> deducted from the base order price. Promo codes apply according to checkout rules.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Why was my message blocked in the Order Room?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            To protect both sides from scams and bypasses, CeyloDesk blocks phone numbers, emails, WhatsApp/Telegram/social handles, and external file-sharing links (Drive, WeTransfer, MEGA, Dropbox, OneDrive). Violations count toward the <strong>3-strike auto-ban policy</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How long does payment slip verification take?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Local BOC bank transfers and Wise/Payoneer slips are manually verified by Admin as quickly as possible. Designers must wait until the order status updates from <em>Payment Review</em> to active before starting work.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Can I request a refund after approving delivery?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Disputes must be opened <strong>before</strong> clicking Approve Delivery. Once final files are unlocked and the 24h payout window begins, refunds are only issued in verified cases of fraud or infringing assets. See <a href="terms.html#revisions">Terms of Service</a>.
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Privacy Reminder:</strong> Never share your WhatsApp number, bank password, or OTP inside any ticket or chat message. CeyloDesk Admin will never ask for your password.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="designer-apply.html">Become a Designer</a>
+        <a href="terms.html">Terms &amp; Policies</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, query, where, orderBy,
+      onSnapshot, serverTimestamp, getDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+      authDomain: "ceylodesk.firebaseapp.com",
+      projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app",
+      messagingSenderId: "668943767347",
+      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+      measurementId: "G-3KVGMPNH0W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let compressedBase64 = "";
+    let unsubscribeTickets = null;
+
+    // Quick category picker
+    window.pickCategory = function(cat, priority) {
+      document.getElementById('sCategory').value = cat;
+      document.getElementById('sPriority').value = priority;
+      document.getElementById('ticketSection').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('sSubject').focus();
+    };
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+
+    // Compress optional screenshot to stay light inside Firestore
+    document.getElementById('sImage').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      const preview = document.getElementById('imgPreview');
+      if (!file) {
+        compressedBase64 = "";
+        preview.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+          preview.src = compressedBase64;
+          preview.style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Auth state listener
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const navBtn = document.getElementById('navAuthBtn');
+      const authNotice = document.getElementById('authNotice');
+
+      if (unsubscribeTickets) {
+        unsubscribeTickets();
+        unsubscribeTickets = null;
+      }
+
+      if (user) {
+        authNotice.style.display = 'none';
+        if (user.email) document.getElementById('sEmail').value = user.email;
+        if (user.displayName) document.getElementById('sName').value = user.displayName;
+
+        try {
+          const uSnap = await getDoc(doc(db, 'users', user.uid));
+          const role = uSnap.exists() ? uSnap.data().role : 'client';
+          if (role === 'admin') {
+            navBtn.textContent = 'Admin Panel';
+            navBtn.href = 'admin.html';
+          } else if (role === 'designer') {
+            navBtn.textContent = 'Designer Hub';
+            navBtn.href = 'designer-dashboard.html';
+          } else {
+            navBtn.textContent = 'My Orders';
+            navBtn.href = 'client-dashboard.html';
+          }
+        } catch {
+          navBtn.textContent = 'My Orders';
+          navBtn.href = 'client-dashboard.html';
+        }
+
+        listenMyTickets(user.uid);
+      } else {
+        navBtn.textContent = 'Sign In';
+        navBtn.href = 'auth.html';
+        authNotice.style.display = 'block';
+        document.getElementById('ticketsContainer').innerHTML =
+          '<div style="color:var(--muted);font-size:0.88rem;">Sign in to view your submitted support tickets.</div>';
+      }
+    });
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function listenMyTickets(uid) {
+      const container = document.getElementById('ticketsContainer');
+      const q = query(
+        collection(db, 'support_tickets'),
+        where('uid', '==', uid)
+      );
+
+      unsubscribeTickets = onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          container.innerHTML = '<div style="color:var(--muted);font-size:0.88rem;">No support tickets submitted yet.</div>';
+          return;
+        }
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        container.innerHTML = items.map((t) => {
+          const st = (t.status || 'open').toLowerCase();
+          const badgeClass = st === 'resolved' ? 'badge-resolved' : st === 'in_review' ? 'badge-review' : 'badge-open';
+          const statusLabel = st === 'in_review' ? 'In Review' : st.charAt(0).toUpperCase() + st.slice(1);
+          const dateStr = t.createdAt?.toDate ? t.createdAt.toDate().toLocaleDateString() : 'Just now';
+
+          return `
+            <div class="ticket-item">
+              <div class="ticket-top">
+                <span class="ticket-id">${escapeHtml(t.id)}</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  ${t.priority === 'urgent' ? '<span class="badge badge-urgent">Urgent</span>' : ''}
+                  <span class="badge ${badgeClass}">${escapeHtml(statusLabel)}</span>
+                </div>
+              </div>
+              <h4>${escapeHtml(t.subject)}</h4>
+              <div class="ticket-meta">
+                ${escapeHtml(t.category)}${t.orderId ? ` • Order ${escapeHtml(t.orderId)}` : ''} • ${escapeHtml(dateStr)}
+              </div>
+              ${t.adminReply ? `
+                <div class="admin-reply">
+                  <strong>Admin Reply:</strong> ${escapeHtml(t.adminReply)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }, (err) => {
+        console.error('Ticket listener error:', err);
+        container.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">Unable to load tickets right now. Make sure Firestore rules for <code>support_tickets</code> are published.</div>';
+      });
+    }
+
+    // Submit ticket
+    document.getElementById('supportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('formAlert');
+      const btn = document.getElementById('submitBtn');
+      alertBox.className = 'alert';
+      alertBox.style.display = 'none';
+
+      const name = document.getElementById('sName').value.trim();
+      const email = document.getElementById('sEmail').value.trim();
+      const category = document.getElementById('sCategory').value;
+      const priority = document.getElementById('sPriority').value;
+      const orderId = document.getElementById('sOrderId').value.trim().toUpperCase();
+      const subject = document.getElementById('sSubject').value.trim();
+      const message = document.getElementById('sMessage').value.trim();
+
+      const ticketId = 'TK-' + Math.floor(10000 + Math.random() * 90000);
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        await setDoc(doc(db, 'support_tickets', ticketId), {
+          ticketId,
+          uid: currentUser ? currentUser.uid : null,
+          name,
+          email,
+          category,
+          priority,
+          orderId: orderId || null,
+          subject,
+          message,
+          attachment: compressedBase64 || null,
+          status: 'open',
+          adminReply: null,
+          createdAt: serverTimestamp()
+        });
+
+        alertBox.className = 'alert success';
+        alertBox.innerHTML = `Ticket <strong>${ticketId}</strong> submitted! Our Admin team will review it and reply shortly.`;
+        document.getElementById('supportForm').reset();
+        compressedBase64 = "";
+        document.getElementById('imgPreview').style.display = 'none';
+        if (currentUser?.email) document.getElementById('sEmail').value = currentUser.email;
+        if (currentUser?.displayName) document.getElementById('sName').value = currentUser.displayName;
+      } catch (err) {
+        console.error('Submit error:', err);
+        alertBox.className = 'alert error';
+        alertBox.textContent = 'Could not submit ticket. Please confirm the support_tickets Firestore rule is published and try again.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Ticket';
+      }
+    });
+  </script>
+</body>
+</html> 

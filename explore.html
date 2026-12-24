@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Gigs — CeyloDesk</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(0, 208, 132, 0.4);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --gold: #F59E0B;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 5%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .wordmark {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 1;
+        }
+        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
+        .wordmark .desk { color: #FFF; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+        .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+        .currency-toggle {
+            display: inline-flex;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .currency-toggle button {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .currency-toggle button.active { background: var(--emerald); color: #052016; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+        .btn-primary { background: var(--emerald); color: #052016; }
+        .btn-primary:hover { background: var(--emerald-dark); }
+        .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--border-accent); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+        .menu-toggle span { width: 25px; height: 2px; background: var(--text); }
+        @media (max-width: 900px) {
+            .menu-toggle { display: flex; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                flex-direction: column; background: rgba(11,15,25,0.98);
+                border-bottom: 1px solid var(--border);
+                max-height: 0; overflow: hidden; padding: 0 5%; gap: 14px;
+                transition: max-height 0.3s ease, padding 0.3s ease;
+            }
+            .nav-links.open { max-height: 460px; padding: 20px 5% 26px; }
+        }
+
+        main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 112px 5% 80px;
+        }
+
+        .page-top {
+            margin-bottom: 28px;
+        }
+        .page-top h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+        .page-top h1 span { color: var(--emerald); }
+        .page-top p { color: var(--muted); font-size: 0.96rem; }
+
+        /* Controls Bar */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+        .search-wrap {
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
+        }
+        .search-wrap:focus-within { border-color: var(--emerald); }
+        .search-wrap input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 0.94rem;
+            outline: none;
+            min-width: 0;
+            padding: 8px 0;
+        }
+        .search-wrap button {
+            background: var(--emerald);
+            color: #052016;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        select.sort-select {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Category Chips */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+        .chip {
+            padding: 7px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--muted);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .chip:hover { color: var(--text); border-color: var(--border-accent); }
+        .chip.active {
+            background: var(--emerald-soft);
+            border-color: var(--emerald);
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        .results-meta {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        /* Gigs Grid */
+        .gigs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 22px;
+        }
+        .gig-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: 0.22s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .gig-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+        }
+        .gig-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #111827;
+            overflow: hidden;
+        }
+        .gig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gig-body { padding: 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+        .gig-seller { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+        .verified-badge { color: var(--emerald); font-weight: 600; font-size: 0.74rem; }
+        .gig-title { font-size: 0.96rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+        .gig-cat { font-size: 0.72rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; }
+        .gig-footer {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .rating { color: var(--gold); font-weight: 600; }
+        .price strong { color: var(--text); font-size: 1rem; }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 24px;
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+        .empty-state h3 { font-size: 1.25rem; margin-bottom: 8px; }
+        .empty-state p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 5%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="wordmark">
+            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="explore.html" class="active">Explore Gigs</a></li>
+            <li><a href="designer-apply.html">Become a Designer</a></li>
+            <li>
+                <div class="currency-toggle">
+                    <button type="button" id="curUSD" onclick="setCurrency('USD')">USD</button>
+                    <button type="button" id="curLKR" onclick="setCurrency('LKR')">LKR</button>
+                </div>
+            </li>
+            <li id="navSignIn"><a href="auth.html" class="btn btn-outline">Sign In</a></li>
+            <li id="navDash" style="display:none;"><a href="client-dashboard.html" class="btn btn-primary" id="dashLink">Dashboard</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <div class="page-top">
+            <h1>Explore <span>Creative Talent</span></h1>
+            <p>Browse verified Sri Lankan designers, video editors, UI/UX specialists, and developers.</p>
+        </div>
+
+        <div class="controls-bar">
+            <form class="search-wrap" id="searchForm">
+                <input type="text" id="searchInput" placeholder="Search logo, video editing, UI/UX, flyer...">
+                <button type="submit">Search</button>
+            </form>
+            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                <option value="newest">Sort: Newest</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+            </select>
+        </div>
+
+        <div class="chips" id="categoryChips">
+            <button type="button" class="chip active" data-cat="all" onclick="selectCategory('all')">All Services</button>
+            <button type="button" class="chip" data-cat="logo-branding" onclick="selectCategory('logo-branding')">Logo & Branding</button>
+            <button type="button" class="chip" data-cat="social-media" onclick="selectCategory('social-media')">Social Media</button>
+            <button type="button" class="chip" data-cat="video-editing" onclick="selectCategory('video-editing')">Video & Reels</button>
+            <button type="button" class="chip" data-cat="ui-ux" onclick="selectCategory('ui-ux')">UI/UX Design</button>
+            <button type="button" class="chip" data-cat="web-dev" onclick="selectCategory('web-dev')">Web & Systems</button>
+            <button type="button" class="chip" data-cat="ai-automation" onclick="selectCategory('ai-automation')">AI & Automation</button>
+        </div>
+
+        <div class="results-meta" id="resultsMeta">Loading gigs...</div>
+
+        <div class="gigs-grid" id="gigsGrid"></div>
+    </main>
+
+    <footer>
+        &copy; 2026 CeyloDesk (ceylodesk.com) — Escrow-protected Sri Lankan creative marketplace.
+    </footer>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        window.currentCurrency = localStorage.getItem('cd_currency') || 'USD';
+        function syncCurrency() {
+            document.getElementById('curUSD').classList.toggle('active', window.currentCurrency === 'USD');
+            document.getElementById('curLKR').classList.toggle('active', window.currentCurrency === 'LKR');
+        }
+        window.setCurrency = function(cur) {
+            window.currentCurrency = cur;
+            localStorage.setItem('cd_currency', cur);
+            syncCurrency();
+            if (window.applyFilters) window.applyFilters();
+        };
+        syncCurrency();
+
+        const params = new URLSearchParams(window.location.search);
+        window.activeCategory = params.get('cat') || 'all';
+        const initialQuery = params.get('q') || '';
+        document.getElementById('searchInput').value = initialQuery;
+
+        function syncCategoryChips() {
+            document.querySelectorAll('#categoryChips .chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === window.activeCategory);
+            });
+        }
+        syncCategoryChips();
+
+        window.selectCategory = function(cat) {
+            window.activeCategory = cat;
+            syncCategoryChips();
+            if (window.applyFilters) window.applyFilters();
+        };
+
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (window.applyFilters) window.applyFilters();
+        });
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            const signInEl = document.getElementById('navSignIn');
+            const dashEl = document.getElementById('navDash');
+            const dashLink = document.getElementById('dashLink');
+            if (user) {
+                signInEl.style.display = 'none';
+                dashEl.style.display = 'block';
+                try {
+                    const snap = await getDoc(doc(db, 'users', user.uid));
+                    const role = snap.exists() ? snap.data().role : 'client';
+                    if (role === 'admin') { dashLink.href = 'admin.html'; dashLink.textContent = 'Admin Panel'; }
+                    else if (role === 'designer') { dashLink.href = 'designer-dashboard.html'; dashLink.textContent = 'Designer Hub'; }
+                    else { dashLink.href = 'client-dashboard.html'; dashLink.textContent = 'My Orders'; }
+                } catch {}
+            } else {
+                signInEl.style.display = 'block';
+                dashEl.style.display = 'none';
+            }
+        });
+
+        let allGigs = [];
+
+        const catNames = {
+            'logo-branding': 'Logo & Branding',
+            'social-media': 'Social Media',
+            'video-editing': 'Video & Reels',
+            'ui-ux': 'UI/UX Design',
+            'web-dev': 'Web & Systems',
+            'ai-automation': 'AI & Automation'
+        };
+
+        function getPrice(g) {
+            const b = g.packages?.basic || {};
+            return window.currentCurrency === 'LKR' ? Number(b.priceLKR || 0) : Number(b.priceUSD || 0);
+        }
+
+        window.applyFilters = function() {
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            const sort = document.getElementById('sortSelect').value;
+            const cat = window.activeCategory;
+
+            let filtered = allGigs.filter(g => {
+                const matchCat = cat === 'all' || g.category === cat;
+                const matchText = !term ||
+                    (g.title || '').toLowerCase().includes(term) ||
+                    (g.description || '').toLowerCase().includes(term) ||
+                    (g.designerName || '').toLowerCase().includes(term) ||
+                    (g.category || '').toLowerCase().includes(term);
+                return matchCat && matchText;
+            });
+
+            if (sort === 'price_asc') filtered.sort((a, b) => getPrice(a) - getPrice(b));
+            else if (sort === 'price_desc') filtered.sort((a, b) => getPrice(b) - getPrice(a));
+            else if (sort === 'rating') filtered.sort((a, b) => Number(b.ratingAvg || 0) - Number(a.ratingAvg || 0));
+
+            document.getElementById('resultsMeta').textContent = `${filtered.length} service${filtered.length === 1 ? '' : 's'} available`;
+
+            const grid = document.getElementById('gigsGrid');
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No matching gigs yet</h3>
+                        <p>Try another keyword/category, or apply as a designer to list the first service here.</p>
+                        <a href="designer-apply.html" class="btn btn-primary">Become a Designer</a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(g => {
+                const p = getPrice(g);
+                const priceText = window.currentCurrency === 'LKR' ? `Rs. ${p.toLocaleString()}` : `$${p.toLocaleString()}`;
+                const ratingText = g.ratingCount > 0 ? `★ ${Number(g.ratingAvg || 5).toFixed(1)} (${g.ratingCount})` : '★ New';
+                const cover = g.coverImage || 'Favicon.png';
+                const safeTitle = (g.title || 'Creative Service').replace(/[<>]/g, '');
+                const safeSeller = (g.designerName || 'Creator').replace(/[<>]/g, '');
+                const catLabel = catNames[g.category] || 'Creative';
+
+                return `
+                    <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-card">
+                        <div class="gig-thumb"><img src="${cover}" alt="${safeTitle}" loading="lazy"></div>
+                        <div class="gig-body">
+                            <div class="gig-seller">
+                                <span>@${safeSeller}</span>
+                                <span class="verified-badge">✓ Verified</span>
+                            </div>
+                            <div class="gig-title">${safeTitle}</div>
+                            <div class="gig-cat">${catLabel}</div>
+                            <div class="gig-footer">
+                                <span class="rating">${ratingText}</span>
+                                <span class="price">From <strong>${priceText}</strong></span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        };
+
+        async function loadGigs() {
+            try {
+                const q = query(collection(db, 'gigs'), where('status', '==', 'active'));
+                const snap = await getDocs(q);
+                allGigs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                window.applyFilters();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('resultsMeta').textContent = 'Could not load gigs right now.';
+                document.getElementById('gigsGrid').innerHTML = `<div class="empty-state"><h3>Connection error</h3><p>Please check your Firestore rules and try refreshing.</p></div>`;
+            }
+        }
+
+        loadGigs();
+    </script>
+</body>
+</html>

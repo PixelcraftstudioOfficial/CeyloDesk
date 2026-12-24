@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Verified Designer — CeyloDesk</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(0, 208, 132, 0.45);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --gold: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 5%;
+            background: rgba(11, 15, 25, 0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .wordmark { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
+        .wordmark .desk { color: #FFF; }
+        .nav-right { display: flex; gap: 16px; align-items: center; }
+        .nav-right a { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+        .nav-right a:hover { color: var(--text); }
+
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 112px 5% 80px;
+        }
+
+        .page-head { text-align: center; margin-bottom: 30px; }
+        .page-head h1 { font-size: clamp(1.85rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 8px; }
+        .page-head h1 span { color: var(--emerald); }
+        .page-head p { color: var(--muted); font-size: 0.96rem; max-width: 580px; margin: 0 auto; }
+
+        .card {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            margin-bottom: 22px;
+        }
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; gap: 0; } }
+
+        .form-group { margin-bottom: 16px; }
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 13px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+        textarea { min-height: 80px; resize: vertical; }
+        .hint { font-size: 0.75rem; color: #64748B; margin-top: 4px; }
+
+        .upload-box {
+            border: 1.5px dashed rgba(0, 208, 132, 0.35);
+            background: rgba(0, 208, 132, 0.04);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .upload-box:hover { border-color: var(--emerald); background: rgba(0, 208, 132, 0.08); }
+        .upload-box p { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+        .upload-box span { font-size: 0.74rem; color: var(--muted); }
+        .upload-preview {
+            margin-top: 10px;
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .checkbox-box {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: rgba(245, 158, 11, 0.07);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 18px 0 22px;
+            font-size: 0.84rem;
+            color: #E2E8F0;
+        }
+        .checkbox-box input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary { background: var(--emerald); color: #052016; width: 100%; }
+        .btn-primary:hover { background: var(--emerald-dark); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--emerald); }
+
+        .status-card {
+            text-align: center;
+            padding: 46px 28px;
+        }
+        .status-icon { font-size: 2.6rem; margin-bottom: 12px; }
+        .status-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
+        .status-card p { color: var(--muted); max-width: 480px; margin: 0 auto 22px; font-size: 0.94rem; }
+        .note-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #FCA5A5;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="wordmark">
+            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+        </a>
+        <div class="nav-right">
+            <a href="explore.html">Explore Gigs</a>
+            <a href="designer-dashboard.html" id="dashNav" style="display:none; color:var(--emerald);">Designer Hub</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <h1>Verified <span>Designer Onboarding</span></h1>
+            <p>Complete your KYC verification and Sri Lankan bank details so we can keep CeyloDesk trusted and pay you directly.</p>
+        </div>
+
+        <!-- Loading -->
+        <div class="card status-card" id="stateLoading">
+            <p style="margin:0;">Checking your account status...</p>
+        </div>
+
+        <!-- Not Logged In -->
+        <div class="card status-card" id="stateLoggedOut" style="display:none;">
+            <div class="status-icon">🔐</div>
+            <h2>Sign in to Apply</h2>
+            <p>Create a free CeyloDesk account as a Designer first, then submit your verification details.</p>
+            <a href="auth.html?mode=signup&role=designer" class="btn btn-primary" style="max-width:280px;">Create Designer Account</a>
+        </div>
+
+        <!-- Pending Review -->
+        <div class="card status-card" id="statePending" style="display:none;">
+            <div class="status-icon">⏳</div>
+            <h2>Verification Under Review</h2>
+            <p>Your NIC and bank details were submitted safely (visible only to CeyloDesk Admins). Once approved, you'll be able to publish gigs and receive orders.</p>
+            <a href="index.html" class="btn btn-outline">Back to Marketplace</a>
+        </div>
+
+        <!-- Approved -->
+        <div class="card status-card" id="stateApproved" style="display:none;">
+            <div class="status-icon">✅</div>
+            <h2>You're a Verified Designer!</h2>
+            <p>Your account is verified and ready to accept orders from Sri Lankan and global clients.</p>
+            <a href="designer-dashboard.html" class="btn btn-primary" style="max-width:260px;">Open Designer Hub</a>
+        </div>
+
+        <!-- Application Form -->
+        <form id="kycForm" style="display:none;">
+            <div id="rejectedBanner" class="note-box" style="display:none;"></div>
+
+            <div class="card">
+                <div class="section-title">1. Personal & Identity (Private)</div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="fullName">Full Name (Exact match with NIC) *</label>
+                        <input type="text" id="fullName" placeholder="e.g. Kamal Perera" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nicNumber">Sri Lankan NIC Number *</label>
+                        <input type="text" id="nicNumber" placeholder="199912345678 or 991234567V" required>
+                    </div>
+                </div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="privateWhatsApp">Private WhatsApp Number (Admin Only) *</label>
+                        <input type="tel" id="privateWhatsApp" placeholder="07X XXX XXXX" required>
+                        <div class="hint">Never shown to clients. Used only by CeyloDesk Admin for urgent order alerts.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City / District *</label>
+                        <input type="text" id="city" placeholder="e.g. Kandy, Colombo, Galle" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="skills">Primary Skills (Comma separated) *</label>
+                    <input type="text" id="skills" placeholder="e.g. Logo Design, Social Media Flyers, Video Editing, UI/UX" required>
+                </div>
+                <div class="form-group">
+                    <label for="portfolioLinks">Portfolio Link(s) (Behance / Drive / Instagram)</label>
+                    <input type="text" id="portfolioLinks" placeholder="https://behance.net/yourname, https://...">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">2. NIC Verification Photos (Admin Only)</div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>NIC Front Side *</label>
+                        <div class="upload-box" onclick="document.getElementById('nicFrontFile').click()">
+                            <p>📷 Upload Front Photo</p>
+                            <span>Auto-compressed JPG</span>
+                        </div>
+                        <input type="file" id="nicFrontFile" accept="image/*" style="display:none;" onchange="handleNicUpload(event, 'front')">
+                        <img id="nicFrontPreview" class="upload-preview" alt="NIC Front">
+                    </div>
+                    <div class="form-group">
+                        <label>NIC Back Side *</label>
+                        <div class="upload-box" onclick="document.getElementById('nicBackFile').click()">
+                            <p>📷 Upload Back Photo</p>
+                            <span>Auto-compressed JPG</span>
+                        </div>
+                        <input type="file" id="nicBackFile" accept="image/*" style="display:none;" onchange="handleNicUpload(event, 'back')">
+                        <img id="nicBackPreview" class="upload-preview" alt="NIC Back">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">3. Sri Lankan Bank Payout Details</div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="bankName">Bank Name *</label>
+                        <select id="bankName" required>
+                            <option value="" disabled selected>Select your bank...</option>
+                            <option value="Bank of Ceylon (BOC)">Bank of Ceylon (BOC)</option>
+                            <option value="People's Bank">People's Bank</option>
+                            <option value="Commercial Bank">Commercial Bank</option>
+                            <option value="Hatton National Bank (HNB)">Hatton National Bank (HNB)</option>
+                            <option value="Sampath Bank">Sampath Bank</option>
+                            <option value="Seylan Bank">Seylan Bank</option>
+                            <option value="NDB Bank">NDB Bank</option>
+                            <option value="DFCC Bank">DFCC Bank</option>
+                            <option value="Nations Trust Bank">Nations Trust Bank</option>
+                            <option value="Pan Asia Bank">Pan Asia Bank</option>
+                            <option value="National Savings Bank (NSB)">National Savings Bank (NSB)</option>
+                            <option value="Amana Bank">Amana Bank</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bankBranch">Branch Name *</label>
+                        <input type="text" id="bankBranch" placeholder="e.g. Peradeniya" required>
+                    </div>
+                </div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number *</label>
+                        <input type="text" id="accountNumber" placeholder="Account number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountHolderName">Account Holder Name (Match NIC) *</label>
+                        <input type="text" id="accountHolderName" placeholder="Exact name on bank book" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-box">
+                    <input type="checkbox" id="agreeRules" required>
+                    <label for="agreeRules" style="margin:0; font-weight:400; color:#E2E8F0; cursor:pointer;">
+                        I agree to CeyloDesk's <strong>15% platform commission</strong>, <strong>24-hour payout clearance after delivery approval</strong> after order completion, and strict <strong>Anti-Circumvention Policy</strong> (never sharing phone numbers, WhatsApp, emails, or external payment/file links with clients — 3 strikes result in permanent suspension).
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">Submit Verification Application</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        window.nicFrontData = '';
+        window.nicBackData = '';
+
+        function compressImage(file, maxW = 850, quality = 0.62) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                };
+                reader.onerror = reject;
+            });
+        }
+
+        window.handleNicUpload = async function(event, side) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImage(file);
+                if (side === 'front') {
+                    window.nicFrontData = dataUrl;
+                    const img = document.getElementById('nicFrontPreview');
+                    img.src = dataUrl;
+                    img.style.display = 'inline-block';
+                } else {
+                    window.nicBackData = dataUrl;
+                    const img = document.getElementById('nicBackPreview');
+                    img.src = dataUrl;
+                    img.style.display = 'inline-block';
+                }
+            } catch (err) {
+                alert('Could not process image. Try a smaller photo.');
+            }
+        };
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let currentUser = null;
+
+        function showState(id) {
+            ['stateLoading', 'stateLoggedOut', 'statePending', 'stateApproved', 'kycForm'].forEach(el => {
+                document.getElementById(el).style.display = (el === id) ? 'block' : 'none';
+            });
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                showState('stateLoggedOut');
+                return;
+            }
+            currentUser = user;
+            try {
+                const kycSnap = await getDoc(doc(db, 'designer_kyc', user.uid));
+                if (kycSnap.exists()) {
+                    const k = kycSnap.data();
+                    if (k.status === 'pending') {
+                        showState('statePending');
+                        return;
+                    }
+                    if (k.status === 'approved') {
+                        document.getElementById('dashNav').style.display = 'inline';
+                        showState('stateApproved');
+                        return;
+                    }
+                    if (k.status === 'rejected') {
+                        const rb = document.getElementById('rejectedBanner');
+                        rb.style.display = 'block';
+                        rb.textContent = `Previous application needed changes: ${k.adminNote || 'Please verify your NIC photos and bank details.'}`;
+                    }
+                }
+                showState('kycForm');
+            } catch (err) {
+                console.error(err);
+                showState('kycForm');
+            }
+        });
+
+        document.getElementById('kycForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            if (!window.nicFrontData || !window.nicBackData) {
+                alert('Please upload both Front and Back photos of your NIC.');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting securely...';
+
+            const portfolioLinks = document.getElementById('portfolioLinks').value
+                .split(',').map(s => s.trim()).filter(Boolean);
+            const skills = document.getElementById('skills').value
+                .split(',').map(s => s.trim()).filter(Boolean);
+
+            try {
+                await setDoc(doc(db, 'designer_kyc', currentUser.uid), {
+                    uid: currentUser.uid,
+                    email: currentUser.email,
+                    fullName: document.getElementById('fullName').value.trim(),
+                    nicNumber: document.getElementById('nicNumber').value.trim().toUpperCase(),
+                    privateWhatsApp: document.getElementById('privateWhatsApp').value.trim(),
+                    city: document.getElementById('city').value.trim(),
+                    skills,
+                    portfolioLinks,
+                    nicFrontUrl: window.nicFrontData,
+                    nicBackUrl: window.nicBackData,
+                    bankName: document.getElementById('bankName').value,
+                    bankBranch: document.getElementById('bankBranch').value.trim(),
+                    accountNumber: document.getElementById('accountNumber').value.trim(),
+                    accountHolderName: document.getElementById('accountHolderName').value.trim(),
+                    status: 'pending',
+                    adminNote: '',
+                    updatedAt: serverTimestamp()
+                });
+                showState('statePending');
+            } catch (err) {
+                console.error(err);
+                alert('Submission failed. Try smaller NIC images or check your internet connection.');
+                btn.disabled = false;
+                btn.textContent = 'Submit Verification Application';
+            }
+        });
+    </script>
+</body>
+</html>

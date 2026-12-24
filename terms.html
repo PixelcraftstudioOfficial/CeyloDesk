@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service &amp; Marketplace Policies — CeyloDesk</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+  <meta name="description" content="CeyloDesk Terms of Service: 6% client escrow fee, 15% designer commission, 24-hour fast payout policy, Designer KYC, and strict 3-strike anti-circumvention rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(0, 208, 132, 0.35);
+      --accent: #00D084;
+      --accent-hover: #00b372;
+      --accent-soft: rgba(0, 208, 132, 0.12);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.12);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --radius: 14px;
+      --max-w: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 208, 132, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.05), transparent 34%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .brand .ceylo,
+    .brand .dot {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062117 !important;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 54px 24px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 1.02rem;
+    }
+
+    .meta-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Key Highlight Cards */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stat-card .value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .stat-card.emerald .value { color: var(--accent); }
+    .stat-card.gold .value { color: var(--gold); }
+    .stat-card.danger .value { color: var(--danger); }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-card .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* TOC */
+    .toc {
+      position: sticky;
+      top: 90px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .toc h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .toc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .toc a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Content Sections */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      scroll-margin-top: 96px;
+    }
+
+    section.card h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section.card h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    section.card h2 .num.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    section.card p {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    section.card p:last-child {
+      margin-bottom: 0;
+    }
+
+    section.card ul,
+    section.card ol {
+      margin: 10px 0 14px 20px;
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    section.card li strong {
+      color: var(--text);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .callout.emerald {
+      background: var(--accent-soft);
+      border-color: rgba(0, 208, 132, 0.35);
+      color: #D1FAE5;
+    }
+
+    .callout.gold {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FEF3C7;
+    }
+
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #FEE2E2;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.94rem;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      color: #CBD5E1;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Strikes Grid */
+    .strikes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .strike-box {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .strike-box .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .strike-box.s1 .badge { background: rgba(56, 189, 248, 0.14); color: #38BDF8; }
+    .strike-box.s2 .badge { background: var(--gold-soft); color: var(--gold); }
+    .strike-box.s3 { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.06); }
+    .strike-box.s3 .badge { background: var(--danger-soft); color: var(--danger); }
+
+    .strike-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .strike-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.6);
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #backToTop:hover {
+      background: var(--accent);
+      color: #062117;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 960px) {
+      .highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static;
+      }
+      .strikes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+      section.card {
+        padding: 22px 18px;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="CeyloDesk Home">
+        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
+      </a>
+      <nav class="nav-links">
+        <a href="explore.html">Explore Gigs</a>
+        <a href="designer-apply.html">Become a Designer</a>
+        <a href="terms.html" class="active">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="auth.html" class="btn-primary">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="pill">Official Marketplace Policies</div>
+    <h1>Terms of Service &amp; Escrow Rules</h1>
+    <p>
+      Welcome to <strong>CeyloDesk</strong> (ceylodesk.com). These terms govern every order, payment, payout, and message between Clients and verified Sri Lankan Designers on our platform. By creating an account or placing an order, you agree to follow these rules.
+    </p>
+    <div class="meta-row">
+      <span><strong>Effective Date:</strong> December 24, 2026</span>
+      <span><strong>Last Updated:</strong> December 24, 2026</span>
+      <span><strong>Jurisdiction:</strong> Democratic Socialist Republic of Sri Lanka</span>
+    </div>
+
+    <div class="highlights">
+      <div class="stat-card emerald">
+        <div class="value">6%</div>
+        <div class="label">Client Escrow Fee</div>
+        <div class="sub">Covers payment &amp; delivery protection</div>
+      </div>
+      <div class="stat-card emerald">
+        <div class="value">15%</div>
+        <div class="label">Designer Commission</div>
+        <div class="sub">Deducted upon completed order</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="value">24 Hours</div>
+        <div class="label">Fast Payout Clearance</div>
+        <div class="sub">Eligible after client delivery approval</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="value">3 Strikes</div>
+        <div class="label">Anti-Circumvention Ban</div>
+        <div class="sub">Zero off-platform deals or contact leaks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="layout">
+    <aside class="toc" aria-label="Table of Contents">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#overview" class="active">1. Platform Role &amp; Eligibility</a></li>
+        <li><a href="#fees">2. Transparent Fee Structure</a></li>
+        <li><a href="#escrow">3. Escrow &amp; Payment Verification</a></li>
+        <li><a href="#payouts">4. 24-Hour Fast Payout Policy</a></li>
+        <li><a href="#anti-circumvention">5. Anti-Circumvention (3-Strike)</a></li>
+        <li><a href="#kyc">6. Designer KYC &amp; Privacy</a></li>
+        <li><a href="#revisions">7. Delivery, Revisions &amp; Refunds</a></li>
+        <li><a href="#ip">8. Intellectual Property &amp; Conduct</a></li>
+        <li><a href="#updates">9. Policy Changes &amp; Contact</a></li>
+      </ul>
+    </aside>
+
+    <div class="content">
+      <!-- 1. Overview -->
+      <section id="overview" class="card">
+        <h2><span class="num">1</span> Platform Role &amp; Eligibility</h2>
+        <p>
+          CeyloDesk operates an online freelance marketplace connecting verified Sri Lankan creative professionals (<strong>Designers</strong>) with local (LKR) and international (USD) buyers (<strong>Clients</strong>). CeyloDesk acts as a neutral escrow intermediary and platform operator—we are not the employer of any Designer.
+        </p>
+        <ul>
+          <li>You must be at least <strong>18 years old</strong> (or have legal guardian consent) to register an account, accept orders, or request payouts.</li>
+          <li>Each person may operate <strong>one</strong> primary account. Creating duplicate accounts to evade suspensions, reviews, or strikes is prohibited.</li>
+          <li>All account credentials must remain confidential. You are responsible for actions taken under your login.</li>
+        </ul>
+      </section>
+
+      <!-- 2. Fees -->
+      <section id="fees" class="card">
+        <h2><span class="num">2</span> Transparent Fee Structure</h2>
+        <p>
+          To keep CeyloDesk secure, verify escrow payments manually, and maintain dispute protection, a double-sided service fee applies to every order:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fee Type</th>
+                <th>Rate</th>
+                <th>Applies To</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Client Escrow Protection Fee</strong></td>
+                <td><strong>6%</strong></td>
+                <td>Clients</td>
+                <td>Added at checkout on top of the package subtotal (after valid promo codes, if any) to fund escrow holding, slip verification, and dispute support.</td>
+              </tr>
+              <tr>
+                <td><strong>Designer Platform Commission</strong></td>
+                <td><strong>15%</strong></td>
+                <td>Designers</td>
+                <td>Deducted automatically from the order's base price when calculating the Designer's net payout.</td>
+              </tr>
+              <tr>
+                <td><strong>Minimum Bank Payout</strong></td>
+                <td><strong>Rs. 1,000</strong></td>
+                <td>Designers (LKR)</td>
+                <td>Minimum cleared balance required to submit a local bank transfer payout request.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout emerald">
+          <strong>Example (Rs. 10,000 Gig Order)</strong>
+          The Client pays <strong>Rs. 10,600</strong> (Rs. 10,000 + 6% escrow fee). Once the order is completed and approved, the Designer earns <strong>Rs. 8,500</strong> (Rs. 10,000 − 15% commission), eligible for withdrawal within 24 hours.
+        </div>
+        <p>
+          Promotional discount codes issued by CeyloDesk Admin apply strictly according to their currency, expiration, and minimum order rules shown at checkout.
+        </p>
+      </section>
+
+      <!-- 3. Escrow -->
+      <section id="escrow" class="card">
+        <h2><span class="num">3</span> Escrow &amp; Payment Verification</h2>
+        <p>
+          CeyloDesk protects both sides by holding funds in escrow until work is delivered and approved:
+        </p>
+        <ol>
+          <li><strong>Place Order &amp; Pay:</strong> Clients choose an approved payment method — local Sri Lankan bank transfer (<code>BOC_LKR</code>) or international transfer (<code>WISE_USD</code> / <code>PAYONEER_USD</code>) — and upload the payment slip inside the private Order Room.</li>
+          <li><strong>Admin Verification:</strong> A CeyloDesk Admin verifies the submitted payment slip before the order moves to active work. Designers must <strong>not</strong> begin work until the order status confirms payment verification.</li>
+          <li><strong>Locked Final Delivery:</strong> Designers may share watermarked or preview drafts inside the Order Room. High-resolution, editable, or unwatermarked final files remain locked until the Client clicks <strong>Approve Delivery</strong>.</li>
+          <li><strong>Zero Off-Platform Payments:</strong> Direct bank transfers, cash, crypto, or card payments sent directly from Client to Designer outside CeyloDesk are strictly prohibited and ineligible for protection or refunds.</li>
+        </ol>
+      </section>
+
+      <!-- 4. Payouts -->
+      <section id="payouts" class="card">
+        <h2><span class="num">4</span> 24-Hour Fast Payout Policy</h2>
+        <p>
+          CeyloDesk is built to pay Sri Lankan designers quickly without multi-week waiting periods.
+        </p>
+        <div class="callout gold">
+          <strong>Important Distinction: Slip Verification vs. Delivery Approval</strong>
+          Verification of a Client's payment slip secures funds in escrow so work can begin — it does <strong>not</strong> release funds to the Designer early. Your <strong>24-hour payout window</strong> begins strictly once the <strong>order delivery is approved and marked completed</strong>.
+        </div>
+        <ul>
+          <li>Once an order is marked <strong>Completed</strong>, the Designer's net earning enters a <strong>24-hour clearance window</strong> (<code>clearanceAt</code> = approval time + 24 hours).</li>
+          <li>After clearance, Designers with a verified KYC profile and a cleared balance of at least <strong>Rs. 1,000</strong> may submit a payout request from the Designer Dashboard.</li>
+          <li>Admin reviews and settles approved payouts to the Designer's registered Sri Lankan bank account (matching the verified NIC name), attaching a transfer reference number for transparency.</li>
+          <li>Payout processing may be paused temporarily if an active dispute, chargeback, fraud suspicion, or anti-circumvention investigation is open on the account or order.</li>
+        </ul>
+      </section>
+
+      <!-- 5. Anti-Circumvention -->
+      <section id="anti-circumvention" class="card">
+        <h2><span class="num danger">5</span> Anti-Circumvention &amp; 3-Strike Ban Policy</h2>
+        <p>
+          To protect user privacy, guarantee escrow security, and keep the platform sustainable, <strong>all communication, file sharing, and payments must stay strictly inside the CeyloDesk Order Room.</strong>
+        </p>
+        <p>
+          Our real-time automated chat filter actively monitors Order Room messages and blocks prohibited content, silently logging violations to our moderation team:
+        </p>
+        <ul>
+          <li><strong>Personal Contact Info:</strong> Phone numbers, mobile numbers, email addresses, WhatsApp links/numbers, Telegram handles, Viber, Signal, or social media handles (Instagram, Facebook, LinkedIn, etc.).</li>
+          <li><strong>External File-Sharing Links:</strong> Google Drive, WeTransfer, MEGA, MediaFire, Dropbox, OneDrive, or any unapproved external link intended to bypass locked delivery or chat monitoring.</li>
+          <li><strong>Off-Platform Solicitation:</strong> Asking or agreeing to pay, message, or continue future design work outside CeyloDesk.</li>
+        </ul>
+
+        <div class="strikes">
+          <div class="strike-box s1">
+            <span class="badge">Strike 1</span>
+            <h4>Automated Block &amp; Warning</h4>
+            <p>The prohibited message is blocked automatically and logged to your moderation history. A formal warning is recorded.</p>
+          </div>
+          <div class="strike-box s2">
+            <span class="badge">Strike 2</span>
+            <h4>Final Warning &amp; Admin Review</h4>
+            <p>Your account is flagged for manual Admin review. Temporary restrictions may be applied to active gigs or messaging.</p>
+          </div>
+          <div class="strike-box s3">
+            <span class="badge">Strike 3</span>
+            <h4>Permanent Auto-Ban</h4>
+            <p>Your account is automatically and permanently banned from CeyloDesk. Access to active listings and future orders is revoked immediately.</p>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          <strong>Strict Zero-WhatsApp Rule Between Clients &amp; Designers</strong>
+          Clients and Designers are never permitted to exchange WhatsApp numbers or move conversations off CeyloDesk. Severe attempts at fraud or intentional evasion may result in an immediate permanent ban without waiting for 3 strikes.
+        </div>
+      </section>
+
+      <!-- 6. KYC -->
+      <section id="kyc" class="card">
+        <h2><span class="num">6</span> Designer KYC &amp; Data Privacy</h2>
+        <p>
+          Every Designer offering services on CeyloDesk must complete private Identity Verification (KYC) before receiving payouts:
+        </p>
+        <ul>
+          <li>Required details include: <strong>Full Legal Name</strong>, <strong>NIC Number</strong>, <strong>NIC Front &amp; Back photos</strong>, city, design skills, portfolio links, and a <strong>Sri Lankan bank account matching the NIC holder's name</strong>.</li>
+          <li>Designers also provide a private WhatsApp number strictly for <strong>CeyloDesk Admin emergency verification only</strong>. This number is <strong>never</strong> displayed to Clients or shared publicly.</li>
+          <li>Your KYC documents, payment slips, and bank details are stored under strict role-based access rules visible only to you (as the submitting owner) and authorized CeyloDesk Admins.</li>
+          <li>Submitting forged, altered, or third-party NIC/bank documents results in immediate rejection and permanent account termination.</li>
+        </ul>
+      </section>
+
+      <!-- 7. Revisions & Refunds -->
+      <section id="revisions" class="card">
+        <h2><span class="num">7</span> Delivery, Revisions &amp; Refunds</h2>
+        <ul>
+          <li><strong>Revisions:</strong> Clients may request revisions inside the Order Room according to the revision allowance listed on the purchased package (Basic, Standard, or Premium).</li>
+          <li><strong>Disputes Before Approval:</strong> If work delivered fails to match the agreed brief or deadline, the Client must submit a dispute via <a href="support.html">Support</a> <em>before</em> approving delivery and releasing the 24-hour payout window.</li>
+          <li><strong>Resolution Outcomes:</strong> CeyloDesk Admin reviews the Order Room chat logs, submitted files, and original gig scope to issue a fair resolution (revision requirement, partial refund, full escrow refund, or order release).</li>
+          <li><strong>After Approval:</strong> Once a Client approves delivery and final files are unlocked, the order is considered complete and non-refundable, except in verified cases of fraud or stolen/infringing assets investigated by Admin.</li>
+        </ul>
+      </section>
+
+      <!-- 8. IP & Conduct -->
+      <section id="ip" class="card">
+        <h2><span class="num">8</span> Intellectual Property &amp; Acceptable Use</h2>
+        <ul>
+          <li>Upon full order completion and Client approval, agreed commercial usage and copyright of custom deliverables transfer to the Client (excluding licensed stock assets, third-party fonts, or tools subject to their own licenses, which the Designer must disclose).</li>
+          <li>Designers warrant that delivered artwork is original or properly licensed and does not infringe any third-party trademark, copyright, or privacy right.</li>
+          <li>Users may not upload malicious software, illegal content, hate speech, deceptive portfolio samples, or copyrighted work they do not own.</li>
+          <li>Abusive, threatening, or harassing language inside Order Rooms or support tickets may result in account suspension.</li>
+        </ul>
+      </section>
+
+      <!-- 9. Updates & Contact -->
+      <section id="updates" class="card">
+        <h2><span class="num">9</span> Policy Changes, Governing Law &amp; Contact</h2>
+        <p>
+          These Terms are governed by the laws of the <strong>Democratic Socialist Republic of Sri Lanka</strong>. CeyloDesk reserves the right to update fees, payout windows, anti-circumvention filters, or platform rules as the marketplace grows. Significant updates will be reflected by the "Last Updated" date at the top of this page.
+        </p>
+        <p>
+          Have a question about an order, payout, dispute, or account strike? Reach our moderation and support team exclusively through our official <a href="support.html">Support &amp; Dispute Center</a>.
+        </p>
+        <div class="callout emerald">
+          <strong>Need Help?</strong>
+          Include your Order ID (e.g., <code>CD-XXXX</code>) when submitting a dispute or payment verification inquiry so our Admin team can review your Order Room promptly.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="designer-apply.html">Become a Designer</a>
+        <a href="terms.html">Terms &amp; Policies</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    // Active TOC highlight on scroll
+    const tocLinks = document.querySelectorAll('.toc a');
+    const sections = document.querySelectorAll('section.card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          tocLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

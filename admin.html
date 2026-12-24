@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin — CeyloDesk</title>
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --gold: #F59E0B;
+            --blue: #38BDF8;
+            --danger: #EF4444;
+            --radius: 14px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.5; min-height: 100vh; }
+        h1, h2, h3, h4, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        .wordmark { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
+        .wordmark .desk { color: #FFF; }
+
+        /* Auth Gate */
+        #gateScreen {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+        }
+        .gate-box {
+            background: var(--bg-elevated); border: 1px solid var(--border);
+            border-radius: 18px; padding: 36px 28px; max-width: 390px; width: 100%;
+        }
+
+        /* Layout */
+        #adminApp { display: none; }
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+            padding: 14px 4%;
+            background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-right { display: flex; gap: 10px; align-items: center; font-size: 0.82rem; color: var(--muted); }
+
+        .container { max-width: 1380px; margin: 0 auto; padding: 24px 4% 70px; }
+
+        .tabs {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 22px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .tab-btn {
+            background: transparent; border: 1px solid var(--border); color: var(--muted);
+            padding: 9px 15px; border-radius: 10px; font-weight: 600; font-size: 0.84rem;
+            cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 14px; margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 18px;
+        }
+        .stat-card span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-card strong { display: block; font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+        .stat-card small { font-size: 0.76rem; color: var(--muted); }
+        .stat-card.emerald strong { color: var(--emerald); }
+        .stat-card.gold strong { color: var(--gold); }
+        .stat-card.blue strong { color: var(--blue); }
+        .stat-card.red strong { color: #FCA5A5; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+            overflow-x: auto;
+        }
+        .card h3 { font-size: 1.05rem; margin-bottom: 12px; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.84rem; vertical-align: middle; }
+        th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .b-wait { background: rgba(245,158,11,0.16); color: #FCD34D; }
+        .b-prog { background: rgba(56,189,248,0.16); color: #7DD3FC; }
+        .b-done { background: var(--emerald-soft); color: var(--emerald); }
+        .b-red { background: rgba(239,68,68,0.16); color: #FCA5A5; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+            border: 1px solid transparent; cursor: pointer; transition: 0.2s;
+        }
+        .btn-primary { background: var(--emerald); color: #052016; }
+        .btn-primary:hover { background: var(--emerald-dark); }
+        .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+        .btn-danger { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #FCA5A5; }
+        .btn-danger:hover { background: var(--danger); color: #FFF; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%; background: rgba(11,15,25,0.9); border: 1px solid var(--border);
+            border-radius: 9px; padding: 9px 11px; color: var(--text); font-size: 0.88rem; outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+
+        .chart-wrap { height: 260px; position: relative; }
+
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(5px); z-index: 500;
+            align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal.open { display: flex; }
+        .modal-box {
+            background: var(--bg-elevated); border: 1px solid var(--border);
+            border-radius: 18px; width: 100%; max-width: 680px;
+            max-height: 92vh; overflow-y: auto; padding: 24px;
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+        }
+        .img-preview { max-width: 100%; max-height: 280px; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 8px 0; }
+        .kyc-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+        @media (max-width: 600px) { .kyc-imgs { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- AUTH GATE -->
+    <div id="gateScreen">
+        <div class="gate-box">
+            <div class="wordmark" style="margin-bottom:14px;">
+                <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+            </div>
+            <h2 style="font-size:1.25rem; margin-bottom:8px;">Super Admin Access</h2>
+            <p id="gateMsg" style="color:var(--muted); font-size:0.88rem; margin-bottom:20px;">Checking admin privileges...</p>
+            <a href="auth.html" class="btn btn-primary" style="width:100%;">Sign In as Admin</a>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN APP -->
+    <div id="adminApp">
+        <header class="topbar">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <a href="index.html" class="wordmark">
+                    <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+                </a>
+                <span class="badge b-done">SUPER ADMIN</span>
+            </div>
+            <div class="topbar-right">
+                <span id="adminEmail"></span>
+                <button class="btn btn-outline" onclick="loadAllData()">↻ Refresh</button>
+                <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('overview', this)">📊 Revenue & Fees</button>
+                <button class="tab-btn" onclick="switchTab('orders', this)">📦 Orders & Slips</button>
+                <button class="tab-btn" onclick="switchTab('kyc', this)">🪪 Designer KYC</button>
+                <button class="tab-btn" onclick="switchTab('payouts', this)">💸 Payouts</button>
+                <button class="tab-btn" onclick="switchTab('promos', this)">🎟 Promo Codes</button>
+                <button class="tab-btn" onclick="switchTab('site', this)">🎨 Site & Promo Banner</button>
+                <button class="tab-btn" onclick="switchTab('flags', this)">🛡 Chat Flags</button>
+            </div>
+
+            <!-- 1. REVENUE & FEES -->
+            <div id="tab-overview" class="tab-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Orders</span>
+                        <strong id="stTotalOrders">0</strong>
+                        <small id="stPendingSlips">0 slips awaiting verify</small>
+                    </div>
+                    <div class="stat-card blue">
+                        <span>Client Fees (6%)</span>
+                        <strong id="stClientFeeUSD">$0</strong>
+                        <small id="stClientFeeLKR">Rs. 0</small>
+                    </div>
+                    <div class="stat-card gold">
+                        <span>Designer Commission (15%)</span>
+                        <strong id="stDesFeeUSD">$0</strong>
+                        <small id="stDesFeeLKR">Rs. 0</small>
+                    </div>
+                    <div class="stat-card red">
+                        <span>Discounts Given</span>
+                        <strong id="stDiscUSD">$0</strong>
+                        <small id="stDiscLKR">Rs. 0</small>
+                    </div>
+                    <div class="stat-card emerald">
+                        <span>Net Platform Profit</span>
+                        <strong id="stNetUSD">$0</strong>
+                        <small id="stNetLKR">Rs. 0</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Orders by Status</h3>
+                    <div class="chart-wrap">
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ORDERS & SLIPS -->
+            <div id="tab-orders" class="tab-panel">
+                <div class="card">
+                    <h3>Orders & Payment Slip Verification</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order No</th>
+                                <th>Client / Designer</th>
+                                <th>Client Paid</th>
+                                <th>Fees (C + D)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. DESIGNER KYC -->
+            <div id="tab-kyc" class="tab-panel">
+                <div class="card">
+                    <h3>Designer KYC & Bank Applications</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>NIC</th>
+                                <th>Bank Summary</th>
+                                <th>Private WA</th>
+                                <th>Status</th>
+                                <th>Review</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kycBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. PAYOUTS -->
+            <div id="tab-payouts" class="tab-panel">
+                <div class="card">
+                    <h3>Designer Bank Payout Requests</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Designer</th>
+                                <th>Amount (LKR)</th>
+                                <th>Status</th>
+                                <th>Transfer Ref</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payoutsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5. PROMO CODES -->
+            <div id="tab-promos" class="tab-panel">
+                <div class="card">
+                    <h3>Create Discount / Promo Code</h3>
+                    <form id="promoForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Code (e.g. LAUNCH10)</label>
+                                <input type="text" id="prCode" style="text-transform:uppercase;" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Discount Type</label>
+                                <select id="prType">
+                                    <option value="percent">Percentage (%)</option>
+                                    <option value="fixed">Fixed Amount</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Value (e.g. 10 or 500)</label>
+                                <input type="number" id="prValue" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Currency (if Fixed)</label>
+                                <select id="prCurrency">
+                                    <option value="">Any (% only)</option>
+                                    <option value="USD">USD</option>
+                                    <option value="LKR">LKR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">+ Create / Update Promo Code</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Active & Past Promo Codes</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Discount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="promosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 6. SITE & PROMO BANNER CUSTOMIZER -->
+            <div id="tab-site" class="tab-panel">
+                <div class="card">
+                    <h3>Homepage Promotional Banner & Site Settings</h3>
+                    <form id="siteForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Show Promo Banner on Homepage?</label>
+                                <select id="sBannerActive">
+                                    <option value="true">ON — Visible</option>
+                                    <option value="false">OFF — Hidden</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Banner Headline</label>
+                                <input type="text" id="sBannerTitle" placeholder="e.g. Launch Offer: 10% OFF with code LAUNCH10">
+                            </div>
+                            <div class="form-group">
+                                <label>Banner Subtitle</label>
+                                <input type="text" id="sBannerSub" placeholder="Hire verified Sri Lankan designers today.">
+                            </div>
+                            <div class="form-group">
+                                <label>CTA Button Text & Link</label>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="sBannerCta" placeholder="Explore Now">
+                                    <input type="text" id="sBannerLink" placeholder="explore.html">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Promo Banner Image URL (or Upload Below)</label>
+                            <input type="text" id="sBannerImgUrl" placeholder="https://res.cloudinary.com/.../banner.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Banner Image Directly (Auto-compressed JPG)</label>
+                            <input type="file" id="sBannerFile" accept="image/*" onchange="handleBannerUpload(event)">
+                            <img id="sBannerPreview" class="img-preview" style="display:none;" alt="Banner Preview">
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="saveSiteBtn">💾 Save Site Settings</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 7. CHAT FLAGS & STRIKES -->
+            <div id="tab-flags" class="tab-panel">
+                <div class="card">
+                    <h3>Anti-Circumvention Chat Flags (3 Strikes = Ban)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Role</th>
+                                <th>Reason</th>
+                                <th>Blocked Message</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="flagsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIP MODAL -->
+    <div class="modal" id="slipModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="slipModalTitle">Payment Slip</h3>
+                <button class="btn btn-outline" onclick="document.getElementById('slipModal').classList.remove('open')">✕</button>
+            </div>
+            <div id="slipModalBody"></div>
+        </div>
+    </div>
+
+    <!-- KYC MODAL -->
+    <div class="modal" id="kycModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="kycModalTitle">Designer KYC Review</h3>
+                <button class="btn btn-outline" onclick="document.getElementById('kycModal').classList.remove('open')">✕</button>
+            </div>
+            <div id="kycModalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        window.switchTab = function(name, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${name}`).classList.add('active');
+            btn.classList.add('active');
+        };
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, increment, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let allOrders = [];
+        let allKycs = [];
+        let chartInstance = null;
+
+        window.logoutAdmin = async () => { await signOut(auth); window.location.href = 'auth.html'; };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                document.getElementById('gateMsg').textContent = 'Please sign in with your Admin account.';
+                return;
+            }
+            const uSnap = await getDoc(doc(db, 'users', user.uid));
+            if (!uSnap.exists() || uSnap.data().role !== 'admin') {
+                document.getElementById('gateMsg').textContent = 'Access denied. Your account does not have Admin role.';
+                return;
+            }
+            document.getElementById('adminEmail').textContent = user.email;
+            document.getElementById('gateScreen').style.display = 'none';
+            document.getElementById('adminApp').style.display = 'block';
+            loadAllData();
+        });
+
+        window.loadAllData = async function() {
+            await Promise.all([loadOrders(), loadKycs(), loadPayouts(), loadPromos(), loadSiteSettings(), loadFlags()]);
+        };
+
+        async function loadOrders() {
+            const snap = await getDocs(collection(db, 'orders'));
+            allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+            let cFeeUSD = 0, cFeeLKR = 0, dFeeUSD = 0, dFeeLKR = 0, discUSD = 0, discLKR = 0, pendingSlips = 0;
+            const counts = { awaiting_payment: 0, payment_review: 0, in_progress: 0, preview_ready: 0, final_uploaded: 0, completed: 0 };
+
+            allOrders.forEach(o => {
+                if (counts[o.status] !== undefined) counts[o.status]++;
+                if (o.status === 'payment_review') pendingSlips++;
+                if (o.paymentVerified || o.status === 'completed') {
+                    if (o.currency === 'LKR') {
+                        cFeeLKR += Number(o.clientFee || 0);
+                        dFeeLKR += Number(o.designerFee || 0);
+                        discLKR += Number(o.discountAmount || 0);
+                    } else {
+                        cFeeUSD += Number(o.clientFee || 0);
+                        dFeeUSD += Number(o.designerFee || 0);
+                        discUSD += Number(o.discountAmount || 0);
+                    }
+                }
+            });
+
+            const netUSD = Math.round((cFeeUSD + dFeeUSD - discUSD) * 100) / 100;
+            const netLKR = Math.round(cFeeLKR + dFeeLKR - discLKR);
+
+            document.getElementById('stTotalOrders').textContent = allOrders.length;
+            document.getElementById('stPendingSlips').textContent = `${pendingSlips} slip(s) awaiting verify`;
+            document.getElementById('stClientFeeUSD').textContent = `$${cFeeUSD.toFixed(2)}`;
+            document.getElementById('stClientFeeLKR').textContent = `Rs. ${Math.round(cFeeLKR).toLocaleString()}`;
+            document.getElementById('stDesFeeUSD').textContent = `$${dFeeUSD.toFixed(2)}`;
+            document.getElementById('stDesFeeLKR').textContent = `Rs. ${Math.round(dFeeLKR).toLocaleString()}`;
+            document.getElementById('stDiscUSD').textContent = `$${discUSD.toFixed(2)}`;
+            document.getElementById('stDiscLKR').textContent = `Rs. ${Math.round(discLKR).toLocaleString()}`;
+            document.getElementById('stNetUSD').textContent = `$${netUSD.toFixed(2)}`;
+            document.getElementById('stNetLKR').textContent = `Rs. ${netLKR.toLocaleString()}`;
+
+            const ctx = document.getElementById('ordersChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Awaiting Pay', 'Slip Review', 'In Progress', 'Preview', 'Final Locked', 'Completed'],
+                    datasets: [{
+                        label: 'Orders',
+                        data: [counts.awaiting_payment, counts.payment_review, counts.in_progress, counts.preview_ready, counts.final_uploaded, counts.completed],
+                        backgroundColor: ['#F59E0B', '#FB923C', '#38BDF8', '#A78BFA', '#2DD4BF', '#00D084'],
+                        borderRadius: 6
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            document.getElementById('ordersBody').innerHTML = allOrders.map(o => {
+                const paidTxt = o.currency === 'LKR' ? `Rs. ${Number(o.totalClientPays || 0).toLocaleString()}` : `$${Number(o.totalClientPays || 0)}`;
+                const feeTxt = o.currency === 'LKR'
+                    ? `Rs. ${(Number(o.clientFee || 0) + Number(o.designerFee || 0)).toLocaleString()}`
+                    : `$${(Number(o.clientFee || 0) + Number(o.designerFee || 0)).toFixed(2)}`;
+                const bCls = o.status === 'completed' ? 'b-done' : o.status === 'payment_review' ? 'b-wait' : 'b-prog';
+                return `
+                    <tr>
+                        <td><strong>${o.orderNo || o.id}</strong></td>
+                        <td>${(o.clientName || 'Client').replace(/[<>]/g, '')}<br><small style="color:var(--muted);">→ @${(o.designerName || 'creator').replace(/[<>]/g, '')}</small></td>
+                        <td>${paidTxt}${o.promoCode ? `<br><small style="color:var(--emerald);">${o.promoCode}</small>` : ''}</td>
+                        <td style="color:var(--emerald); font-weight:600;">${feeTxt}</td>
+                        <td><span class="badge ${bCls}">${(o.status || '').replace(/_/g, ' ')}</span></td>
+                        <td style="white-space:nowrap;">
+                            ${o.paymentSlipUrl ? `<button class="btn btn-outline" onclick="viewSlip('${o.id}')">Slip</button>` : ''}
+                            <a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-outline">Room</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No orders yet.</td></tr>';
+        }
+
+        window.viewSlip = function(id) {
+            const o = allOrders.find(x => x.id === id);
+            if (!o) return;
+            document.getElementById('slipModalTitle').textContent = `Slip — ${o.orderNo || id}`;
+            document.getElementById('slipModalBody').innerHTML = `
+                <p style="font-size:0.88rem; margin-bottom:8px;">Method: <strong>${o.paymentMethod}</strong> | Expected: <strong>${o.currency} ${o.totalClientPays}</strong></p>
+                <img src="${o.paymentSlipUrl}" class="img-preview" alt="Payment Slip">
+                <div style="display:flex; gap:10px; margin-top:14px;">
+                    ${!o.paymentVerified ? `<button class="btn btn-primary" onclick="verifyPayment('${id}')">✓ Verify & Start Order</button>` : `<span class="badge b-done">Already Verified</span>`}
+                </div>
+            `;
+            document.getElementById('slipModal').classList.add('open');
+        };
+
+        window.verifyPayment = async function(id) {
+            await updateDoc(doc(db, 'orders', id), { paymentVerified: true, status: 'in_progress' });
+            document.getElementById('slipModal').classList.remove('open');
+            loadOrders();
+        };
+
+        async function loadKycs() {
+            const snap = await getDocs(collection(db, 'designer_kyc'));
+            allKycs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            document.getElementById('kycBody').innerHTML = allKycs.map(k => {
+                const bCls = k.status === 'approved' ? 'b-done' : k.status === 'rejected' ? 'b-red' : 'b-wait';
+                return `
+                    <tr>
+                        <td><strong>${(k.fullName || '').replace(/[<>]/g, '')}</strong><br><small style="color:var(--muted);">${k.city || ''}</small></td>
+                        <td>${k.nicNumber || ''}</td>
+                        <td>${k.bankName || ''}<br><small style="color:var(--muted);">${k.accountNumber || ''}</small></td>
+                        <td>${k.privateWhatsApp || ''}</td>
+                        <td><span class="badge ${bCls}">${k.status}</span></td>
+                        <td><button class="btn btn-outline" onclick="openKycModal('${k.id}')">Inspect</button></td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No designer applications yet.</td></tr>';
+        }
+
+        window.openKycModal = function(uid) {
+            const k = allKycs.find(x => x.id === uid);
+            if (!k) return;
+            document.getElementById('kycModalTitle').textContent = `KYC — ${k.fullName}`;
+            document.getElementById('kycModalBody').innerHTML = `
+                <p style="font-size:0.86rem; color:#CBD5E1; margin-bottom:10px;">
+                    <strong>NIC:</strong> ${k.nicNumber} | <strong>WA:</strong> ${k.privateWhatsApp}<br>
+                    <strong>Bank:</strong> ${k.bankName} — ${k.bankBranch}<br>
+                    <strong>Acc No:</strong> ${k.accountNumber} (${k.accountHolderName})<br>
+                    <strong>Skills:</strong> ${(k.skills || []).join(', ')}
+                </p>
+                <div class="kyc-imgs">
+                    <div><small style="color:var(--muted);">NIC Front</small><img src="${k.nicFrontUrl}" class="img-preview"></div>
+                    <div><small style="color:var(--muted);">NIC Back</small><img src="${k.nicBackUrl}" class="img-preview"></div>
+                </div>
+                <div class="form-group"><label>Admin Note (if rejecting)</label><input type="text" id="kycNote" value="${k.adminNote || ''}" placeholder="Reason if rejected..."></div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" onclick="decideKyc('${uid}', 'approved')">✓ Approve Designer</button>
+                    <button class="btn btn-danger" onclick="decideKyc('${uid}', 'rejected')">✕ Reject</button>
+                </div>
+            `;
+            document.getElementById('kycModal').classList.add('open');
+        };
+
+        window.decideKyc = async function(uid, status) {
+            const note = document.getElementById('kycNote').value.trim();
+            await updateDoc(doc(db, 'designer_kyc', uid), { status, adminNote: note });
+            await updateDoc(doc(db, 'users', uid), { designerStatus: status, role: 'designer' });
+            document.getElementById('kycModal').classList.remove('open');
+            loadKycs();
+        };
+
+        async function loadPayouts() {
+            const snap = await getDocs(collection(db, 'payouts'));
+            document.getElementById('payoutsBody').innerHTML = snap.docs.map(d => {
+                const p = d.data();
+                const dt = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString() : 'Today';
+                return `
+                    <tr>
+                        <td>${dt}</td>
+                        <td>${(p.designerName || p.designerId).replace(/[<>]/g, '')}</td>
+                        <td><strong>Rs. ${Number(p.amountLKR || 0).toLocaleString()}</strong></td>
+                        <td><span class="badge ${p.status === 'paid' ? 'b-done' : 'b-wait'}">${p.status}</span></td>
+                        <td>${p.transferRef || '—'}</td>
+                        <td>${p.status !== 'paid' ? `<button class="btn btn-primary" onclick="markPayoutPaid('${d.id}')">Mark Paid</button>` : 'Done'}</td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No payout requests yet.</td></tr>';
+        }
+
+        window.markPayoutPaid = async function(id) {
+            const ref = prompt('Enter Bank Transfer Reference Number:');
+            if (!ref) return;
+            await updateDoc(doc(db, 'payouts', id), { status: 'paid', transferRef: ref, paidAt: serverTimestamp() });
+            loadPayouts();
+        };
+
+        async function loadPromos() {
+            const snap = await getDocs(collection(db, 'promo_codes'));
+            document.getElementById('promosBody').innerHTML = snap.docs.map(d => {
+                const p = d.data();
+                const disc = p.type === 'percent' ? `${p.value}% OFF` : `${p.currency || ''} ${p.value} OFF`;
+                return `
+                    <tr>
+                        <td><strong>${d.id}</strong></td>
+                        <td>${disc}</td>
+                        <td><span class="badge ${p.active ? 'b-done' : 'b-red'}">${p.active ? 'Active' : 'Paused'}</span></td>
+                        <td style="white-space:nowrap;">
+                            <button class="btn btn-outline" onclick="togglePromo('${d.id}', ${!p.active})">${p.active ? 'Pause' : 'Activate'}</button>
+                            <button class="btn btn-danger" onclick="deletePromo('${d.id}')">🗑</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No promo codes yet.</td></tr>';
+        }
+
+        document.getElementById('promoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const code = document.getElementById('prCode').value.trim().toUpperCase();
+            await setDoc(doc(db, 'promo_codes', code), {
+                type: document.getElementById('prType').value,
+                value: Number(document.getElementById('prValue').value),
+                currency: document.getElementById('prCurrency').value,
+                active: true,
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('promoForm').reset();
+            loadPromos();
+        });
+
+        window.togglePromo = async (code, active) => { await updateDoc(doc(db, 'promo_codes', code), { active }); loadPromos(); };
+        window.deletePromo = async (code) => { if (!confirm(`Delete ${code}?`)) return; await deleteDoc(doc(db, 'promo_codes', code)); loadPromos(); };
+
+        // Site Customizer
+        window.handleBannerUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.src = ev.target.result;
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 1200;
+                    let w = img.width, h = img.height;
+                    if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById('sBannerImgUrl').value = compressed;
+                    const prev = document.getElementById('sBannerPreview');
+                    prev.src = compressed; prev.style.display = 'block';
+                };
+            };
+            reader.readAsDataURL(file);
+        };
+
+        async function loadSiteSettings() {
+            const snap = await getDoc(doc(db, 'site_settings', 'home'));
+            if (!snap.exists()) return;
+            const s = snap.data();
+            document.getElementById('sBannerActive').value = s.bannerActive ? 'true' : 'false';
+            document.getElementById('sBannerTitle').value = s.bannerTitle || '';
+            document.getElementById('sBannerSub').value = s.bannerSub || '';
+            document.getElementById('sBannerCta').value = s.bannerCta || '';
+            document.getElementById('sBannerLink').value = s.bannerLink || '';
+            document.getElementById('sBannerImgUrl').value = s.bannerImage || '';
+            if (s.bannerImage) {
+                const prev = document.getElementById('sBannerPreview');
+                prev.src = s.bannerImage; prev.style.display = 'block';
+            }
+        }
+
+        document.getElementById('siteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('saveSiteBtn');
+            btn.textContent = 'Saving...';
+            await setDoc(doc(db, 'site_settings', 'home'), {
+                bannerActive: document.getElementById('sBannerActive').value === 'true',
+                bannerTitle: document.getElementById('sBannerTitle').value.trim(),
+                bannerSub: document.getElementById('sBannerSub').value.trim(),
+                bannerCta: document.getElementById('sBannerCta').value.trim() || 'Explore Gigs',
+                bannerLink: document.getElementById('sBannerLink').value.trim() || 'explore.html',
+                bannerImage: document.getElementById('sBannerImgUrl').value.trim(),
+                updatedAt: serverTimestamp()
+            });
+            btn.textContent = '💾 Save Site Settings';
+            alert('Site promotional settings saved!');
+        });
+
+        // Chat Flags & 3-Strike Ban
+        async function loadFlags() {
+            const snap = await getDocs(collection(db, 'chat_flags'));
+            document.getElementById('flagsBody').innerHTML = snap.docs.map(d => {
+                const f = d.data();
+                return `
+                    <tr>
+                        <td><strong>${f.orderId}</strong></td>
+                        <td>${f.offenderRole}</td>
+                        <td><span class="badge b-red">${f.reason}</span></td>
+                        <td style="max-width:260px;">${(f.originalText || '').replace(/[<>]/g, '')}</td>
+                        <td><span class="badge ${f.reviewed ? 'b-done' : 'b-wait'}">${f.reviewed ? 'Reviewed' : 'New'}</span></td>
+                        <td style="white-space:nowrap;">
+                            ${!f.reviewed ? `<button class="btn btn-danger" onclick="issueStrike('${d.id}', '${f.offenderId}')">+1 Strike</button>` : '—'}
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Clean! Zero chat violations logged.</td></tr>';
+        }
+
+        window.issueStrike = async function(flagId, userId) {
+            if (!confirm('Issue +1 Strike to this user? (3 strikes will ban the account)')) return;
+            const uRef = doc(db, 'users', userId);
+            await updateDoc(uRef, { strikes: increment(1) });
+            const uSnap = await getDoc(uRef);
+            if (uSnap.exists() && Number(uSnap.data().strikes || 0) >= 3) {
+                await updateDoc(uRef, { isBanned: true });
+                alert('User reached 3 strikes and is now BANNED.');
+            }
+            await updateDoc(doc(db, 'chat_flags', flagId), { reviewed: true });
+            loadFlags();
+        };
+    </script>
+</body>
+</html>

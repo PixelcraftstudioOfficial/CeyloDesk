@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Join — CeyloDesk</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(0, 208, 132, 0.45);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --danger: #EF4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 10%, rgba(0, 208, 132, 0.13) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        .top-brand {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .wordmark {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 1;
+        }
+        .wordmark .ceylo { color: var(--emerald); }
+        .wordmark .desk { color: #FFFFFF; }
+        .wordmark .dot { color: var(--emerald); }
+
+        .back-link {
+            font-size: 0.85rem;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--emerald); }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 32px 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+        .mode-tabs button {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-tabs button.active {
+            background: var(--emerald);
+            color: #052016;
+        }
+
+        .role-picker {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .role-option {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.025);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .role-option strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        .role-option span {
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+        .role-option.active {
+            border-color: var(--emerald);
+            background: var(--emerald-soft);
+        }
+        .role-option.active strong { color: var(--emerald); }
+
+        .form-group { margin-bottom: 15px; }
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 14px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--emerald); }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: -6px 0 16px;
+        }
+        .forgot-btn {
+            background: none;
+            border: none;
+            color: var(--emerald);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .forgot-btn:hover { text-decoration: underline; }
+
+        .btn {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 11px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-primary {
+            background: var(--emerald);
+            color: #052016;
+        }
+        .btn-primary:hover { background: var(--emerald-dark); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-google {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border);
+            color: var(--text);
+            margin-top: 10px;
+        }
+        .btn-google:hover { background: rgba(255, 255, 255, 0.09); }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #64748B;
+            font-size: 0.78rem;
+            margin: 18px 0 8px;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .alert {
+            display: none;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            margin-bottom: 16px;
+        }
+        .alert.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #FCA5A5;
+        }
+        .alert.success {
+            display: block;
+            background: var(--emerald-soft);
+            border: 1px solid var(--border-accent);
+            color: #6EE7B7;
+        }
+
+        .terms-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.76rem;
+            color: #64748B;
+            line-height: 1.5;
+        }
+        .terms-note a { color: var(--emerald); }
+    </style>
+</head>
+<body>
+
+    <div class="top-brand">
+        <a href="index.html" class="wordmark">
+            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+        </a>
+        <a href="index.html" class="back-link">← Back to Marketplace</a>
+    </div>
+
+    <div class="auth-card">
+        <div class="mode-tabs">
+            <button type="button" id="tabLogin" class="active" onclick="switchMode('login')">Sign In</button>
+            <button type="button" id="tabSignup" onclick="switchMode('signup')">Create Account</button>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <form id="authForm">
+            <!-- Role Picker (Signup only) -->
+            <div id="signupOnlyFields" style="display:none;">
+                <label style="margin-bottom:8px;">I want to join as a:</label>
+                <div class="role-picker">
+                    <div class="role-option active" id="roleClient" onclick="selectRole('client')">
+                        <strong>Hire Talent</strong>
+                        <span>Client (Global / LK)</span>
+                    </div>
+                    <div class="role-option" id="roleDesigner" onclick="selectRole('designer')">
+                        <strong>Sell Designs</strong>
+                        <span>Sri Lankan Designer</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="displayName">Full Name</label>
+                    <input type="text" id="displayName" placeholder="e.g. Kasun Perera">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" minlength="6" required>
+            </div>
+
+            <div class="forgot-row" id="forgotRow">
+                <button type="button" class="forgot-btn" onclick="resetPassword()">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Sign In</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button type="button" class="btn btn-google" id="googleBtn" onclick="signInWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3-3C17.2 1.9 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.5 2.7C6 7.2 8.7 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.1 14.9c-.2-.8-.4-1.8-.4-2.9s.2-2.1.4-2.9L1.6 6.4C.6 8.2 0 10.1 0 12s.6 3.8 1.6 5.6l3.5-2.7z"/>
+                <path fill="#34A853" d="M12 23c3.2 0 5.9-1.1 7.8-2.9l-3.7-2.9c-1.1.7-2.4 1.2-4.1 1.2-3.3 0-6-2.2-6.9-5.2l-3.5 2.7C3.5 20.4 7.4 23 12 23z"/>
+            </svg>
+            Continue with Google
+        </button>
+
+        <p class="terms-note">
+            By continuing, you agree to CeyloDesk's <a href="terms.html">Terms & Anti-Circumvention Policy</a>.
+        </p>
+    </div>
+
+    <script>
+        window.authMode = 'login';
+        window.selectedRole = 'client';
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'signup') {
+            window.authMode = 'signup';
+        }
+        if (params.get('role') === 'designer') {
+            window.selectedRole = 'designer';
+        }
+
+        function syncUI() {
+            const isSignup = window.authMode === 'signup';
+            document.getElementById('tabLogin').classList.toggle('active', !isSignup);
+            document.getElementById('tabSignup').classList.toggle('active', isSignup);
+            document.getElementById('signupOnlyFields').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('forgotRow').style.display = isSignup ? 'none' : 'flex';
+            document.getElementById('submitBtn').textContent = isSignup ? 'Create Free Account' : 'Sign In';
+            document.getElementById('displayName').required = isSignup;
+
+            document.getElementById('roleClient').classList.toggle('active', window.selectedRole === 'client');
+            document.getElementById('roleDesigner').classList.toggle('active', window.selectedRole === 'designer');
+        }
+
+        window.switchMode = function(mode) {
+            window.authMode = mode;
+            hideAlert();
+            syncUI();
+        };
+
+        window.selectRole = function(role) {
+            window.selectedRole = role;
+            syncUI();
+        };
+
+        window.showAlert = function(msg, type = 'error') {
+            const box = document.getElementById('alertBox');
+            box.className = `alert ${type}`;
+            box.textContent = msg;
+        };
+
+        window.hideAlert = function() {
+            const box = document.getElementById('alertBox');
+            box.className = 'alert';
+            box.textContent = '';
+        };
+
+        syncUI();
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updateProfile,
+            GoogleAuthProvider,
+            signInWithPopup,
+            sendPasswordResetEmail,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        function makeUsername(name, email) {
+            const base = (name || email.split('@')[0] || 'user')
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '')
+                .slice(0, 14);
+            const rand = Math.floor(100 + Math.random() * 900);
+            return `${base}${rand}`;
+        }
+
+        async function redirectByRole(uid) {
+            const snap = await getDoc(doc(db, 'users', uid));
+            if (!snap.exists()) {
+                window.location.href = 'client-dashboard.html';
+                return;
+            }
+            const data = snap.data();
+            if (data.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else if (data.role === 'designer') {
+                window.location.href = data.designerStatus === 'approved'
+                    ? 'designer-dashboard.html'
+                    : 'designer-apply.html';
+            } else {
+                window.location.href = 'client-dashboard.html';
+            }
+        }
+
+        // Handle already signed-in users
+        onAuthStateChanged(auth, async (user) => {
+            if (user && !window._handlingAuth) {
+                try {
+                    await redirectByRole(user.uid);
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+
+        async function ensureUserDoc(user, preferredRole, fullName) {
+            const ref = doc(db, 'users', user.uid);
+            const existing = await getDoc(ref);
+            if (!existing.exists()) {
+                const name = fullName || user.displayName || user.email.split('@')[0];
+                const role = preferredRole === 'designer' ? 'designer' : 'client';
+                await setDoc(ref, {
+                    uid: user.uid,
+                    role: role,
+                    displayName: name,
+                    username: makeUsername(name, user.email),
+                    email: user.email,
+                    photoURL: user.photoURL || '',
+                    country: role === 'designer' ? 'LK' : '',
+                    preferredCurrency: localStorage.getItem('cd_currency') || 'USD',
+                    designerStatus: 'none',
+                    strikes: 0,
+                    isBanned: false,
+                    ratingAvg: 0,
+                    ratingCount: 0,
+                    createdAt: serverTimestamp()
+                });
+            }
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+            const btn = document.getElementById('submitBtn');
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const fullName = document.getElementById('displayName').value.trim();
+
+            btn.disabled = true;
+            btn.textContent = window.authMode === 'signup' ? 'Creating account...' : 'Signing in...';
+            window._handlingAuth = true;
+
+            try {
+                if (window.authMode === 'signup') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    if (fullName) {
+                        await updateProfile(cred.user, { displayName: fullName });
+                    }
+                    await ensureUserDoc(cred.user, window.selectedRole, fullName);
+                    await redirectByRole(cred.user.uid);
+                } else {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    await ensureUserDoc(cred.user, 'client', cred.user.displayName);
+                    await redirectByRole(cred.user.uid);
+                }
+            } catch (err) {
+                console.error(err);
+                const code = err.code || '';
+                let msg = 'Authentication failed. Please check your details and try again.';
+                if (code === 'auth/email-already-in-use') msg = 'This email is already registered. Try signing in instead.';
+                else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') msg = 'Invalid email or password.';
+                else if (code === 'auth/weak-password') msg = 'Password must be at least 6 characters.';
+                showAlert(msg, 'error');
+                btn.disabled = false;
+                btn.textContent = window.authMode === 'signup' ? 'Create Free Account' : 'Sign In';
+                window._handlingAuth = false;
+            }
+        });
+
+        window.signInWithGoogle = async function() {
+            hideAlert();
+            window._handlingAuth = true;
+            try {
+                const cred = await signInWithPopup(auth, googleProvider);
+                await ensureUserDoc(cred.user, window.selectedRole, cred.user.displayName);
+                await redirectByRole(cred.user.uid);
+            } catch (err) {
+                console.error(err);
+                showAlert('Google sign-in was cancelled or blocked. Make sure Google provider is enabled in Firebase.', 'error');
+                window._handlingAuth = false;
+            }
+        };
+
+        window.resetPassword = async function() {
+            hideAlert();
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                showAlert('Please enter your email address first.', 'error');
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showAlert('Password reset link sent to your email!', 'success');
+            } catch (err) {
+                showAlert('Could not send reset email. Check the address and try again.', 'error');
+            }
+        };
+    </script>
+</body>
+</html>

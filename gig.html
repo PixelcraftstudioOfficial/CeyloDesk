@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details — CeyloDesk</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(0, 208, 132, 0.45);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --gold: #F59E0B;
+            --danger: #EF4444;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 5%;
+            background: rgba(11, 15, 25, 0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .wordmark { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
+        .wordmark .desk { color: #FFF; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .nav-right a.nav-link { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+        .nav-right a.nav-link:hover { color: var(--text); }
+
+        .currency-toggle {
+            display: inline-flex;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+        }
+        .currency-toggle button {
+            background: transparent; border: none; color: var(--muted);
+            font-size: 0.76rem; font-weight: 700; padding: 5px 10px;
+            border-radius: 999px; cursor: pointer;
+        }
+        .currency-toggle button.active { background: var(--emerald); color: #052016; }
+
+        main {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 106px 5% 80px;
+        }
+
+        .breadcrumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+        .breadcrumb a:hover { color: var(--emerald); }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 34px;
+            align-items: start;
+        }
+        @media (max-width: 920px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        .gig-title {
+            font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .seller-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .seller-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800;
+        }
+        .badge-verified {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--border-accent);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .rating-pill { color: var(--gold); font-weight: 600; }
+
+        .gallery-main {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #111827;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .gallery-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .gallery-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+        .gallery-thumbs img {
+            width: 82px; height: 56px; object-fit: cover;
+            border-radius: 8px; border: 2px solid transparent;
+            cursor: pointer; opacity: 0.7; transition: 0.2s;
+        }
+        .gallery-thumbs img.active, .gallery-thumbs img:hover {
+            border-color: var(--emerald); opacity: 1;
+        }
+
+        .panel-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+        .panel-box h2 { font-size: 1.2rem; margin-bottom: 12px; }
+        .panel-box p.desc { color: #CBD5E1; white-space: pre-line; font-size: 0.95rem; }
+
+        .review-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .review-head {
+            display: flex; justify-content: space-between;
+            font-size: 0.88rem; margin-bottom: 6px;
+        }
+        .review-stars { color: var(--gold); }
+        .review-comment { color: #CBD5E1; font-size: 0.92rem; }
+
+        /* Sticky Order Card */
+        .order-card {
+            position: sticky;
+            top: 92px;
+            background: rgba(17, 24, 39, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .tier-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--border);
+        }
+        .tier-tabs button {
+            background: rgba(255,255,255,0.02);
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--muted);
+            padding: 14px 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tier-tabs button.active {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border-bottom-color: var(--emerald);
+        }
+
+        .order-body { padding: 22px; }
+        .pkg-price-row {
+            display: flex; justify-content: space-between; align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .pkg-name { font-size: 1.05rem; font-weight: 700; }
+        .pkg-price { font-size: 1.65rem; font-weight: 800; color: var(--emerald); }
+        .pkg-details { font-size: 0.88rem; color: #CBD5E1; margin-bottom: 14px; }
+        .pkg-meta {
+            display: flex; gap: 16px; font-size: 0.82rem; color: var(--muted);
+            padding-bottom: 16px; margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block; font-size: 0.78rem; font-weight: 600;
+            color: var(--muted); margin-bottom: 6px;
+        }
+        textarea, select, input[type="text"] {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--emerald); }
+        textarea { min-height: 76px; resize: vertical; }
+
+        .promo-row { display: flex; gap: 8px; }
+        .promo-row input { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+        .promo-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .promo-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+        .promo-msg { font-size: 0.78rem; margin-top: 6px; min-height: 16px; }
+        .promo-msg.ok { color: var(--emerald); }
+        .promo-msg.err { color: #FCA5A5; }
+
+        .summary-box {
+            background: rgba(11, 15, 25, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 16px 0;
+            font-size: 0.86rem;
+        }
+        .sum-row {
+            display: flex; justify-content: space-between;
+            margin-bottom: 6px; color: var(--muted);
+        }
+        .sum-row.discount { color: var(--emerald); font-weight: 600; }
+        .sum-row.total {
+            margin-top: 8px; padding-top: 10px; margin-bottom: 0;
+            border-top: 1px solid var(--border);
+            color: var(--text); font-size: 1.05rem; font-weight: 800;
+        }
+
+        .btn-order {
+            width: 100%;
+            background: var(--emerald);
+            color: #052016;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-order:hover { background: var(--emerald-dark); }
+        .btn-order:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .escrow-note {
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .status-msg {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="wordmark">
+            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+        </a>
+        <div class="nav-right">
+            <a href="explore.html" class="nav-link">Explore</a>
+            <div class="currency-toggle">
+                <button type="button" id="curUSD" onclick="setCurrency('USD')">USD</button>
+                <button type="button" id="curLKR" onclick="setCurrency('LKR')">LKR</button>
+            </div>
+            <a href="auth.html" class="nav-link" id="navAuth">Sign In</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="loadingState" class="status-msg">Loading service details...</div>
+        <div id="errorState" class="status-msg" style="display:none;">
+            <h2 style="color:var(--text); margin-bottom:8px;">Gig not found</h2>
+            <p style="margin-bottom:18px;">This service may have been paused or removed.</p>
+            <a href="explore.html" style="color:var(--emerald); font-weight:600;">← Browse other gigs</a>
+        </div>
+
+        <div id="gigContent" style="display:none;">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <a href="explore.html">Explore</a> / <span id="bcCat">Service</span>
+            </div>
+
+            <div class="layout">
+                <!-- Left Column -->
+                <div>
+                    <h1 class="gig-title" id="gigTitle">...</h1>
+                    <div class="seller-bar">
+                        <div class="seller-avatar" id="sellerAvatar">C</div>
+                        <div>
+                            <strong id="sellerName" style="color:var(--text);">@creator</strong>
+                            <span class="badge-verified" style="margin-left:6px;">✓ NIC Verified</span>
+                        </div>
+                        <span class="rating-pill" id="gigRating">★ New</span>
+                        <span id="gigOrders">0 orders</span>
+                    </div>
+
+                    <div class="gallery-main">
+                        <img id="mainImg" src="" alt="Gig Preview">
+                    </div>
+                    <div class="gallery-thumbs" id="thumbsRow"></div>
+
+                    <div class="panel-box">
+                        <h2>About This Service</h2>
+                        <p class="desc" id="gigDesc"></p>
+                    </div>
+
+                    <div class="panel-box">
+                        <h2>Verified Client Reviews</h2>
+                        <div id="reviewsList">
+                            <p style="color:var(--muted); font-size:0.9rem;">No reviews yet. Be the first to order this service!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sticky Order Card -->
+                <aside class="order-card">
+                    <div class="tier-tabs">
+                        <button type="button" id="tab-basic" class="active" onclick="selectTier('basic')">Basic</button>
+                        <button type="button" id="tab-standard" onclick="selectTier('standard')">Standard</button>
+                        <button type="button" id="tab-premium" onclick="selectTier('premium')">Premium</button>
+                    </div>
+
+                    <div class="order-body">
+                        <div class="pkg-price-row">
+                            <span class="pkg-name" id="pkgName">Basic</span>
+                            <span class="pkg-price" id="pkgPrice">$0</span>
+                        </div>
+                        <p class="pkg-details" id="pkgDetails"></p>
+                        <div class="pkg-meta">
+                            <span id="pkgDays">⏱ 3 Days Delivery</span>
+                            <span id="pkgRevs">↻ 2 Revisions</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requirements">Project Brief / Requirements *</label>
+                            <textarea id="requirements" placeholder="Describe your idea, brand name, colors, text, or style..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method</label>
+                            <select id="paymentMethod">
+                                <option value="BOC_LKR">Sri Lankan Bank Transfer (BOC / LKR)</option>
+                                <option value="WISE_USD">Wise Transfer (Global / USD)</option>
+                                <option value="PAYONEER_USD">Payoneer (Global / USD)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promoInput">Discount / Promo Code (Optional)</label>
+                            <div class="promo-row">
+                                <input type="text" id="promoInput" placeholder="e.g. LAUNCH10">
+                                <button type="button" class="promo-btn" onclick="applyPromoCode()">Apply</button>
+                            </div>
+                            <div class="promo-msg" id="promoMsg"></div>
+                        </div>
+
+                        <div class="summary-box">
+                            <div class="sum-row">
+                                <span>Package Price</span>
+                                <span id="sumBase">$0</span>
+                            </div>
+                            <div class="sum-row">
+                                <span>Escrow Protection Fee (6%)</span>
+                                <span id="sumFee">$0</span>
+                            </div>
+                            <div class="sum-row discount" id="discountRow" style="display:none;">
+                                <span id="discountLabel">Discount</span>
+                                <span id="sumDiscount">-$0</span>
+                            </div>
+                            <div class="sum-row total">
+                                <span>Total You Pay</span>
+                                <span id="sumTotal">$0</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-order" id="orderBtn" onclick="placeOrder()">Continue & Place Escrow Order</button>
+                        <p class="escrow-note">🔒 Files stay locked until you approve delivery inside your Order Room.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const CLIENT_FEE_RATE = 0.06;   // 6% client protection fee
+        const DESIGNER_FEE_RATE = 0.15; // 15% designer platform commission
+
+        window.currentCurrency = localStorage.getItem('cd_currency') || 'USD';
+        window.selectedTier = 'basic';
+        window.activeGig = null;
+        window.appliedPromo = null; // { code, type: 'percent'|'fixed', value, currency }
+
+        function syncCurrencyUI() {
+            document.getElementById('curUSD').classList.toggle('active', window.currentCurrency === 'USD');
+            document.getElementById('curLKR').classList.toggle('active', window.currentCurrency === 'LKR');
+            const pm = document.getElementById('paymentMethod');
+            if (window.currentCurrency === 'LKR' && pm.value === 'WISE_USD') pm.value = 'BOC_LKR';
+            if (window.currentCurrency === 'USD' && pm.value === 'BOC_LKR') pm.value = 'WISE_USD';
+        }
+        window.setCurrency = function(cur) {
+            window.currentCurrency = cur;
+            localStorage.setItem('cd_currency', cur);
+            syncCurrencyUI();
+            if (window.renderPricing) window.renderPricing();
+        };
+        syncCurrencyUI();
+
+        window.formatMoney = function(amount, cur) {
+            const c = cur || window.currentCurrency;
+            const num = Math.round(Number(amount || 0) * 100) / 100;
+            return c === 'LKR'
+                ? `Rs. ${Math.round(num).toLocaleString()}`
+                : `$${num.toLocaleString(undefined, { minimumFractionDigits: num % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+        };
+
+        window.selectTier = function(tier) {
+            window.selectedTier = tier;
+            ['basic', 'standard', 'premium'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('active', t === tier);
+            });
+            if (window.renderPricing) window.renderPricing();
+        };
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            const navAuth = document.getElementById('navAuth');
+            if (user) {
+                navAuth.textContent = 'Dashboard';
+                navAuth.href = 'client-dashboard.html';
+            } else {
+                navAuth.textContent = 'Sign In';
+                navAuth.href = 'auth.html';
+            }
+        });
+
+        const gigId = new URLSearchParams(window.location.search).get('id');
+
+        function calcOrderNumbers() {
+            const g = window.activeGig;
+            const cur = window.currentCurrency;
+            const pkg = g?.packages?.[window.selectedTier] || g?.packages?.basic || {};
+            const basePrice = cur === 'LKR' ? Number(pkg.priceLKR || 0) : Number(pkg.priceUSD || 0);
+            const clientFee = cur === 'LKR'
+                ? Math.round(basePrice * CLIENT_FEE_RATE)
+                : Math.round(basePrice * CLIENT_FEE_RATE * 100) / 100;
+            const designerFee = cur === 'LKR'
+                ? Math.round(basePrice * DESIGNER_FEE_RATE)
+                : Math.round(basePrice * DESIGNER_FEE_RATE * 100) / 100;
+
+            let discountAmount = 0;
+            const promo = window.appliedPromo;
+            if (promo) {
+                if (promo.type === 'percent') {
+                    discountAmount = (basePrice + clientFee) * (Number(promo.value || 0) / 100);
+                } else if (promo.type === 'fixed' && (!promo.currency || promo.currency === cur)) {
+                    discountAmount = Number(promo.value || 0);
+                }
+                discountAmount = Math.min(discountAmount, basePrice + clientFee);
+                discountAmount = cur === 'LKR' ? Math.round(discountAmount) : Math.round(discountAmount * 100) / 100;
+            }
+
+            const totalClientPays = Math.max(0, Math.round((basePrice + clientFee - discountAmount) * 100) / 100);
+            const designerEarns = Math.max(0, Math.round((basePrice - designerFee) * 100) / 100);
+
+            return { pkg, basePrice, clientFee, designerFee, discountAmount, totalClientPays, designerEarns, cur };
+        }
+
+        window.renderPricing = function() {
+            if (!window.activeGig) return;
+            const { pkg, basePrice, clientFee, discountAmount, totalClientPays, cur } = calcOrderNumbers();
+
+            document.getElementById('pkgName').textContent = pkg.name || window.selectedTier;
+            document.getElementById('pkgPrice').textContent = formatMoney(basePrice, cur);
+            document.getElementById('pkgDetails').textContent = pkg.details || 'Professional delivery via CeyloDesk Order Room.';
+            document.getElementById('pkgDays').textContent = `⏱ ${pkg.days || 3} Days Delivery`;
+            document.getElementById('pkgRevs').textContent = `↻ ${Number(pkg.revisions || 2) >= 99 ? 'Unlimited' : (pkg.revisions || 2)} Revisions`;
+
+            document.getElementById('sumBase').textContent = formatMoney(basePrice, cur);
+            document.getElementById('sumFee').textContent = formatMoney(clientFee, cur);
+
+            const dRow = document.getElementById('discountRow');
+            if (window.appliedPromo && discountAmount > 0) {
+                dRow.style.display = 'flex';
+                document.getElementById('discountLabel').textContent = `Promo (${window.appliedPromo.code})`;
+                document.getElementById('sumDiscount').textContent = `-${formatMoney(discountAmount, cur)}`;
+            } else {
+                dRow.style.display = 'none';
+            }
+
+            document.getElementById('sumTotal').textContent = formatMoney(totalClientPays, cur);
+        };
+
+        window.applyPromoCode = async function() {
+            const msgEl = document.getElementById('promoMsg');
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            if (!code) {
+                window.appliedPromo = null;
+                msgEl.className = 'promo-msg err';
+                msgEl.textContent = 'Enter a promo code first.';
+                window.renderPricing();
+                return;
+            }
+
+            msgEl.className = 'promo-msg';
+            msgEl.textContent = 'Checking code...';
+
+            try {
+                const snap = await getDoc(doc(db, 'promo_codes', code));
+                if (!snap.exists()) {
+                    window.appliedPromo = null;
+                    msgEl.className = 'promo-msg err';
+                    msgEl.textContent = 'Invalid promo code.';
+                } else {
+                    const p = snap.data();
+                    if (!p.active) {
+                        window.appliedPromo = null;
+                        msgEl.className = 'promo-msg err';
+                        msgEl.textContent = 'This promo code is no longer active.';
+                    } else if (p.expiresAt && p.expiresAt.toDate && p.expiresAt.toDate() < new Date()) {
+                        window.appliedPromo = null;
+                        msgEl.className = 'promo-msg err';
+                        msgEl.textContent = 'This promo code has expired.';
+                    } else if (p.type === 'fixed' && p.currency && p.currency !== window.currentCurrency) {
+                        window.appliedPromo = null;
+                        msgEl.className = 'promo-msg err';
+                        msgEl.textContent = `This code only applies to ${p.currency} orders.`;
+                    } else {
+                        window.appliedPromo = { code, ...p };
+                        msgEl.className = 'promo-msg ok';
+                        msgEl.textContent = p.type === 'percent'
+                            ? `✓ ${p.value}% discount applied!`
+                            : `✓ ${formatMoney(p.value, window.currentCurrency)} discount applied!`;
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                window.appliedPromo = null;
+                msgEl.className = 'promo-msg err';
+                msgEl.textContent = 'Could not verify code right now.';
+            }
+            window.renderPricing();
+        };
+
+        window.placeOrder = async function() {
+            if (!currentUser) {
+                alert('Please sign in or create a free client account to place an order.');
+                window.location.href = `auth.html`;
+                return;
+            }
+            const reqText = document.getElementById('requirements').value.trim();
+            if (!reqText) {
+                alert('Please briefly describe your project requirements first.');
+                document.getElementById('requirements').focus();
+                return;
+            }
+            if (window.activeGig.designerId === currentUser.uid) {
+                alert('You cannot order your own gig.');
+                return;
+            }
+
+            const btn = document.getElementById('orderBtn');
+            btn.disabled = true;
+            btn.textContent = 'Creating Escrow Order...';
+
+            const { basePrice, clientFee, designerFee, discountAmount, totalClientPays, designerEarns, cur } = calcOrderNumbers();
+            const orderNo = `CD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            try {
+                await setDoc(doc(db, 'orders', orderNo), {
+                    orderNo,
+                    gigId,
+                    gigTitle: window.activeGig.title || 'Creative Service',
+                    clientId: currentUser.uid,
+                    clientName: currentUser.displayName || currentUser.email.split('@')[0],
+                    designerId: window.activeGig.designerId,
+                    designerName: window.activeGig.designerName || 'Creator',
+                    packageTier: window.selectedTier,
+                    currency: cur,
+                    basePrice,
+                    clientFee,
+                    designerFee,
+                    promoCode: window.appliedPromo ? window.appliedPromo.code : '',
+                    discountAmount,
+                    totalClientPays,
+                    designerEarns,
+                    paymentMethod: document.getElementById('paymentMethod').value,
+                    paymentSlipUrl: '',
+                    paymentVerified: false,
+                    status: 'awaiting_payment',
+                    requirements: reqText,
+                    previewUrls: [],
+                    finalFileKey: '',
+                    clearanceAt: null,
+                    payoutId: null,
+                    createdAt: serverTimestamp()
+                });
+
+                window.location.href = `order-room.html?id=${encodeURIComponent(orderNo)}`;
+            } catch (err) {
+                console.error(err);
+                alert('Could not create order. Make sure you are signed in and try again.');
+                btn.disabled = false;
+                btn.textContent = 'Continue & Place Escrow Order';
+            }
+        };
+
+        async function loadGig() {
+            if (!gigId) {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                return;
+            }
+            try {
+                const snap = await getDoc(doc(db, 'gigs', gigId));
+                if (!snap.exists()) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('errorState').style.display = 'block';
+                    return;
+                }
+                const g = snap.data();
+                window.activeGig = g;
+
+                document.title = `${g.title} — CeyloDesk`;
+                document.getElementById('bcCat').textContent = g.category || 'Creative';
+                document.getElementById('gigTitle').textContent = g.title;
+                document.getElementById('sellerName').textContent = `@${g.designerName || 'creator'}`;
+                document.getElementById('sellerAvatar').textContent = (g.designerName || 'C').charAt(0).toUpperCase();
+                document.getElementById('gigRating').textContent = g.ratingCount > 0 ? `★ ${Number(g.ratingAvg || 5).toFixed(1)} (${g.ratingCount})` : '★ New';
+                document.getElementById('gigOrders').textContent = `${g.ordersCount || 0} completed orders`;
+                document.getElementById('gigDesc').textContent = g.description || '';
+
+                const images = [g.coverImage, ...(Array.isArray(g.gallery) ? g.gallery : [])].filter(Boolean);
+                const mainImg = document.getElementById('mainImg');
+                const thumbs = document.getElementById('thumbsRow');
+                mainImg.src = images[0] || 'Favicon.png';
+                thumbs.innerHTML = images.map((url, idx) =>
+                    `<img src="${url}" class="${idx === 0 ? 'active' : ''}" onclick="document.getElementById('mainImg').src='${url}'; document.querySelectorAll('#thumbsRow img').forEach(i=>i.classList.remove('active')); this.classList.add('active');">`
+                ).join('');
+
+                window.renderPricing();
+
+                // Load verified reviews
+                const rq = query(collection(db, 'reviews'), where('gigId', '==', gigId));
+                const rSnap = await getDocs(rq);
+                if (!rSnap.empty) {
+                    document.getElementById('reviewsList').innerHTML = rSnap.docs.map(d => {
+                        const r = d.data();
+                        const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.rating || 5))));
+                        return `
+                            <div class="review-item">
+                                <div class="review-head">
+                                    <strong>${(r.clientName || 'Client').replace(/[<>]/g, '')}</strong>
+                                    <span class="review-stars">${stars}</span>
+                                </div>
+                                <p class="review-comment">${(r.comment || '').replace(/[<>]/g, '')}</p>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('gigContent').style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+            }
+        }
+
+        loadGig();
+    </script>
+</body>
+</html>

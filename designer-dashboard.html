@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designer Hub — CeyloDesk</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+<link rel="apple-touch-icon" href="favicon.jpg" />
+<meta property="og:image" content="logo.png" />
+    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --bg-elevated: #111827;
+            --card: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(0, 208, 132, 0.45);
+            --emerald: #00D084;
+            --emerald-dark: #00b372;
+            --emerald-soft: rgba(0, 208, 132, 0.12);
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --gold: #F59E0B;
+            --blue: #38BDF8;
+            --danger: #EF4444;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; min-height: 100vh; }
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 48px 48px; pointer-events: none; z-index: -1;
+        }
+        h1, h2, h3, h4, .wordmark { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 15px 5%;
+            background: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .wordmark { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+        .wordmark .ceylo, .wordmark .dot { color: var(--emerald); }
+        .wordmark .desk { color: #FFF; }
+        .nav-right { display: flex; gap: 14px; align-items: center; font-size: 0.88rem; }
+        .nav-right a { color: var(--muted); }
+        .nav-right a:hover { color: var(--text); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 9px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+            cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+        }
+        .btn-primary { background: var(--emerald); color: #052016; }
+        .btn-primary:hover { background: var(--emerald-dark); }
+        .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+        .btn-danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35); color: #FCA5A5; }
+        .btn-danger:hover { background: var(--danger); color: #FFF; }
+
+        main { max-width: 1200px; margin: 0 auto; padding: 102px 5% 80px; }
+
+        .top-row {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+        }
+        .top-row h1 { font-size: 1.9rem; font-weight: 800; }
+        .top-row p { color: var(--muted); font-size: 0.9rem; }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px; margin-bottom: 26px;
+        }
+        .stat-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px;
+        }
+        .stat-card span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-card strong { display: block; font-size: 1.6rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+        .stat-card.accent strong { color: var(--emerald); }
+
+        .tabs {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 24px;
+        }
+        .tab-btn {
+            background: transparent; border: 1px solid var(--border); color: var(--muted);
+            padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 22px; overflow-x: auto;
+        }
+        .warning-banner {
+            background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #FCD34D; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
+            font-size: 0.9rem; display: none;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 680px; }
+        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+        th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .badge {
+            display: inline-block; padding: 4px 10px; border-radius: 999px;
+            font-size: 0.74rem; font-weight: 700;
+        }
+        .b-wait { background: rgba(245,158,11,0.16); color: #FCD34D; }
+        .b-prog { background: rgba(56,189,248,0.16); color: #7DD3FC; }
+        .b-done { background: var(--emerald-soft); color: var(--emerald); }
+        .b-red { background: rgba(239,68,68,0.16); color: #FCA5A5; }
+
+        .gigs-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px; margin-top: 18px;
+        }
+        .gig-card {
+            background: rgba(17,24,39,0.7); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+        }
+        .gig-card img { width: 100%; height: 150px; object-fit: cover; background: #0B0F19; }
+        .gig-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .gig-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(6px); z-index: 2000;
+            align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal.open { display: flex; }
+        .modal-box {
+            background: var(--bg-elevated); border: 1px solid var(--border);
+            border-radius: 20px; width: 100%; max-width: 720px;
+            max-height: 92vh; overflow-y: auto; padding: 26px;
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+        }
+        .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (max-width: 680px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+
+        .form-group { margin-bottom: 13px; }
+        label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%; background: rgba(11,15,25,0.9); border: 1px solid var(--border);
+            border-radius: 9px; padding: 10px 12px; color: var(--text); font-size: 0.9rem; outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+        .pkg-box {
+            background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px; margin-bottom: 12px;
+        }
+        .pkg-box h4 { color: var(--emerald); font-size: 0.9rem; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="wordmark">
+            <span class="ceylo">ceylo</span><span class="desk">desk</span><span class="dot">.</span>
+        </a>
+        <div class="nav-right">
+            <a href="explore.html">Explore</a>
+            <a href="client-dashboard.html">Client View</a>
+            <button class="btn btn-outline" onclick="signOutUser()">Sign Out</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="top-row">
+            <div>
+                <h1>Designer <span style="color:var(--emerald);">Hub</span></h1>
+                <p id="welcomeText">Loading your creator workspace...</p>
+            </div>
+            <button class="btn btn-primary" onclick="openGigModal()">+ Create New Gig</button>
+        </div>
+
+        <div id="verifyBanner" class="warning-banner"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Active Orders</span>
+                <strong id="statActive">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Completed Orders</span>
+                <strong id="statDone">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Published Gigs</span>
+                <strong id="statGigs">0</strong>
+            </div>
+            <div class="stat-card accent">
+                <span>Est. Completed Earnings</span>
+                <strong id="statEarned">$0</strong>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('orders', this)">Orders</button>
+            <button class="tab-btn" onclick="switchTab('gigs', this)">My Gigs</button>
+            <button class="tab-btn" onclick="switchTab('payouts', this)">Payouts</button>
+        </div>
+
+        <!-- ORDERS TAB -->
+        <div id="tab-orders" class="tab-panel active">
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Client</th>
+                            <th>Gig / Tier</th>
+                            <th>You Earn (85%)</th>
+                            <th>Status</th>
+                            <th>Workspace</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <tr><td colspan="6" style="text-align:center; color:var(--muted);">Loading orders...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GIGS TAB -->
+        <div id="tab-gigs" class="tab-panel">
+            <div class="gigs-grid" id="myGigsGrid">
+                <p style="color:var(--muted);">Loading your gigs...</p>
+            </div>
+        </div>
+
+        <!-- PAYOUTS TAB -->
+        <div id="tab-payouts" class="tab-panel">
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="margin-bottom:6px;">Request Bank Payout</h3>
+                <p style="color:var(--muted); font-size:0.88rem; margin-bottom:16px;">
+                    Payouts are sent to your verified Sri Lankan bank account 24-hour payout clearance after delivery approval.
+                </p>
+                <div class="row-2" style="max-width:520px; align-items:end;">
+                    <div class="form-group" style="margin:0;">
+                        <label for="payoutAmount">Amount to Withdraw (LKR)</label>
+                        <input type="number" id="payoutAmount" placeholder="e.g. 15000" min="1000">
+                    </div>
+                    <button class="btn btn-primary" onclick="requestPayout()">Request Withdrawal</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount (LKR)</th>
+                            <th>Status</th>
+                            <th>Reference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payoutsBody">
+                        <tr><td colspan="4" style="text-align:center; color:var(--muted);">No payout requests yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- CREATE GIG MODAL -->
+    <div class="modal" id="gigModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>Publish a New Gig</h3>
+                <button class="close-btn" onclick="closeGigModal()">✕</button>
+            </div>
+
+            <form id="gigForm">
+                <div class="form-group">
+                    <label>Gig Title *</label>
+                    <input type="text" id="gTitle" placeholder="I will design a modern minimalist brand logo" required>
+                </div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="gCategory" required>
+                            <option value="logo-branding">Logo & Branding</option>
+                            <option value="social-media">Social Media</option>
+                            <option value="video-editing">Video & Reels</option>
+                            <option value="ui-ux">UI/UX Design</option>
+                            <option value="web-dev">Web & Systems</option>
+                            <option value="ai-automation">AI & Automation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cover Image URL *</label>
+                        <input type="url" id="gCover" placeholder="https://res.cloudinary.com/.../cover.jpg" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Service Description *</label>
+                    <textarea id="gDesc" rows="3" placeholder="Explain clearly what clients will receive..." required></textarea>
+                </div>
+
+                <div class="row-3">
+                    <div class="pkg-box">
+                        <h4>Basic</h4>
+                        <div class="form-group"><label>Price (USD)</label><input type="number" id="bUSD" value="15" min="1" required></div>
+                        <div class="form-group"><label>Price (LKR)</label><input type="number" id="bLKR" value="4500" min="100" required></div>
+                        <div class="form-group"><label>Days</label><input type="number" id="bDays" value="3" min="1" required></div>
+                        <div class="form-group"><label>Revisions</label><input type="number" id="bRevs" value="2" min="1" required></div>
+                        <div class="form-group"><label>Short Details</label><input type="text" id="bDesc" value="1 concept + PNG/JPG" required></div>
+                    </div>
+                    <div class="pkg-box">
+                        <h4>Standard</h4>
+                        <div class="form-group"><label>Price (USD)</label><input type="number" id="sUSD" value="30" min="1" required></div>
+                        <div class="form-group"><label>Price (LKR)</label><input type="number" id="sLKR" value="9000" min="100" required></div>
+                        <div class="form-group"><label>Days</label><input type="number" id="sDays" value="5" min="1" required></div>
+                        <div class="form-group"><label>Revisions</label><input type="number" id="sRevs" value="4" min="1" required></div>
+                        <div class="form-group"><label>Short Details</label><input type="text" id="sDesc" value="2 concepts + Source files" required></div>
+                    </div>
+                    <div class="pkg-box">
+                        <h4>Premium</h4>
+                        <div class="form-group"><label>Price (USD)</label><input type="number" id="pUSD" value="55" min="1" required></div>
+                        <div class="form-group"><label>Price (LKR)</label><input type="number" id="pLKR" value="16500" min="100" required></div>
+                        <div class="form-group"><label>Days</label><input type="number" id="pDays" value="7" min="1" required></div>
+                        <div class="form-group"><label>Revisions</label><input type="number" id="pRevs" value="99" min="1" required></div>
+                        <div class="form-group"><label>Short Details</label><input type="text" id="pDesc" value="3 concepts + Full brand kit" required></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:13px;" id="publishBtn">Publish Gig</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.switchTab = function(name, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${name}`).classList.add('active');
+            btn.classList.add('active');
+        };
+        window.openGigModal = function() { document.getElementById('gigModal').classList.add('open'); };
+        window.closeGigModal = function() { document.getElementById('gigModal').classList.remove('open'); };
+    </script>
+
+    <!-- Firebase v13.5.1 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore, collection, query, where, getDocs, addDoc, doc, getDoc, updateDoc, deleteDoc, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
+            authDomain: "ceylodesk.firebaseapp.com",
+            projectId: "ceylodesk",
+            storageBucket: "ceylodesk.firebasestorage.app",
+            messagingSenderId: "668943767347",
+            appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
+            measurementId: "G-3KVGMPNH0W"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let userProfile = null;
+        let isVerified = false;
+
+        window.signOutUser = async function() {
+            await signOut(auth);
+            window.location.href = 'index.html';
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            currentUser = user;
+            const uSnap = await getDoc(doc(db, 'users', user.uid));
+            userProfile = uSnap.exists() ? uSnap.data() : { displayName: user.displayName || 'Creator', username: 'creator' };
+            document.getElementById('welcomeText').textContent = `Welcome back, ${userProfile.displayName} (@${userProfile.username || 'creator'})`;
+
+            // Check KYC status
+            const kSnap = await getDoc(doc(db, 'designer_kyc', user.uid));
+            const kStatus = kSnap.exists() ? kSnap.data().status : 'none';
+            isVerified = (kStatus === 'approved' || userProfile.role === 'admin' || userProfile.designerStatus === 'approved');
+
+            const banner = document.getElementById('verifyBanner');
+            if (!isVerified) {
+                banner.style.display = 'block';
+                banner.innerHTML = kStatus === 'pending'
+                    ? '⏳ Your KYC verification is under review. You can draft gigs once approved by CeyloDesk Admin.'
+                    : '⚠️ Please complete your <a href="designer-apply.html" style="text-decoration:underline; font-weight:700;">Designer KYC & Bank Verification</a> before publishing gigs.';
+            }
+
+            loadOrders();
+            loadMyGigs();
+            loadPayouts();
+        });
+
+        async function loadOrders() {
+            const q = query(collection(db, 'orders'), where('designerId', '==', currentUser.uid));
+            const snap = await getDocs(q);
+            let active = 0, done = 0, earnedUSD = 0, earnedLKR = 0;
+            const rows = [];
+
+            snap.forEach(d => {
+                const o = d.data();
+                if (o.status === 'completed') {
+                    done++;
+                    if (o.currency === 'LKR') earnedLKR += Number(o.designerEarns || 0);
+                    else earnedUSD += Number(o.designerEarns || 0);
+                } else if (o.status !== 'cancelled') {
+                    active++;
+                }
+
+                const badgeClass = o.status === 'completed' ? 'b-done'
+                    : (o.status === 'disputed' || o.status === 'cancelled') ? 'b-red'
+                    : (o.status === 'awaiting_payment' || o.status === 'payment_review') ? 'b-wait' : 'b-prog';
+
+                const earnText = o.currency === 'LKR'
+                    ? `Rs. ${Number(o.designerEarns || 0).toLocaleString()}`
+                    : `$${Number(o.designerEarns || 0).toLocaleString()}`;
+
+                rows.push(`
+                    <tr>
+                        <td><strong>${o.orderNo || d.id}</strong></td>
+                        <td>${(o.clientName || 'Client').replace(/[<>]/g, '')}</td>
+                        <td>${(o.gigTitle || '').slice(0, 32)}<br><small style="color:var(--muted);">${o.packageTier || 'basic'}</small></td>
+                        <td style="color:var(--emerald); font-weight:700;">${earnText}</td>
+                        <td><span class="badge ${badgeClass}">${(o.status || '').replace('_', ' ')}</span></td>
+                        <td><a href="order-room.html?id=${encodeURIComponent(d.id)}" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;">Open Room</a></td>
+                    </tr>
+                `);
+            });
+
+            document.getElementById('statActive').textContent = active;
+            document.getElementById('statDone').textContent = done;
+            document.getElementById('statEarned').textContent = earnedLKR > 0 && earnedUSD === 0
+                ? `Rs. ${earnedLKR.toLocaleString()}`
+                : `$${earnedUSD.toLocaleString()}${earnedLKR > 0 ? ` + Rs.${earnedLKR.toLocaleString()}` : ''}`;
+
+            document.getElementById('ordersBody').innerHTML = rows.length
+                ? rows.join('')
+                : '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No orders yet. Publish a gig to get started!</td></tr>';
+        }
+
+        async function loadMyGigs() {
+            const q = query(collection(db, 'gigs'), where('designerId', '==', currentUser.uid));
+            const snap = await getDocs(q);
+            document.getElementById('statGigs').textContent = snap.size;
+
+            if (snap.empty) {
+                document.getElementById('myGigsGrid').innerHTML = '<p style="color:var(--muted);">You have no gigs yet. Click "+ Create New Gig" above.</p>';
+                return;
+            }
+
+            document.getElementById('myGigsGrid').innerHTML = snap.docs.map(d => {
+                const g = d.data();
+                const isActive = g.status === 'active';
+                return `
+                    <div class="gig-card">
+                        <img src="${g.coverImage || 'Favicon.png'}" alt="Gig">
+                        <div class="gig-card-body">
+                            <span class="badge ${isActive ? 'b-done' : 'b-wait'}" style="width:fit-content;">${g.status}</span>
+                            <h4 style="font-size:0.95rem;">${(g.title || '').replace(/[<>]/g, '')}</h4>
+                            <small style="color:var(--muted);">From $${g.packages?.basic?.priceUSD || 0} / Rs. ${(g.packages?.basic?.priceLKR || 0).toLocaleString()}</small>
+                            <div class="gig-card-actions">
+                                <button class="btn btn-outline" style="flex:1; padding:6px;" onclick="toggleGigStatus('${d.id}', '${isActive ? 'paused' : 'active'}')">${isActive ? 'Pause' : 'Activate'}</button>
+                                <button class="btn btn-danger" style="padding:6px 10px;" onclick="deleteGig('${d.id}')">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleGigStatus = async function(id, nextStatus) {
+            await updateDoc(doc(db, 'gigs', id), { status: nextStatus });
+            loadMyGigs();
+        };
+
+        window.deleteGig = async function(id) {
+            if (!confirm('Delete this gig permanently?')) return;
+            await deleteDoc(doc(db, 'gigs', id));
+            loadMyGigs();
+        };
+
+        document.getElementById('gigForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isVerified) {
+                alert('Your Designer KYC must be approved by Admin before publishing gigs.');
+                return;
+            }
+            const btn = document.getElementById('publishBtn');
+            btn.disabled = true;
+            btn.textContent = 'Publishing...';
+
+            try {
+                await addDoc(collection(db, 'gigs'), {
+                    designerId: currentUser.uid,
+                    designerName: userProfile.username || userProfile.displayName || 'creator',
+                    title: document.getElementById('gTitle').value.trim(),
+                    category: document.getElementById('gCategory').value,
+                    coverImage: document.getElementById('gCover').value.trim(),
+                    gallery: [],
+                    description: document.getElementById('gDesc').value.trim(),
+                    packages: {
+                        basic: {
+                            name: 'Basic',
+                            priceUSD: Number(document.getElementById('bUSD').value),
+                            priceLKR: Number(document.getElementById('bLKR').value),
+                            days: Number(document.getElementById('bDays').value),
+                            revisions: Number(document.getElementById('bRevs').value),
+                            details: document.getElementById('bDesc').value.trim()
+                        },
+                        standard: {
+                            name: 'Standard',
+                            priceUSD: Number(document.getElementById('sUSD').value),
+                            priceLKR: Number(document.getElementById('sLKR').value),
+                            days: Number(document.getElementById('sDays').value),
+                            revisions: Number(document.getElementById('sRevs').value),
+                            details: document.getElementById('sDesc').value.trim()
+                        },
+                        premium: {
+                            name: 'Premium',
+                            priceUSD: Number(document.getElementById('pUSD').value),
+                            priceLKR: Number(document.getElementById('pLKR').value),
+                            days: Number(document.getElementById('pDays').value),
+                            revisions: Number(document.getElementById('pRevs').value),
+                            details: document.getElementById('pDesc').value.trim()
+                        }
+                    },
+                    status: 'active',
+                    ratingAvg: 0,
+                    ratingCount: 0,
+                    ordersCount: 0,
+                    createdAt: serverTimestamp()
+                });
+                document.getElementById('gigForm').reset();
+                closeGigModal();
+                loadMyGigs();
+                switchTab('gigs', document.querySelectorAll('.tab-btn')[1]);
+            } catch (err) {
+                console.error(err);
+                alert('Error publishing gig.');
+            }
+            btn.disabled = false;
+            btn.textContent = 'Publish Gig';
+        });
+
+        async function loadPayouts() {
+            const q = query(collection(db, 'payouts'), where('designerId', '==', currentUser.uid));
+            const snap = await getDocs(q);
+            if (snap.empty) return;
+            document.getElementById('payoutsBody').innerHTML = snap.docs.map(d => {
+                const p = d.data();
+                const dt = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString() : 'Today';
+                return `
+                    <tr>
+                        <td>${dt}</td>
+                        <td><strong>Rs. ${Number(p.amountLKR || 0).toLocaleString()}</strong></td>
+                        <td><span class="badge ${p.status === 'paid' ? 'b-done' : 'b-wait'}">${p.status}</span></td>
+                        <td>${p.transferRef || 'Pending'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.requestPayout = async function() {
+            const amt = Number(document.getElementById('payoutAmount').value || 0);
+            if (amt < 1000) {
+                alert('Minimum payout request is Rs. 1,000.');
+                return;
+            }
+            try {
+                await addDoc(collection(db, 'payouts'), {
+                    designerId: currentUser.uid,
+                    designerName: userProfile.displayName || 'Designer',
+                    amountLKR: amt,
+                    status: 'requested',
+                    transferRef: '',
+                    createdAt: serverTimestamp()
+                });
+                document.getElementById('payoutAmount').value = '';
+                alert('Payout request sent! Admin will transfer to your verified bank account.');
+                loadPayouts();
+            } catch (err) {
+                console.error(err);
+                alert('Could not submit payout request.');
+            }
+        };
+    </script>
+</body>
+</html>
