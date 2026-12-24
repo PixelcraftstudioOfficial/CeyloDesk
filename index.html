@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CeyloDesk — Hire Verified Sri Lankan Designers</title>
-  <meta name="description" content="Browse top-ranked Sri Lankan designers on CeyloDesk. Protected escrow, locked final delivery, and 24-hour fast designer payouts." />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="apple-touch-icon" href="favicon.jpg" />
   <meta property="og:image" content="logo.png" />
@@ -12,658 +11,112 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0B0F19;
-      --surface: #111827;
-      --surface-2: #161f33;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(0, 208, 132, 0.35);
-      --accent: #00D084;
-      --accent-hover: #00b372;
-      --accent-soft: rgba(0, 208, 132, 0.12);
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --gold: #F59E0B;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --danger: #EF4444;
-      --radius: 14px;
-      --max-w: 1280px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 4%, rgba(0, 208, 132, 0.08), transparent 32%),
-        radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.04), transparent 30%);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Sticky Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 80;
-      background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--text);
-      display: inline-flex;
-      align-items: baseline;
-      flex-shrink: 0;
-    }
-    .brand .ceylo, .brand .dot { color: var(--accent); }
-
-    /* Integrated Search Bar in Navbar */
-    .nav-search {
-      flex: 1;
-      max-width: 520px;
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .nav-search:focus-within { border-color: var(--accent); }
-    .nav-search input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 9px 14px;
-      outline: none;
-      min-width: 0;
-    }
-    .nav-search input::placeholder { color: var(--muted); }
-    .nav-search button {
-      background: var(--accent);
-      color: #062117;
-      border: none;
-      padding: 0 16px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: background 0.18s ease;
-    }
-    .nav-search button:hover { background: var(--accent-hover); }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    .nav-link {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.18s ease;
-      white-space: nowrap;
-    }
-    .nav-link:hover { color: var(--text); }
-
-    /* Currency Toggle */
-    .curr-toggle {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-    .curr-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .curr-btn.active { background: var(--accent); color: #062117; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-    .btn-primary { background: var(--accent); color: #062117; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--border-strong); color: var(--accent); }
-
-    /* Profile Avatar Dropdown */
-    .profile-menu {
-      position: relative;
-      display: none;
-    }
-    .avatar-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px 4px 4px;
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: border-color 0.2s ease;
-    }
-    .avatar-btn:hover { border-color: var(--border-strong); }
-    .avatar-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #062117;
-      font-weight: 800;
-      font-size: 0.8rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-transform: uppercase;
-    }
-    .dropdown {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 10px);
-      width: 230px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-      padding: 8px;
-      display: none;
-      z-index: 100;
-    }
-    .dropdown.open { display: block; }
-    .drop-head {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
-    }
-    .drop-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
-    .drop-email { font-size: 0.76rem; color: var(--muted); word-break: break-all; }
-    .drop-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: #E2E8F0;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-    }
-    .drop-item:hover { background: var(--surface-2); color: var(--accent); }
-    .drop-item.danger { color: #FCA5A5; border-top: 1px solid var(--border); margin-top: 4px; border-radius: 0 0 8px 8px; }
-    .drop-item.danger:hover { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
-
-    /* Category Strip (Fiverr-style) */
-    .cat-strip {
-      border-top: 1px solid var(--border);
-      background: rgba(17, 24, 39, 0.55);
-    }
-    .cat-strip-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 8px 24px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .cat-strip-inner::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      border: 1px solid transparent;
-      background: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-      font-family: inherit;
-    }
-    .cat-pill:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
-    .cat-pill.active {
-      color: #062117;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Dynamic Promo Banner */
-    #promoBannerWrap {
-      display: none;
-      padding-top: 18px;
-    }
-    .promo-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-radius: 16px;
-      padding: 18px 22px;
-      background: linear-gradient(135deg, rgba(0, 208, 132, 0.16), rgba(17, 24, 39, 0.96) 65%);
-      border: 1px solid rgba(0, 208, 132, 0.4);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    }
-    .promo-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
-    .promo-img { width: 88px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0; display: none; }
-    .promo-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #062117;
-      margin-bottom: 5px;
-    }
-    .promo-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--text); }
-    .promo-subtitle { font-size: 0.86rem; color: #CBD5E1; }
-    .promo-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .promo-close {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .promo-close:hover { color: var(--text); background: rgba(255, 255, 255, 0.14); }
-
-    /* Compact Feed Header */
-    .feed-header {
-      padding: 24px 0 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .feed-header h1 {
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-    .feed-header p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .feed-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .result-count {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    select.sort-select {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-    select.sort-select:focus { border-color: var(--accent); }
-
-    /* Gig Grid (4 columns desktop like Fiverr) */
-    .gig-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      padding-bottom: 44px;
-    }
-
-    .gig-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .gig-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-    }
-    .gig-card.promoted {
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18);
-    }
-    .gig-card.promoted:hover {
-      border-color: var(--gold);
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.14);
-    }
-
-    .gig-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: var(--surface-2);
-      overflow: hidden;
-      display: block;
-    }
-    .gig-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .gig-card:hover .gig-cover { transform: scale(1.04); }
-
-    .badge-promoted {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #1A1200;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .fav-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(11, 15, 25, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #E2E8F0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      transition: all 0.18s ease;
-      z-index: 5;
-    }
-    .fav-btn:hover { background: rgba(11, 15, 25, 0.92); transform: scale(1.08); }
-    .fav-btn.saved { color: #F43F5E; border-color: rgba(244, 63, 94, 0.5); }
-
-    .gig-body {
-      padding: 14px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex: 1;
-    }
-    .gig-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-    }
-    .gig-designer {
-      color: #CBD5E1;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .gig-cat {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-    .gig-title {
-      font-size: 0.94rem;
-      font-weight: 600;
-      line-height: 1.38;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .gig-title:hover { color: var(--accent); }
-
-    .gig-stats {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.79rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .gig-rating { color: var(--gold); font-weight: 700; }
-    .dot-sep { opacity: 0.45; }
-
-    .gig-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .gig-rank-chip {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .gig-price {
-      text-align: right;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .gig-price strong {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.02rem;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 52px 24px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-    .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1.1rem; }
-
-    /* Compact Trust Bar Below Feed */
-    .trust-strip {
-      margin: 8px 0 44px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .trust-item h4 {
-      font-size: 0.94rem;
-      color: var(--text);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .trust-item h4 span { color: var(--accent); }
-    .trust-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-
-    /* Designer CTA */
-    .cta-strip {
-      margin-bottom: 52px;
-      background: linear-gradient(135deg, rgba(0, 208, 132, 0.14), rgba(17, 24, 39, 0.96) 65%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 30px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .cta-strip h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
-    .cta-strip p { font-size: 0.9rem; color: #CBD5E1; max-width: 600px; }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: rgba(17, 24, 39, 0.6);
-      padding: 26px 24px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .footer-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a:hover { color: var(--accent); }
-
-    @media (max-width: 1100px) {
-      .gig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 820px) {
-      .nav-inner { flex-wrap: wrap; }
-      .nav-search { order: 3; max-width: none; width: 100%; flex-basis: 100%; }
-      .gig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .promo-banner { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 560px) {
-      .gig-grid, .trust-strip { grid-template-columns: 1fr; }
-      .nav-link.hide-sm { display: none; }
-      .cta-strip { padding: 24px 20px; }
-    }
+    :root { --bg:#0B0F19; --surface:#111827; --surface-2:#161f33; --border:rgba(148,163,184,.14); --border-strong:rgba(0,208,132,.35); --accent:#00D084; --accent-hover:#00b372; --accent-soft:rgba(0,208,132,.12); --text:#F8FAFC; --muted:#94A3B8; --gold:#F59E0B; --danger:#EF4444; --radius:14px; --max-w:1280px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); background-image:radial-gradient(circle at 12% 4%,rgba(0,208,132,.08),transparent 32%),radial-gradient(circle at 90% 10%,rgba(245,158,11,.04),transparent 30%); color:var(--text); font-family:'Inter',-apple-system,sans-serif; line-height:1.55; }
+    h1,h2,h3,.brand { font-family:'Plus Jakarta Sans','Inter',sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:var(--max-w); margin:0 auto; padding:0 24px; }
+    .navbar { position:sticky; top:0; z-index:80; background:rgba(11,15,25,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:var(--max-w); margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:18px; }
+    .brand { font-size:1.5rem; font-weight:800; letter-spacing:-.04em; display:inline-flex; align-items:baseline; flex-shrink:0; }
+    .brand .ceylo,.brand .dot { color:var(--accent); }
+    .nav-search { flex:1; max-width:520px; display:flex; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .nav-search:focus-within { border-color:var(--accent); }
+    .nav-search input { flex:1; background:transparent; border:none; color:var(--text); font-family:inherit; font-size:.9rem; padding:9px 14px; outline:none; min-width:0; }
+    .nav-search button { background:var(--accent); color:#062117; border:none; padding:0 16px; font-weight:700; font-size:.86rem; cursor:pointer; }
+    .nav-right { display:flex; align-items:center; gap:14px; margin-left:auto; flex-shrink:0; }
+    .nav-link { color:var(--muted); font-size:.88rem; font-weight:500; white-space:nowrap; }
+    .nav-link:hover { color:var(--text); }
+    .curr-toggle { display:inline-flex; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:3px; }
+    .curr-btn { background:none; border:none; color:var(--muted); font-family:inherit; font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; cursor:pointer; }
+    .curr-btn.active { background:var(--accent); color:#062117; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 16px; border-radius:9px; font-weight:700; font-size:.86rem; border:none; cursor:pointer; white-space:nowrap; }
+    .btn-primary { background:var(--accent); color:#062117; }
+    .btn-primary:hover { background:var(--accent-hover); }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--border-strong); color:var(--accent); }
+    .profile-menu { position:relative; display:none; }
+    .avatar-btn { display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:4px 10px 4px 4px; color:var(--text); cursor:pointer; font-family:inherit; font-size:.84rem; font-weight:600; }
+    .avatar-circle { width:30px; height:30px; border-radius:50%; background:var(--accent); color:#062117; font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; text-transform:uppercase; }
+    .dropdown { position:absolute; right:0; top:calc(100% + 10px); width:230px; background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:0 20px 45px rgba(0,0,0,.55); padding:8px; display:none; z-index:100; }
+    .dropdown.open { display:block; }
+    .drop-head { padding:10px 12px; border-bottom:1px solid var(--border); margin-bottom:6px; }
+    .drop-name { font-size:.9rem; font-weight:700; }
+    .drop-email { font-size:.76rem; color:var(--muted); word-break:break-all; }
+    .drop-item { display:flex; align-items:center; width:100%; padding:9px 12px; border-radius:8px; font-size:.86rem; font-weight:500; color:#E2E8F0; background:none; border:none; cursor:pointer; text-align:left; font-family:inherit; }
+    .drop-item:hover { background:var(--surface-2); color:var(--accent); }
+    .drop-item.danger { color:#FCA5A5; border-top:1px solid var(--border); margin-top:4px; border-radius:0 0 8px 8px; }
+    .cat-strip { border-top:1px solid var(--border); background:rgba(17,24,39,.55); }
+    .cat-strip-inner { max-width:var(--max-w); margin:0 auto; padding:8px 24px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+    .cat-strip-inner::-webkit-scrollbar { display:none; }
+    .cat-pill { padding:6px 14px; border-radius:999px; font-size:.82rem; font-weight:600; color:var(--muted); border:1px solid transparent; background:none; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .cat-pill:hover { color:var(--text); background:rgba(255,255,255,.04); }
+    .cat-pill.active { color:#062117; background:var(--accent); }
+    #promoBannerWrap { display:none; padding-top:18px; }
+    .promo-banner { display:flex; align-items:center; justify-content:space-between; gap:20px; border-radius:16px; padding:18px 22px; background:linear-gradient(135deg,rgba(0,208,132,.16),rgba(17,24,39,.96) 65%); border:1px solid rgba(0,208,132,.4); }
+    .promo-left { display:flex; align-items:center; gap:16px; flex:1; min-width:0; }
+    .promo-img { width:88px; height:64px; object-fit:cover; border-radius:10px; border:1px solid var(--border); flex-shrink:0; display:none; }
+    .promo-badge { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--accent); color:#062117; margin-bottom:5px; }
+    .promo-title { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.08rem; font-weight:800; }
+    .promo-subtitle { font-size:.86rem; color:#CBD5E1; }
+    .promo-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .promo-close { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--muted); width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:1rem; }
+    .feed-header { padding:24px 0 16px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+    .feed-header h1 { font-size:clamp(1.35rem,2.5vw,1.85rem); font-weight:800; letter-spacing:-.025em; }
+    .feed-header p { font-size:.88rem; color:var(--muted); margin-top:3px; }
+    .feed-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .result-count { font-size:.82rem; color:var(--muted); }
+    select.sort-select { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:8px 12px; border-radius:9px; font-family:inherit; font-size:.84rem; font-weight:600; outline:none; cursor:pointer; }
+    .gig-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; padding-bottom:44px; }
+    .gig-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:.18s; }
+    .gig-card:hover { transform:translateY(-3px); border-color:var(--border-strong); box-shadow:0 14px 30px rgba(0,0,0,.35); }
+    .gig-card.promoted { border-color:rgba(245,158,11,.55); box-shadow:0 0 0 1px rgba(245,158,11,.18); }
+    .gig-media { position:relative; aspect-ratio:16/10; background:var(--surface-2); overflow:hidden; display:block; }
+    .gig-cover { width:100%; height:100%; object-fit:cover; display:block; }
+    .badge-promoted { position:absolute; top:10px; left:10px; background:linear-gradient(135deg,#F59E0B,#D97706); color:#1A1200; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:4px 9px; border-radius:6px; }
+    .fav-btn { position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%; background:rgba(11,15,25,.72); border:1px solid rgba(255,255,255,.16); color:#E2E8F0; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; z-index:5; }
+    .fav-btn.saved { color:#F43F5E; border-color:rgba(244,63,94,.5); }
+    .gig-body { padding:14px 15px; display:flex; flex-direction:column; gap:7px; flex:1; }
+    .gig-top-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.76rem; }
+    .gig-designer { color:#CBD5E1; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .gig-cat { color:var(--accent); font-weight:700; font-size:.7rem; text-transform:uppercase; flex-shrink:0; }
+    .gig-title { font-size:.94rem; font-weight:600; line-height:1.38; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .gig-title:hover { color:var(--accent); }
+    .gig-stats { display:flex; align-items:center; gap:8px; font-size:.79rem; color:var(--muted); margin-top:2px; }
+    .gig-rating { color:var(--gold); font-weight:700; }
+    .gig-footer { margin-top:auto; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .gig-rank-chip { font-size:.7rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:3px 8px; border-radius:6px; }
+    .gig-price { text-align:right; font-size:.72rem; color:var(--muted); }
+    .gig-price strong { display:block; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.02rem; color:var(--text); }
+    .empty-state { grid-column:1/-1; text-align:center; padding:52px 24px; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); color:var(--muted); }
+    .trust-strip { margin:8px 0 44px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .trust-item h4 { font-size:.94rem; margin-bottom:4px; } .trust-item h4 span { color:var(--accent); } .trust-item p { font-size:.82rem; color:var(--muted); }
+    .cta-strip { margin-bottom:52px; background:linear-gradient(135deg,rgba(0,208,132,.14),rgba(17,24,39,.96) 65%); border:1px solid var(--border-strong); border-radius:18px; padding:30px 32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    footer { border-top:1px solid var(--border); background:rgba(17,24,39,.6); padding:26px 24px; color:var(--muted); font-size:.84rem; }
+    .footer-inner { max-width:var(--max-w); margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    @media (max-width:1100px){ .gig-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media (max-width:820px){ .nav-inner{flex-wrap:wrap;} .nav-search{order:3;max-width:none;width:100%;flex-basis:100%;} .gig-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .promo-banner{flex-direction:column;align-items:flex-start;} }
+    @media (max-width:560px){ .gig-grid,.trust-strip{grid-template-columns:1fr;} .hide-sm{display:none;} }
   </style>
 </head>
 <body>
-
-  <!-- Navbar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand" aria-label="CeyloDesk Home">
-        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
-      </a>
-
+      <a href="index.html" class="brand"><span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span></a>
       <form id="navSearchForm" class="nav-search">
-        <input type="text" id="navSearchInput" placeholder="Search logo design, posters, video editing, UI/UX..." />
+        <input type="text" id="navSearchInput" placeholder="Search logo design, typing, business cards, video editing..." />
         <button type="submit">Search</button>
       </form>
-
       <div class="nav-right">
         <a href="designer-apply.html" class="nav-link hide-sm">Become a Designer</a>
-        <div class="curr-toggle" role="group" aria-label="Currency">
-          <button type="button" class="curr-btn" data-curr="LKR">LKR</button>
-          <button type="button" class="curr-btn" data-curr="USD">USD</button>
-        </div>
-
-        <!-- Logged Out Buttons -->
-        <div id="loggedOutBtns" style="display:flex;gap:8px;align-items:center;">
-          <a href="auth.html" class="btn btn-outline">Sign In</a>
-          <a href="auth.html?mode=signup" class="btn btn-primary">Join</a>
-        </div>
-
-        <!-- Logged In Profile Dropdown -->
+        <div class="curr-toggle"><button type="button" class="curr-btn" data-curr="LKR">LKR</button><button type="button" class="curr-btn" data-curr="USD">USD</button></div>
+        <div id="loggedOutBtns" style="display:flex;gap:8px;"><a href="auth.html" class="btn btn-outline">Sign In</a><a href="auth.html?mode=signup" class="btn btn-primary">Join</a></div>
         <div id="profileMenu" class="profile-menu">
-          <button type="button" id="avatarBtn" class="avatar-btn" aria-expanded="false">
-            <span id="avatarCircle" class="avatar-circle">U</span>
-            <span id="avatarName" class="hide-sm">Account</span>
-          </button>
+          <button type="button" id="avatarBtn" class="avatar-btn"><span id="avatarCircle" class="avatar-circle">U</span><span id="avatarName" class="hide-sm">Account</span></button>
           <div id="profileDropdown" class="dropdown">
-            <div class="drop-head">
-              <div id="dropName" class="drop-name">User</div>
-              <div id="dropEmail" class="drop-email">email@example.com</div>
-            </div>
+            <div class="drop-head"><div id="dropName" class="drop-name">User</div><div id="dropEmail" class="drop-email"></div></div>
             <a id="dropDashboard" href="client-dashboard.html" class="drop-item">My Profile &amp; Orders</a>
             <a href="explore.html" class="drop-item">Explore All Gigs</a>
             <a href="support.html" class="drop-item">Support &amp; Disputes</a>
@@ -673,50 +126,25 @@
         </div>
       </div>
     </div>
-
-    <!-- Compact Fiverr-style Category Strip -->
-    <div class="cat-strip">
-      <div class="cat-strip-inner" id="catStrip">
-        <button type="button" class="cat-pill active" data-cat="All">All Gigs</button>
-        <button type="button" class="cat-pill" data-cat="Logo & Branding">Logo &amp; Branding</button>
-        <button type="button" class="cat-pill" data-cat="Social Media">Social Media</button>
-        <button type="button" class="cat-pill" data-cat="UI/UX Design">UI/UX Design</button>
-        <button type="button" class="cat-pill" data-cat="Video Editing">Video Editing</button>
-        <button type="button" class="cat-pill" data-cat="Print & Flyers">Print &amp; Flyers</button>
-        <button type="button" class="cat-pill" data-cat="Thumbnails">Thumbnails</button>
-        <button type="button" class="cat-pill" data-cat="Web Design">Web Design</button>
-      </div>
-    </div>
+    <div class="cat-strip"><div class="cat-strip-inner" id="catStrip"></div></div>
   </header>
 
   <main class="container">
-    <!-- Dynamic Promotional Banner (site_settings/home) -->
     <div id="promoBannerWrap">
-      <div class="promo-banner" role="region" aria-label="Promotion">
+      <div class="promo-banner">
         <div class="promo-left">
           <img id="promoImg" class="promo-img" alt="Promotion" />
-          <div>
-            <span id="promoBadge" class="promo-badge" style="display:none;"></span>
-            <div id="promoTitle" class="promo-title"></div>
-            <div id="promoSubtitle" class="promo-subtitle"></div>
-          </div>
+          <div><span id="promoBadge" class="promo-badge" style="display:none;"></span><div id="promoTitle" class="promo-title"></div><div id="promoSubtitle" class="promo-subtitle"></div></div>
         </div>
-        <div class="promo-actions">
-          <a id="promoCta" href="explore.html" class="btn btn-primary">Explore Deals</a>
-          <button type="button" id="promoClose" class="promo-close" aria-label="Dismiss banner">×</button>
-        </div>
+        <div class="promo-actions"><a id="promoCta" href="explore.html" class="btn btn-primary">Explore Deals</a><button type="button" id="promoClose" class="promo-close">×</button></div>
       </div>
     </div>
 
-    <!-- Gig-First Feed Header -->
     <div class="feed-header">
-      <div>
-        <h1 id="feedHeading">Top Ranked Design Gigs</h1>
-        <p>Verified Sri Lankan designers • Browse freely, sign in only when you place an order.</p>
-      </div>
+      <div><h1 id="feedHeading">Top Ranked Gigs</h1><p>Verified Sri Lankan talent • Browse freely, sign in only when you place an order.</p></div>
       <div class="feed-controls">
         <span id="resultCount" class="result-count">Loading gigs...</span>
-        <select id="sortSelect" class="sort-select" aria-label="Sort gigs">
+        <select id="sortSelect" class="sort-select">
           <option value="ranked">Best Match (Ranked)</option>
           <option value="orders">Most Completed Orders</option>
           <option value="rating">Highest Rated</option>
@@ -726,396 +154,120 @@
       </div>
     </div>
 
-    <!-- Live Ranked Gigs Grid -->
-    <section id="gigsGrid" class="gig-grid" aria-live="polite">
-      <div class="empty-state">Loading active gigs from CeyloDesk...</div>
+    <section id="gigsGrid" class="gig-grid"><div class="empty-state">Loading active gigs from CeyloDesk...</div></section>
+
+    <section class="trust-strip">
+      <div class="trust-item"><h4><span>✓</span> Protected Escrow</h4><p>Manual slip verification (BOC, Wise, Payoneer). 6% client protection fee.</p></div>
+      <div class="trust-item"><h4><span>🔒</span> Locked Final Files</h4><p>Preview drafts safely. Final files unlock only after your approval.</p></div>
+      <div class="trust-item"><h4><span>⚡</span> 24h Fast Payouts</h4><p>Verified designers withdraw within 24 hours after approval (15% commission).</p></div>
+      <div class="trust-item"><h4><span>🛡</span> Zero Off-Platform Risk</h4><p>Monitored Order Rooms with strict 3-strike anti-circumvention protection.</p></div>
     </section>
 
-    <!-- Compact Trust Strip Below Feed -->
-    <section class="trust-strip" aria-label="Escrow Guarantees">
-      <div class="trust-item">
-        <h4><span>✓</span> Protected Escrow</h4>
-        <p>Manual slip verification (BOC, Wise, Payoneer) before work begins. 6% client protection fee.</p>
-      </div>
-      <div class="trust-item">
-        <h4><span>🔒</span> Locked Final Files</h4>
-        <p>Preview drafts safely inside the Order Room. Final editable files unlock only after your approval.</p>
-      </div>
-      <div class="trust-item">
-        <h4><span>⚡</span> 24h Fast Payouts</h4>
-        <p>Verified designers withdraw earnings within 24 hours after delivery approval (15% commission).</p>
-      </div>
-      <div class="trust-item">
-        <h4><span>🛡</span> Zero Off-Platform Risk</h4>
-        <p>Monitored Order Rooms with strict 3-strike anti-circumvention protection and no WhatsApp leaks.</p>
-      </div>
-    </section>
-
-    <!-- Designer CTA -->
     <section class="cta-strip">
-      <div>
-        <h2>Sell your design skills on CeyloDesk</h2>
-        <p>Complete more orders to climb higher in search rankings, or boost your gig to the top with Promoted placement.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="designer-apply.html" class="btn btn-primary">Become a Designer</a>
-        <a href="terms.html" class="btn btn-outline">Fees &amp; Rules</a>
-      </div>
+      <div><h2>Sell your skills on CeyloDesk</h2><p>Complete more orders to climb search rankings, or boost your gig with Promoted placement.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="designer-apply.html" class="btn btn-primary">Become a Designer</a><a href="terms.html" class="btn btn-outline">Fees &amp; Rules</a></div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
-      <div class="footer-links">
-        <a href="explore.html">Explore</a>
-        <a href="designer-apply.html">Become a Designer</a>
-        <a href="terms.html">Terms &amp; Policies</a>
-        <a href="support.html">Support</a>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div><div class="footer-links"><a href="explore.html">Explore</a><a href="designer-apply.html">Become a Designer</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div></div></footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, onSnapshot,
-      collection, query, where, getDocs
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, onSnapshot, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-      authDomain: "ceylodesk.firebaseapp.com",
-      projectId: "ceylodesk",
-      storageBucket: "ceylodesk.firebasestorage.app",
-      messagingSenderId: "668943767347",
-      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-      measurementId: "G-3KVGMPNH0W"
-    };
+    const firebaseConfig = { apiKey:"AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain:"ceylodesk.firebaseapp.com", projectId:"ceylodesk", storageBucket:"ceylodesk.firebasestorage.app", messagingSenderId:"668943767347", appId:"1:668943767347:web:63f7f953d9479e5f8d5046", measurementId:"G-3KVGMPNH0W" };
+    const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+    const DEFAULT_CATS=['Logo & Branding','Social Media','UI/UX Design','Video Editing','Print & Flyers','Thumbnails','Web Design','Typing & Data Entry','Business Cards'];
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    let currentCurrency=localStorage.getItem('cd_currency')||'LKR', savedGigs=new Set(JSON.parse(localStorage.getItem('cd_saved_gigs')||'[]'));
+    let allGigs=[], selectedCat='All', searchTerm='', sortMode='ranked';
 
-    // State
-    let currentCurrency = localStorage.getItem('cd_currency') || 'LKR';
-    let savedGigs = new Set(JSON.parse(localStorage.getItem('cd_saved_gigs') || '[]'));
-    let allGigs = [];
-    let selectedCat = 'All';
-    let searchTerm = '';
-    let sortMode = 'ranked';
+    function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function syncCurr(){ document.querySelectorAll('.curr-btn').forEach(b=>b.classList.toggle('active',b.dataset.curr===currentCurrency)); }
+    document.querySelectorAll('.curr-btn').forEach(b=>b.addEventListener('click',()=>{ currentCurrency=b.dataset.curr; localStorage.setItem('cd_currency',currentCurrency); syncCurr(); renderGigs(); }));
+    syncCurr();
 
-    // Currency toggle
-    function syncCurrencyUI() {
-      document.querySelectorAll('.curr-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.curr === currentCurrency);
-      });
-    }
-    document.querySelectorAll('.curr-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentCurrency = btn.dataset.curr;
-        localStorage.setItem('cd_currency', currentCurrency);
-        syncCurrencyUI();
-        renderGigs();
-      });
-    });
-    syncCurrencyUI();
-
-    // Category filter pills
-    document.querySelectorAll('.cat-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        selectedCat = pill.dataset.cat;
-        document.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('active'));
+    function bindCatPills(){
+      document.querySelectorAll('.cat-pill').forEach(pill=>pill.addEventListener('click',()=>{
+        selectedCat=pill.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
         pill.classList.add('active');
-        document.getElementById('feedHeading').textContent =
-          selectedCat === 'All' ? 'Top Ranked Design Gigs' : `${selectedCat} Gigs`;
+        document.getElementById('feedHeading').textContent=selectedCat==='All'?'Top Ranked Gigs':`${selectedCat} Gigs`;
         renderGigs();
+      }));
+    }
+    onSnapshot(doc(db,'site_settings','categories'),snap=>{
+      const list=snap.exists()&&Array.isArray(snap.data().list)&&snap.data().list.length?snap.data().list:DEFAULT_CATS;
+      document.getElementById('catStrip').innerHTML=`<button type="button" class="cat-pill ${selectedCat==='All'?'active':''}" data-cat="All">All Gigs</button>`+list.map(c=>`<button type="button" class="cat-pill ${selectedCat===c?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+      bindCatPills();
+    },()=>{ document.getElementById('catStrip').innerHTML=`<button type="button" class="cat-pill active" data-cat="All">All Gigs</button>`+DEFAULT_CATS.map(c=>`<button type="button" class="cat-pill" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join(''); bindCatPills(); });
+
+    document.getElementById('navSearchForm').addEventListener('submit',e=>{ e.preventDefault(); searchTerm=document.getElementById('navSearchInput').value.trim().toLowerCase(); renderGigs(); });
+    document.getElementById('navSearchInput').addEventListener('input',e=>{ searchTerm=e.target.value.trim().toLowerCase(); renderGigs(); });
+    document.getElementById('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; renderGigs(); });
+
+    window.toggleSave=(gigId,ev)=>{ ev.preventDefault(); ev.stopPropagation(); if(savedGigs.has(gigId))savedGigs.delete(gigId); else savedGigs.add(gigId); localStorage.setItem('cd_saved_gigs',JSON.stringify([...savedGigs])); ev.currentTarget.classList.toggle('saved',savedGigs.has(gigId)); ev.currentTarget.textContent=savedGigs.has(gigId)?'♥':'♡'; };
+
+    const avatarBtn=document.getElementById('avatarBtn'), profileDropdown=document.getElementById('profileDropdown');
+    avatarBtn.addEventListener('click',e=>{ e.stopPropagation(); profileDropdown.classList.toggle('open'); });
+    document.addEventListener('click',()=>profileDropdown.classList.remove('open'));
+    document.getElementById('logoutBtn').addEventListener('click',async()=>{ await signOut(auth); location.reload(); });
+
+    onAuthStateChanged(auth,async user=>{
+      if(!user){ document.getElementById('loggedOutBtns').style.display='flex'; document.getElementById('profileMenu').style.display='none'; return; }
+      document.getElementById('loggedOutBtns').style.display='none'; document.getElementById('profileMenu').style.display='block';
+      const name=user.displayName||user.email?.split('@')[0]||'User';
+      document.getElementById('avatarCircle').textContent=name.charAt(0);
+      document.getElementById('avatarName').textContent=name.split(' ')[0];
+      document.getElementById('dropName').textContent=name;
+      document.getElementById('dropEmail').textContent=user.email||'';
+      const dLink=document.getElementById('dropDashboard');
+      try { const u=await getDoc(doc(db,'users',user.uid)); const r=u.exists()?u.data().role:'client'; dLink.textContent=r==='admin'?'Admin Control Tower':r==='designer'?'Designer Hub':'My Profile & Orders'; dLink.href=r==='admin'?'admin.html':r==='designer'?'designer-dashboard.html':'client-dashboard.html'; } catch {}
+    });
+
+    document.getElementById('promoClose').addEventListener('click',()=>{ document.getElementById('promoBannerWrap').style.display='none'; sessionStorage.setItem('cd_promo_dismissed','1'); });
+    onSnapshot(doc(db,'site_settings','home'),snap=>{
+      const wrap=document.getElementById('promoBannerWrap');
+      if(!snap.exists()||sessionStorage.getItem('cd_promo_dismissed')==='1'){wrap.style.display='none';return;}
+      const d=snap.data()||{}, on=d.enabled===true||d.active===true;
+      if(!on||(!d.title&&!d.subtitle&&!d.image)){wrap.style.display='none';return;}
+      document.getElementById('promoTitle').textContent=d.title||'';
+      document.getElementById('promoSubtitle').textContent=d.subtitle||'';
+      document.getElementById('promoCta').href=d.link||'explore.html';
+      document.getElementById('promoCta').textContent=d.ctaText||'Explore Deals';
+      const b=document.getElementById('promoBadge'); b.textContent=d.badge||''; b.style.display=d.badge?'inline-block':'none';
+      const im=document.getElementById('promoImg'); if(d.image){im.src=d.image;im.style.display='block';} else im.style.display='none';
+      wrap.style.display='block';
+    },()=>document.getElementById('promoBannerWrap').style.display='none');
+
+    function getPrice(g){ const b=g.packages?.basic||{}; const usd=Number(b.usd??g.priceUSD??0), lkr=Number(b.lkr??g.priceLKR??(usd?usd*300:0)); return currentCurrency==='USD'?usd:lkr; }
+    function isPromoActive(g){ if(!g.isPromoted)return false; if(!g.promotedUntil)return true; return (g.promotedUntil?.toMillis?g.promotedUntil.toMillis():new Date(g.promotedUntil).getTime())>Date.now(); }
+    function rankScore(g){ return (isPromoActive(g)?10000+Number(g.boostPriority||0):0)+(Number(g.completedOrders||0)*10)+(Number(g.rating||5)*4)+(Number(g.reviewCount||0)*2); }
+
+    function renderGigs(){
+      const grid=document.getElementById('gigsGrid');
+      const filtered=allGigs.filter(g=>{
+        const catOk=selectedCat==='All'||(g.category||'').toLowerCase()===selectedCat.toLowerCase();
+        const hay=`${g.title||''} ${g.category||''} ${g.description||''} ${g.designerName||''}`.toLowerCase();
+        return catOk && (!searchTerm||hay.includes(searchTerm));
+      }).sort((a,b)=>{
+        if(sortMode==='orders') return Number(b.completedOrders||0)-Number(a.completedOrders||0);
+        if(sortMode==='rating') return Number(b.rating||0)-Number(a.rating||0);
+        if(sortMode==='price_low') return getPrice(a)-getPrice(b);
+        if(sortMode==='newest') return (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
+        return rankScore(b)-rankScore(a);
       });
-    });
-
-    // Live Search
-    document.getElementById('navSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      searchTerm = document.getElementById('navSearchInput').value.trim().toLowerCase();
-      renderGigs();
-    });
-    document.getElementById('navSearchInput').addEventListener('input', (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderGigs();
-    });
-
-    // Sort selector
-    document.getElementById('sortSelect').addEventListener('change', (e) => {
-      sortMode = e.target.value;
-      renderGigs();
-    });
-
-    // Favorite toggle (saved locally for instant UX; synced in client-dashboard.html)
-    window.toggleSave = function(gigId, ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (savedGigs.has(gigId)) {
-        savedGigs.delete(gigId);
-      } else {
-        savedGigs.add(gigId);
-      }
-      localStorage.setItem('cd_saved_gigs', JSON.stringify([...savedGigs]));
-      const btn = ev.currentTarget;
-      btn.classList.toggle('saved', savedGigs.has(gigId));
-      btn.textContent = savedGigs.has(gigId) ? '♥' : '♡';
-      btn.title = savedGigs.has(gigId) ? 'Remove from Saved Gigs' : 'Save Gig';
-    };
-
-    // Profile dropdown menu
-    const avatarBtn = document.getElementById('avatarBtn');
-    const profileDropdown = document.getElementById('profileDropdown');
-    avatarBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = profileDropdown.classList.toggle('open');
-      avatarBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-    document.addEventListener('click', () => {
-      profileDropdown.classList.remove('open');
-      avatarBtn.setAttribute('aria-expanded', 'false');
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await signOut(auth);
-      window.location.reload();
-    });
-
-    // Auth state listener
-    onAuthStateChanged(auth, async (user) => {
-      const loggedOutBtns = document.getElementById('loggedOutBtns');
-      const profileMenu = document.getElementById('profileMenu');
-
-      if (!user) {
-        loggedOutBtns.style.display = 'flex';
-        profileMenu.style.display = 'none';
-        return;
-      }
-
-      loggedOutBtns.style.display = 'none';
-      profileMenu.style.display = 'block';
-
-      const displayName = user.displayName || user.email?.split('@')[0] || 'User';
-      document.getElementById('avatarCircle').textContent = displayName.charAt(0);
-      document.getElementById('avatarName').textContent = displayName.split(' ')[0];
-      document.getElementById('dropName').textContent = displayName;
-      document.getElementById('dropEmail').textContent = user.email || '';
-
-      const dashLink = document.getElementById('dropDashboard');
-      try {
-        const uSnap = await getDoc(doc(db, 'users', user.uid));
-        const role = uSnap.exists() ? uSnap.data().role : 'client';
-        if (role === 'admin') {
-          dashLink.textContent = 'Admin Control Tower';
-          dashLink.href = 'admin.html';
-        } else if (role === 'designer') {
-          dashLink.textContent = 'Designer Hub';
-          dashLink.href = 'designer-dashboard.html';
-        } else {
-          dashLink.textContent = 'My Profile & Orders';
-          dashLink.href = 'client-dashboard.html';
-        }
-      } catch {
-        dashLink.textContent = 'My Profile & Orders';
-        dashLink.href = 'client-dashboard.html';
-      }
-    });
-
-    // Dismiss promo banner
-    document.getElementById('promoClose').addEventListener('click', () => {
-      document.getElementById('promoBannerWrap').style.display = 'none';
-      sessionStorage.setItem('cd_promo_dismissed', '1');
-    });
-
-    // Real-time Promotional Banner from site_settings/home
-    onSnapshot(doc(db, 'site_settings', 'home'), (snap) => {
-      const wrap = document.getElementById('promoBannerWrap');
-      if (!snap.exists() || sessionStorage.getItem('cd_promo_dismissed') === '1') {
-        wrap.style.display = 'none';
-        return;
-      }
-      const d = snap.data() || {};
-      const isEnabled = d.enabled === true || d.active === true || d.bannerEnabled === true;
-      const title = d.title || d.bannerTitle || '';
-      const subtitle = d.subtitle || d.bannerSubtitle || d.text || '';
-      const image = d.image || d.imageUrl || d.bannerImage || d.bannerUrl || '';
-      const link = d.link || d.ctaUrl || d.bannerLink || 'explore.html';
-      const ctaText = d.ctaText || d.buttonText || 'Explore Deals';
-      const badge = d.badge || d.promoCode || '';
-
-      if (!isEnabled || (!title && !subtitle && !image)) {
-        wrap.style.display = 'none';
-        return;
-      }
-      document.getElementById('promoTitle').textContent = title;
-      document.getElementById('promoSubtitle').textContent = subtitle;
-      document.getElementById('promoCta').href = link;
-      document.getElementById('promoCta').textContent = ctaText;
-
-      const badgeEl = document.getElementById('promoBadge');
-      badgeEl.textContent = badge;
-      badgeEl.style.display = badge ? 'inline-block' : 'none';
-
-      const imgEl = document.getElementById('promoImg');
-      if (image) { imgEl.src = image; imgEl.style.display = 'block'; }
-      else { imgEl.style.display = 'none'; }
-
-      wrap.style.display = 'block';
-    }, () => {
-      document.getElementById('promoBannerWrap').style.display = 'none';
-    });
-
-    // Helpers
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function getNumericPrice(gig, curr = currentCurrency) {
-      const basic = gig.packages?.basic || {};
-      const usd = Number(basic.usd ?? gig.priceUSD ?? 0);
-      const lkr = Number(basic.lkr ?? gig.priceLKR ?? (usd ? usd * 300 : 0));
-      return curr === 'USD' ? usd : lkr;
-    }
-
-    function formatPrice(gig) {
-      const val = getNumericPrice(gig, currentCurrency);
-      return currentCurrency === 'USD'
-        ? `$${val.toLocaleString()}`
-        : `Rs. ${val.toLocaleString()}`;
-    }
-
-    function isPromotedActive(gig) {
-      if (!gig.isPromoted) return false;
-      if (!gig.promotedUntil) return true; // Permanent/manual boost until turned off
-      const untilMs = gig.promotedUntil?.toMillis
-        ? gig.promotedUntil.toMillis()
-        : new Date(gig.promotedUntil).getTime();
-      return untilMs > Date.now();
-    }
-
-    function getRankScore(gig) {
-      const promotedBonus = isPromotedActive(gig) ? 10000 + Number(gig.boostPriority || 0) : 0;
-      const completed = Number(gig.completedOrders || 0);
-      const rating = Number(gig.rating || 5);
-      const reviews = Number(gig.reviewCount || 0);
-      return promotedBonus + (completed * 10) + (rating * 4) + (reviews * 2);
-    }
-
-    function renderGigs() {
-      const grid = document.getElementById('gigsGrid');
-      const countEl = document.getElementById('resultCount');
-
-      let filtered = allGigs.filter((g) => {
-        const matchesCat =
-          selectedCat === 'All' ||
-          (g.category || '').toLowerCase() === selectedCat.toLowerCase();
-        const hay = `${g.title || ''} ${g.category || ''} ${g.description || ''} ${g.designerName || ''}`.toLowerCase();
-        const matchesSearch = !searchTerm || hay.includes(searchTerm);
-        return matchesCat && matchesSearch;
-      });
-
-      filtered.sort((a, b) => {
-        if (sortMode === 'orders') {
-          return Number(b.completedOrders || 0) - Number(a.completedOrders || 0);
-        }
-        if (sortMode === 'rating') {
-          return Number(b.rating || 0) - Number(a.rating || 0);
-        }
-        if (sortMode === 'price_low') {
-          return getNumericPrice(a) - getNumericPrice(b);
-        }
-        if (sortMode === 'newest') {
-          return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
-        }
-        // Default: Smart Ranking (Promoted + Completed Orders + Rating + Reviews)
-        return getRankScore(b) - getRankScore(a);
-      });
-
-      countEl.textContent = `${filtered.length} gig${filtered.length === 1 ? '' : 's'} available`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <h3>No gigs match this filter yet</h3>
-            <p style="margin-bottom:14px;">Try a different category or search keyword — or publish the first gig as a verified designer.</p>
-            <a href="designer-apply.html" class="btn btn-primary">Become a Designer</a>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((g) => {
-        const cover = g.coverImage || g.cover || g.image || 'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
-        const promoted = isPromotedActive(g);
-        const completed = Number(g.completedOrders || 0);
-        const rating = Number(g.rating || 5).toFixed(1);
-        const reviews = Number(g.reviewCount || 0);
-        const saved = savedGigs.has(g.id);
-        const designer = g.designerName || 'Verified Designer';
-
-        return `
-          <article class="gig-card ${promoted ? 'promoted' : ''}">
-            <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-media">
-              <img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title || 'Design Service')}" class="gig-cover" loading="lazy" />
-              ${promoted ? '<span class="badge-promoted">★ Promoted</span>' : ''}
-              <button
-                type="button"
-                class="fav-btn ${saved ? 'saved' : ''}"
-                onclick="toggleSave('${escapeHtml(g.id)}', event)"
-                title="${saved ? 'Remove from Saved Gigs' : 'Save Gig'}"
-                aria-label="Save gig"
-              >${saved ? '♥' : '♡'}</button>
-            </a>
-            <div class="gig-body">
-              <div class="gig-top-meta">
-                <span class="gig-designer">${escapeHtml(designer)}</span>
-                <span class="gig-cat">${escapeHtml(g.category || 'Design')}</span>
-              </div>
-              <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title || 'Untitled Gig')}</a>
-              <div class="gig-stats">
-                <span class="gig-rating">★ ${rating}</span>
-                <span>(${reviews})</span>
-                <span class="dot-sep">•</span>
-                <span>${completed} order${completed === 1 ? '' : 's'}</span>
-              </div>
-              <div class="gig-footer">
-                <span class="gig-rank-chip">${completed >= 10 ? 'Top Rated' : completed >= 3 ? 'Trusted' : 'New Talent'}</span>
-                <div class="gig-price">
-                  Starting at
-                  <strong>${formatPrice(g)}</strong>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
+      document.getElementById('resultCount').textContent=`${filtered.length} gig${filtered.length===1?'':'s'} available`;
+      if(!filtered.length){ grid.innerHTML='<div class="empty-state"><h3>No gigs match this category yet</h3><p style="margin:6px 0 14px;">Try another category or publish the first gig.</p><a href="designer-apply.html" class="btn btn-primary">Become a Designer</a></div>'; return; }
+      grid.innerHTML=filtered.map(g=>{
+        const cover=g.coverImage||g.cover||g.image||'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
+        const promoted=isPromoActive(g), comp=Number(g.completedOrders||0), saved=savedGigs.has(g.id), p=getPrice(g);
+        return `<article class="gig-card ${promoted?'promoted':''}"><a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-media"><img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title)}" class="gig-cover" loading="lazy" />${promoted?'<span class="badge-promoted">★ Promoted</span>':''}<button type="button" class="fav-btn ${saved?'saved':''}" onclick="toggleSave('${escapeHtml(g.id)}',event)">${saved?'♥':'♡'}</button></a><div class="gig-body"><div class="gig-top-meta"><span class="gig-designer">${escapeHtml(g.designerName||'Verified Designer')}</span><span class="gig-cat">${escapeHtml(g.category||'Design')}</span></div><a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title||'Untitled Gig')}</a><div class="gig-stats"><span class="gig-rating">★ ${Number(g.rating||5).toFixed(1)}</span><span>(${Number(g.reviewCount||0)})</span><span>•</span><span>${comp} order${comp===1?'':'s'}</span></div><div class="gig-footer"><span class="gig-rank-chip">${comp>=10?'Top Rated':comp>=3?'Trusted':'New Talent'}</span><div class="gig-price">Starting at<strong>${currentCurrency==='USD'?'$'+p.toLocaleString():'Rs. '+p.toLocaleString()}</strong></div></div></div></article>`;
       }).join('');
     }
 
-    async function loadAllActiveGigs() {
-      try {
-        const q = query(collection(db, 'gigs'), where('status', '==', 'active'));
-        const snap = await getDocs(q);
-        allGigs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderGigs();
-      } catch (err) {
-        console.error('Error loading gigs:', err);
-        document.getElementById('resultCount').textContent = '0 gigs';
-        document.getElementById('gigsGrid').innerHTML = `
-          <div class="empty-state">
-            <h3>Unable to load gigs right now</h3>
-            <p>Check that your Firestore rules are published and try refreshing.</p>
-          </div>
-        `;
-      }
-    }
-
-    loadAllActiveGigs();
+    getDocs(query(collection(db,'gigs'),where('status','==','active'))).then(s=>{ allGigs=s.docs.map(d=>({id:d.id,...d.data()})); renderGigs(); }).catch(()=>{ document.getElementById('gigsGrid').innerHTML='<div class="empty-state">Unable to load gigs.</div>'; });
   </script>
 </body>
 </html>
