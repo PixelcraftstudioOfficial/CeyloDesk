@@ -16,7 +16,6 @@
       --border: #1F2937;
       --border-light: #334155;
       --accent: #00D084;
-      --accent-hover: #00b372;
       --text: #F8FAFC;
       --muted: #94A3B8;
       --gold: #F59E0B;
@@ -35,12 +34,22 @@
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font-family: inherit; }
 
-    /* Navbar */
+    .announce-bar {
+      display: none;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 85%, #000), var(--accent));
+      color: #061310;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+    }
+    .announce-bar.show { display: block; }
+
     .navbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 15, 25, 0.92);
+      background: rgba(11, 15, 25, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -54,7 +63,7 @@
       gap: 14px;
     }
     .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
-    .brand .c-green { color: var(--accent); }
+    .brand .c-accent { color: var(--accent); }
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
     .curr-toggle {
@@ -83,30 +92,23 @@
       gap: 7px;
       border-radius: 10px;
       padding: 10px 16px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.16s ease;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062118; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(0.92); }
     .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-light); }
     .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-wa { background: rgba(37, 211, 102, 0.14); color: #4ADE80; border-color: rgba(37, 211, 102, 0.4); }
+    .btn-wa:hover { background: rgba(37, 211, 102, 0.24); }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
 
-    /* Container */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 20px 70px;
-    }
-    .breadcrumb {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 70px; }
+    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .breadcrumb a:hover { color: var(--accent); }
 
     .state-box {
@@ -127,31 +129,25 @@
       gap: 28px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
 
-    /* Left Content */
-    .gig-title {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-    .designer-bar {
+    .gig-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; line-height: 1.25; }
+    .meta-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 18px;
-      font-size: 0.86rem;
     }
+    .designer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.86rem; }
+    .share-bar { display: flex; align-items: center; gap: 8px; }
+
     .avatar-dot {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(0, 208, 132, 0.18);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--accent);
       font-weight: 800;
       display: inline-flex;
@@ -162,8 +158,8 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent);
-      background: rgba(0, 208, 132, 0.14);
-      border: 1px solid rgba(0, 208, 132, 0.35);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       padding: 3px 9px;
       border-radius: 999px;
     }
@@ -179,13 +175,7 @@
       background: var(--surface);
       display: block;
     }
-    .gallery-thumbs {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .gallery-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
     .thumb-img {
       width: 84px;
       height: 56px;
@@ -194,13 +184,9 @@
       border: 2px solid var(--border);
       cursor: pointer;
       opacity: 0.72;
-      transition: all 0.15s ease;
       flex-shrink: 0;
     }
-    .thumb-img.active, .thumb-img:hover {
-      border-color: var(--accent);
-      opacity: 1;
-    }
+    .thumb-img.active, .thumb-img:hover { border-color: var(--accent); opacity: 1; }
 
     .card {
       background: var(--surface);
@@ -211,30 +197,16 @@
     }
     .card h2 { font-size: 1.08rem; margin-bottom: 10px; }
 
-    /* Compare Table */
     .compare-wrap { overflow-x: auto; margin-top: 8px; }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    .compare-table th, .compare-table td {
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    .compare-table th {
-      background: var(--surface-2);
-      font-weight: 700;
-      color: var(--text);
-    }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .compare-table th, .compare-table td { padding: 11px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .compare-table th { background: var(--surface-2); font-weight: 700; }
     .compare-table th.is-selected, .compare-table td.is-selected {
-      background: rgba(0, 208, 132, 0.08);
-      border-color: rgba(0, 208, 132, 0.45);
+      background: color-mix(in srgb, var(--accent) 9%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
-    /* Right Sticky Order Box */
+    /* Sticky Order Box */
     .order-box {
       position: sticky;
       top: 78px;
@@ -244,42 +216,44 @@
       padding: 18px;
       box-shadow: 0 20px 44px rgba(0,0,0,0.35);
     }
-
     .tier-heading {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
+    .promo-fee-pill {
+      font-size: 0.65rem;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .promo-fee-pill.show { display: inline-block; }
 
-    /* HIGH-VISIBILITY 3-TIER SELECTOR CARDS */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .tier-card {
       background: var(--bg);
       border: 1.5px solid var(--border-light);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 10px 7px;
       cursor: pointer;
       text-align: center;
       color: var(--text);
       transition: all 0.16s ease;
       position: relative;
     }
-    .tier-card:hover {
-      border-color: rgba(0, 208, 132, 0.65);
-      background: rgba(0, 208, 132, 0.06);
-    }
+    .tier-card:hover { border-color: var(--accent); }
     .tier-card.active {
       border-color: var(--accent);
-      background: rgba(0, 208, 132, 0.14);
-      box-shadow: 0 0 0 1px rgba(0, 208, 132, 0.4);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
     .tier-popular {
       position: absolute;
@@ -292,29 +266,12 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      letter-spacing: 0.04em;
       white-space: nowrap;
     }
-    .tier-name {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #CBD5E1;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    .tier-name { font-size: 0.74rem; font-weight: 700; color: #CBD5E1; text-transform: uppercase; }
     .tier-card.active .tier-name { color: var(--accent); }
-    .tier-price {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 3px;
-    }
-    .tier-days {
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .tier-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 800; margin-top: 3px; }
+    .tier-days { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 
     .selected-tier-head {
       display: flex;
@@ -326,23 +283,23 @@
     }
     .selected-tier-title { font-size: 1rem; font-weight: 800; }
     .selected-tier-price { font-size: 1.3rem; font-weight: 800; color: var(--accent); font-family: 'Plus Jakarta Sans', sans-serif; }
-    .pkg-meta {
-      display: flex;
-      gap: 14px;
-      font-size: 0.8rem;
-      color: #CBD5E1;
-      margin: 8px 0 14px;
+    .pkg-meta { display: flex; gap: 14px; font-size: 0.8rem; color: #CBD5E1; margin: 8px 0 14px; font-weight: 600; }
+
+    .pause-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
+      margin-bottom: 12px;
     }
+    .pause-banner.show { display: block; }
 
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #CBD5E1;
-      margin-bottom: 5px;
-    }
+    .field label { display: block; font-size: 0.76rem; font-weight: 600; color: #CBD5E1; margin-bottom: 5px; }
     .input, .textarea, .select {
       width: 100%;
       background: var(--bg);
@@ -354,8 +311,7 @@
       outline: none;
     }
     .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 78px; }
-
+    .textarea { resize: vertical; min-height: 76px; }
     .promo-row { display: flex; gap: 8px; }
     .promo-msg { font-size: 0.76rem; margin-top: 5px; }
     .promo-msg.ok { color: var(--accent); }
@@ -369,32 +325,12 @@
       margin: 14px 0;
       font-size: 0.84rem;
     }
-    .fee-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      color: var(--muted);
-    }
-    .fee-row.total {
-      border-top: 1px solid var(--border);
-      margin-top: 6px;
-      padding-top: 9px;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.98rem;
-    }
+    .fee-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+    .fee-row.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 9px; color: var(--text); font-weight: 800; font-size: 0.98rem; }
 
-    .review-item {
-      border-top: 1px solid var(--border);
-      padding: 12px 0;
-    }
+    .review-item { border-top: 1px solid var(--border); padding: 12px 0; }
     .review-item:first-child { border-top: none; padding-top: 0; }
-    .review-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      margin-bottom: 4px;
-    }
+    .review-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
 
     .toast {
       position: fixed;
@@ -404,10 +340,9 @@
       background: var(--surface-2);
       border: 1px solid var(--border-light);
       color: var(--text);
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 11px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.84rem;
       display: none;
     }
     .toast.show { display: block; }
@@ -417,9 +352,11 @@
 </head>
 <body>
 
+  <div class="announce-bar" id="announceBar"></div>
+
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand"><span class="c-green">ceylo</span>desk<span class="c-green">.</span></a>
+      <a href="index.html" class="brand"><span class="c-accent">ceylo</span>desk<span class="c-accent">.</span></a>
       <div class="nav-right">
         <div class="curr-toggle">
           <button type="button" class="curr-btn" data-curr="LKR">LKR</button>
@@ -434,7 +371,7 @@
   <main class="container">
     <div id="loadingState" class="state-box">
       <h2>Loading Service...</h2>
-      <p>Fetching packages and escrow pricing.</p>
+      <p>Fetching packages and live escrow fee rates.</p>
     </div>
 
     <div id="errorState" class="state-box" style="display:none;">
@@ -453,12 +390,19 @@
         <div>
           <h1 class="gig-title" id="gigTitle">Service Title</h1>
 
-          <div class="designer-bar">
-            <span class="avatar-dot" id="designerAvatar">D</span>
-            <strong id="designerName">@Designer</strong>
-            <span class="verified-pill">✓ NIC Verified</span>
-            <span class="rating-text" id="gigRating">★ New</span>
-            <span class="muted" id="gigOrders">• 0 completed orders</span>
+          <div class="meta-bar">
+            <div class="designer-bar">
+              <span class="avatar-dot" id="designerAvatar">D</span>
+              <strong id="designerName">@Designer</strong>
+              <span class="verified-pill">✓ NIC Verified</span>
+              <span class="rating-text" id="gigRating">★ New</span>
+              <span class="muted" id="gigOrders">• 0 completed orders</span>
+            </div>
+            <!-- 1-CLICK SHARE GIG -->
+            <div class="share-bar">
+              <button type="button" class="btn btn-ghost btn-sm" id="copyLinkBtn">🔗 Copy Link</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" id="waShareBtn">Share on WhatsApp</a>
+            </div>
           </div>
 
           <img id="mainGalleryImg" class="gallery-main" src="logo.png" alt="Gig cover" onerror="this.src='logo.png'" />
@@ -469,7 +413,6 @@
             <p class="muted" id="gigDesc" style="white-space:pre-wrap;font-size:0.92rem;line-height:1.65;"></p>
           </div>
 
-          <!-- Compare All 3 Packages Table -->
           <div class="card">
             <h2>Compare Packages</h2>
             <div class="compare-wrap">
@@ -483,36 +426,15 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><strong>Price</strong></td>
-                    <td id="cmpPrice-basic">-</td>
-                    <td id="cmpPrice-standard">-</td>
-                    <td id="cmpPrice-premium">-</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Includes</strong></td>
-                    <td id="cmpDesc-basic" class="muted">-</td>
-                    <td id="cmpDesc-standard" class="muted">-</td>
-                    <td id="cmpDesc-premium" class="muted">-</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Delivery</strong></td>
-                    <td id="cmpDays-basic">-</td>
-                    <td id="cmpDays-standard">-</td>
-                    <td id="cmpDays-premium">-</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Revisions</strong></td>
-                    <td id="cmpRev-basic">-</td>
-                    <td id="cmpRev-standard">-</td>
-                    <td id="cmpRev-premium">-</td>
-                  </tr>
+                  <tr><td><strong>Price</strong></td><td id="cmpPrice-basic">-</td><td id="cmpPrice-standard">-</td><td id="cmpPrice-premium">-</td></tr>
+                  <tr><td><strong>Includes</strong></td><td id="cmpDesc-basic" class="muted">-</td><td id="cmpDesc-standard" class="muted">-</td><td id="cmpDesc-premium" class="muted">-</td></tr>
+                  <tr><td><strong>Delivery</strong></td><td id="cmpDays-basic">-</td><td id="cmpDays-standard">-</td><td id="cmpDays-premium">-</td></tr>
+                  <tr><td><strong>Revisions</strong></td><td id="cmpRev-basic">-</td><td id="cmpRev-standard">-</td><td id="cmpRev-premium">-</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- Reviews -->
           <div class="card">
             <h2 id="reviewsTitle">Client Reviews</h2>
             <div id="reviewsList"><p class="muted">No reviews yet. Be the first to order!</p></div>
@@ -521,8 +443,11 @@
 
         <!-- RIGHT STICKY ORDER BOX -->
         <aside class="order-box">
-          <div class="tier-heading">Select a Package</div>
-          <div class="tier-grid" id="tierGrid">
+          <div class="tier-heading">
+            <span>Select a Package</span>
+            <span class="promo-fee-pill" id="promoFeePill">🔥 PROMO FEE</span>
+          </div>
+          <div class="tier-grid">
             <button type="button" class="tier-card active" data-tier="basic">
               <div class="tier-name">Basic</div>
               <div class="tier-price" id="tcPrice-basic">-</div>
@@ -551,6 +476,10 @@
             <span id="selTierRev">↻ 2 Revisions</span>
           </div>
 
+          <div class="pause-banner" id="pauseBanner">
+            ⚠ New orders are temporarily paused for scheduled maintenance. Please check back shortly.
+          </div>
+
           <div class="field">
             <label for="orderBrief">Project Brief / Requirements *</label>
             <textarea class="textarea" id="orderBrief" placeholder="Describe your idea, brand name, colors, text, or style..."></textarea>
@@ -576,7 +505,7 @@
 
           <div class="fee-box">
             <div class="fee-row"><span>Package Price</span><span id="feeBase">-</span></div>
-            <div class="fee-row"><span>Escrow Protection Fee (6%)</span><span id="feeClient">-</span></div>
+            <div class="fee-row"><span id="feeClientLabel">Escrow Protection Fee (6%)</span><span id="feeClient">-</span></div>
             <div class="fee-row" id="feeDiscountRow" style="display:none;color:var(--accent);"><span>Promo Discount</span><span id="feeDiscount">-</span></div>
             <div class="fee-row total"><span>Total You Pay</span><span id="feeTotal">-</span></div>
           </div>
@@ -594,9 +523,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
@@ -608,10 +535,7 @@
       measurementId: "G-3KVGMPNH0W"
     };
 
-    const CLIENT_FEE_RATE = 0.06;
-    const DESIGNER_FEE_RATE = 0.15;
     const USD_TO_LKR = 300;
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -625,109 +549,96 @@
     let selectedTier = "basic";
     let appliedPromo = null;
     let tiers = { basic: null, standard: null, premium: null };
+    let pauseNewOrders = false;
+
+    // Dynamic fee settings synced from site_settings/fees
+    let feeSettings = {
+      clientFeeRate: 0.06,
+      designerFeeRate: 0.15,
+      clientFeePct: 6,
+      designerFeePct: 15,
+      clearanceHours: 24
+    };
 
     function showToast(msg, type = "ok") {
-      const t = $("toast");
-      t.textContent = msg;
-      t.className = `toast show ${type}`;
-      setTimeout(() => { t.className = "toast"; }, 3500);
+      const t = $("toast"); t.textContent = msg; t.className = `toast show ${type}`;
+      setTimeout(() => { t.className = "toast"; }, 3200);
     }
-
     function esc(s) {
       return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
     }
-
     function num(...vals) {
-      for (const v of vals) {
-        const n = Number(v);
-        if (Number.isFinite(n) && n > 0) return n;
-      }
+      for (const v of vals) { const n = Number(v); if (Number.isFinite(n) && n > 0) return n; }
       return 0;
     }
 
-    // Smart multi-format extractor so Rs. 0 never happens regardless of field naming
     function extractTier(g, key) {
       const pkg = (g.packages && g.packages[key]) || (g.pricing && g.pricing[key]) || g[key] || {};
-      const cap = key.charAt(0).toUpperCase() + key.slice(1); // Basic / Standard / Premium
+      const cap = key.charAt(0).toUpperCase() + key.slice(1);
       const sfx = key === "basic" ? "b" : key === "standard" ? "s" : "p";
 
       let lkr = num(
-        pkg.priceLkr, pkg.priceLKR, pkg.lkr, pkg.lkrPrice, pkg.amountLkr,
+        pkg.priceLkr, pkg.priceLKR, pkg.lkr, pkg.lkrPrice,
         g[`${key}PriceLkr`], g[`${key}PriceLKR`], g[`${key}Lkr`],
         g[`price${cap}Lkr`], g[`price${cap}LKR`], g[`${sfx}PriceLkr`], g[`${sfx}Lkr`],
         (key === "basic" ? num(g.startingPriceLkr, g.priceLkr, g.priceLKR, g.lkrPrice) : 0)
       );
-
       let usd = num(
-        pkg.priceUsd, pkg.priceUSD, pkg.usd, pkg.usdPrice, pkg.amountUsd,
+        pkg.priceUsd, pkg.priceUSD, pkg.usd, pkg.usdPrice,
         g[`${key}PriceUsd`], g[`${key}PriceUSD`], g[`${key}Usd`],
         g[`price${cap}Usd`], g[`price${cap}USD`], g[`${sfx}PriceUsd`], g[`${sfx}Usd`],
         (key === "basic" ? num(g.startingPriceUsd, g.priceUsd, g.priceUSD, g.usdPrice) : 0)
       );
 
-      // Generic single `price` fallback if neither currency field had a distinct name
       if (lkr === 0 && usd === 0) {
         const raw = num(pkg.price, key === "basic" ? g.price : 0);
-        if (raw > 0) {
-          if (raw >= 200) lkr = raw;
-          else usd = raw;
-        }
+        if (raw >= 200) lkr = raw; else if (raw > 0) usd = raw;
       }
-
-      // Cross-convert fallback when only one currency is stored
       if (lkr === 0 && usd > 0) lkr = Math.round(usd * USD_TO_LKR);
       if (usd === 0 && lkr > 0) usd = Math.max(5, Math.round(lkr / USD_TO_LKR));
 
       const days = num(pkg.days, pkg.deliveryDays, g[`${key}Days`], g[`${sfx}Days`], key === "basic" ? 3 : key === "standard" ? 5 : 7);
-      const revRaw = pkg.revisions ?? g[`${key}Revisions`] ?? g[`${sfx}Rev`] ?? (key === "basic" ? 2 : key === "standard" ? 4 : "Unlimited");
+      const rev = pkg.revisions ?? g[`${key}Revisions`] ?? g[`${sfx}Rev`] ?? (key === "basic" ? 2 : key === "standard" ? 4 : "Unlimited");
       const name = pkg.title || pkg.name || `${cap} Package`;
       const desc = pkg.description || pkg.desc || pkg.includes || "Professional delivery via CeyloDesk Escrow Order Room.";
-
-      return { key, name, desc, lkr, usd, days, revisions: revRaw };
+      return { key, name, desc, lkr, usd, days, revisions: rev };
     }
 
     function fmt(amount, cur = currency) {
       const v = Number(amount || 0);
-      if (cur === "USD") {
-        return `$${v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
-      }
-      return `Rs. ${Math.round(v).toLocaleString("en-US")}`;
+      return cur === "USD"
+        ? `$${v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
+        : `Rs. ${Math.round(v).toLocaleString("en-US")}`;
     }
 
-    function getTierPrice(t) {
-      return currency === "USD" ? Number(t.usd || 0) : Number(t.lkr || 0);
-    }
+    function getTierPrice(t) { return currency === "USD" ? Number(t.usd || 0) : Number(t.lkr || 0); }
 
     function calcTotals() {
       const t = tiers[selectedTier] || tiers.basic;
       const base = getTierPrice(t);
       const clientFee = currency === "USD"
-        ? Math.round(base * CLIENT_FEE_RATE * 100) / 100
-        : Math.round(base * CLIENT_FEE_RATE);
+        ? Math.round(base * feeSettings.clientFeeRate * 100) / 100
+        : Math.round(base * feeSettings.clientFeeRate);
 
       let discount = 0;
       if (appliedPromo) {
-        if (appliedPromo.type === "percent") {
-          discount = (base + clientFee) * (Number(appliedPromo.value || 0) / 100);
-        } else if (appliedPromo.type === "fixed_lkr" && currency === "LKR") {
-          discount = Number(appliedPromo.value || 0);
-        } else if (appliedPromo.type === "fixed_usd" && currency === "USD") {
-          discount = Number(appliedPromo.value || 0);
-        }
+        if (appliedPromo.type === "percent") discount = (base + clientFee) * (Number(appliedPromo.value || 0) / 100);
+        else if (appliedPromo.type === "fixed_lkr" && currency === "LKR") discount = Number(appliedPromo.value || 0);
+        else if (appliedPromo.type === "fixed_usd" && currency === "USD") discount = Number(appliedPromo.value || 0);
         discount = Math.min(discount, base + clientFee);
         discount = currency === "USD" ? Math.round(discount * 100) / 100 : Math.round(discount);
       }
 
       const total = Math.max(0, base + clientFee - discount);
       const designerFee = currency === "USD"
-        ? Math.round(base * DESIGNER_FEE_RATE * 100) / 100
-        : Math.round(base * DESIGNER_FEE_RATE);
+        ? Math.round(base * feeSettings.designerFeeRate * 100) / 100
+        : Math.round(base * feeSettings.designerFeeRate);
       const designerNet = Math.max(0, base - designerFee);
-
       return { base, clientFee, discount, total, designerFee, designerNet };
     }
 
     function renderPricingUI() {
+      if (!tiers.basic) return;
       ["basic", "standard", "premium"].forEach((k) => {
         const t = tiers[k];
         const p = getTierPrice(t);
@@ -740,16 +651,10 @@
         $(`cmpRev-${k}`).textContent = String(t.revisions);
 
         const isSel = k === selectedTier;
-        $(`cmpHead-${k}`).classList.toggle("is-selected", isSel);
-        $(`cmpPrice-${k}`).classList.toggle("is-selected", isSel);
-        $(`cmpDesc-${k}`).classList.toggle("is-selected", isSel);
-        $(`cmpDays-${k}`).classList.toggle("is-selected", isSel);
-        $(`cmpRev-${k}`).classList.toggle("is-selected", isSel);
+        ["cmpHead-","cmpPrice-","cmpDesc-","cmpDays-","cmpRev-"].forEach(p => $(`${p}${k}`).classList.toggle("is-selected", isSel));
       });
 
-      document.querySelectorAll(".tier-card").forEach((c) => {
-        c.classList.toggle("active", c.dataset.tier === selectedTier);
-      });
+      document.querySelectorAll(".tier-card").forEach(c => c.classList.toggle("active", c.dataset.tier === selectedTier));
 
       const curTier = tiers[selectedTier];
       const tot = calcTotals();
@@ -759,216 +664,187 @@
       $("selTierDays").textContent = `🕒 ${curTier.days} Day${curTier.days > 1 ? "s" : ""} Delivery`;
       $("selTierRev").textContent = `↻ ${curTier.revisions} Revision${String(curTier.revisions) === "1" ? "" : "s"}`;
 
+      $("feeClientLabel").textContent = `Escrow Protection Fee (${feeSettings.clientFeePct}%)`;
+      $("promoFeePill").classList.toggle("show", feeSettings.clientFeePct < 6);
+      $("promoFeePill").textContent = feeSettings.clientFeePct === 0 ? "🔥 0% PROMO FEE" : `🔥 ${feeSettings.clientFeePct}% PROMO FEE`;
+
       $("feeBase").textContent = fmt(tot.base);
       $("feeClient").textContent = fmt(tot.clientFee);
-      if (tot.discount > 0) {
-        $("feeDiscountRow").style.display = "flex";
-        $("feeDiscount").textContent = `-${fmt(tot.discount)}`;
-      } else {
-        $("feeDiscountRow").style.display = "none";
-      }
+      if (tot.discount > 0) { $("feeDiscountRow").style.display = "flex"; $("feeDiscount").textContent = `-${fmt(tot.discount)}`; }
+      else { $("feeDiscountRow").style.display = "none"; }
       $("feeTotal").textContent = fmt(tot.total);
     }
 
-    function updateCurrencyButtons() {
-      document.querySelectorAll(".curr-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.curr === currency);
-      });
-      if (currency === "USD" && $("payMethod").value === "BOC_LKR") {
-        $("payMethod").value = "WISE_USD";
-      } else if (currency === "LKR" && $("payMethod").value !== "BOC_LKR") {
-        $("payMethod").value = "BOC_LKR";
-      }
+    function applyPauseState() {
+      $("pauseBanner").classList.toggle("show", pauseNewOrders);
+      $("placeOrderBtn").disabled = pauseNewOrders;
+      $("placeOrderBtn").textContent = pauseNewOrders
+        ? "New Orders Temporarily Paused"
+        : "Continue & Place Escrow Order";
     }
 
-    document.querySelectorAll(".curr-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currency = btn.dataset.curr;
-        localStorage.setItem("cd_currency", currency);
-        updateCurrencyButtons();
-        if (gig) renderPricingUI();
-      });
-    });
+    function updateCurrButtons() {
+      document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b.dataset.curr === currency));
+      if (currency === "USD" && $("payMethod").value === "BOC_LKR") $("payMethod").value = "WISE_USD";
+      else if (currency === "LKR" && $("payMethod").value !== "BOC_LKR") $("payMethod").value = "BOC_LKR";
+    }
 
+    document.querySelectorAll(".curr-btn").forEach(b => b.addEventListener("click", () => {
+      currency = b.dataset.curr; localStorage.setItem("cd_currency", currency);
+      updateCurrButtons(); renderPricingUI();
+    }));
     $("payMethod").addEventListener("change", (e) => {
-      const m = e.target.value;
-      currency = m === "BOC_LKR" ? "LKR" : "USD";
+      currency = e.target.value === "BOC_LKR" ? "LKR" : "USD";
       localStorage.setItem("cd_currency", currency);
-      updateCurrencyButtons();
-      if (gig) renderPricingUI();
+      updateCurrButtons(); renderPricingUI();
     });
+    document.querySelectorAll(".tier-card").forEach(c => c.addEventListener("click", () => {
+      selectedTier = c.dataset.tier; renderPricingUI();
+    }));
 
-    document.querySelectorAll(".tier-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        selectedTier = card.dataset.tier;
-        renderPricingUI();
-      });
+    // 1-Click Share Gig
+    $("copyLinkBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast("Gig link copied! Share it anywhere.");
     });
 
     $("applyPromoBtn").addEventListener("click", async () => {
       const code = $("promoInput").value.trim().toUpperCase();
       const msg = $("promoMsg");
       if (!code) return;
-      if (!currentUser) {
-        msg.className = "promo-msg err";
-        msg.textContent = "Please sign in first to apply a promo code.";
-        return;
-      }
+      if (!currentUser) { msg.className = "promo-msg err"; msg.textContent = "Sign in first to apply a promo code."; return; }
       try {
         const snap = await getDoc(doc(db, "promo_codes", code));
         if (!snap.exists() || snap.data()?.active === false) {
-          appliedPromo = null;
-          msg.className = "promo-msg err";
-          msg.textContent = "Invalid or expired promo code.";
+          appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = "Invalid or expired promo code.";
         } else {
-          appliedPromo = snap.data();
-          msg.className = "promo-msg ok";
-          msg.textContent = `✓ Applied ${code}!`;
+          appliedPromo = snap.data(); msg.className = "promo-msg ok"; msg.textContent = `✓ Applied ${code}!`;
         }
         renderPricingUI();
-      } catch (err) {
-        msg.className = "promo-msg err";
-        msg.textContent = "Could not verify promo code.";
-      }
+      } catch (e) { msg.className = "promo-msg err"; msg.textContent = "Could not verify promo code."; }
     });
 
     $("placeOrderBtn").addEventListener("click", async () => {
-      if (!currentUser) {
-        window.location.href = `auth.html?next=${encodeURIComponent(window.location.href)}`;
-        return;
-      }
-      if (gig.designerId === currentUser.uid) {
-        showToast("You cannot place an order on your own gig.", "err");
-        return;
-      }
+      if (pauseNewOrders) { showToast("New orders are temporarily paused.", "err"); return; }
+      if (!currentUser) { window.location.href = `auth.html?next=${encodeURIComponent(window.location.href)}`; return; }
+      if (gig.designerId === currentUser.uid) { showToast("You cannot order your own gig.", "err"); return; }
       const brief = $("orderBrief").value.trim();
-      if (!brief) {
-        showToast("Please describe your project requirements first.", "err");
-        $("orderBrief").focus();
-        return;
-      }
+      if (!brief) { showToast("Please describe your project requirements.", "err"); $("orderBrief").focus(); return; }
 
       const btn = $("placeOrderBtn");
-      btn.disabled = true;
-      btn.textContent = "Creating Escrow Order...";
-
+      btn.disabled = true; btn.textContent = "Creating Escrow Order...";
       try {
         const t = tiers[selectedTier];
         const tot = calcTotals();
         const orderId = `CD-${Math.floor(100000 + Math.random() * 900000)}`;
-
         await setDoc(doc(db, "orders", orderId), {
-          orderId,
-          gigId,
-          gigTitle: gig.title || "Design Order",
-          category: gig.category || "",
-          designerId: gig.designerId || "",
-          designerName: gig.designerName || "Designer",
+          orderId, gigId, gigTitle: gig.title || "Design Order", category: gig.category || "",
+          designerId: gig.designerId || "", designerName: gig.designerName || "Designer",
           clientId: currentUser.uid,
           clientName: currentUserData?.name || currentUser.displayName || currentUser.email,
           clientEmail: currentUser.email || "",
-          packageName: t.name,
-          tier: selectedTier,
-          deliveryDays: t.days,
-          revisions: t.revisions,
-          requirements: brief,
-          currency,
-          paymentMethod: $("payMethod").value,
+          packageName: t.name, tier: selectedTier, deliveryDays: t.days, revisions: t.revisions,
+          requirements: brief, currency, paymentMethod: $("payMethod").value,
           basePrice: tot.base,
           clientFee: tot.clientFee,
+          clientFeeRate: feeSettings.clientFeeRate,
           designerFee: tot.designerFee,
+          designerFeeRate: feeSettings.designerFeeRate,
+          clearanceHours: feeSettings.clearanceHours,
           discountAmount: tot.discount,
           promoCode: appliedPromo ? (appliedPromo.code || $("promoInput").value.trim().toUpperCase()) : "",
-          totalAmount: tot.total,
-          designerNet: tot.designerNet,
-          status: "pending_payment",
-          createdAt: serverTimestamp()
+          totalAmount: tot.total, designerNet: tot.designerNet,
+          status: "pending_payment", createdAt: serverTimestamp()
         });
-
         window.location.href = `order-room.html?id=${encodeURIComponent(orderId)}`;
       } catch (err) {
         showToast("Failed to place order: " + err.message, "err");
-        btn.disabled = false;
-        btn.textContent = "Continue & Place Escrow Order";
+        applyPauseState();
       }
     });
 
     async function loadReviews() {
       try {
-        const q = query(collection(db, "reviews"), where("gigId", "==", gigId));
-        const snap = await getDocs(q);
+        const snap = await getDocs(query(collection(db, "reviews"), where("gigId", "==", gigId)));
         if (snap.empty) return;
         $("reviewsTitle").textContent = `Client Reviews (${snap.size})`;
-        $("reviewsList").innerHTML = snap.docs.map((d) => {
+        $("reviewsList").innerHTML = snap.docs.map(d => {
           const r = d.data();
-          return `
-            <div class="review-item">
-              <div class="review-head">
-                <strong>${esc(r.clientName || "Client")}</strong>
-                <span style="color:var(--gold);">${"★".repeat(Number(r.rating || 5))}${"☆".repeat(5 - Number(r.rating || 5))}</span>
-              </div>
-              <p class="muted" style="font-size:0.86rem;">${esc(r.comment || "")}</p>
-            </div>
-          `;
+          return `<div class="review-item"><div class="review-head"><strong>${esc(r.clientName || "Client")}</strong><span style="color:var(--gold);">${"★".repeat(Number(r.rating||5))}${"☆".repeat(5-Number(r.rating||5))}</span></div><p class="muted" style="font-size:0.86rem;">${esc(r.comment || "")}</p></div>`;
         }).join("");
       } catch (e) {}
     }
 
-    async function initGig() {
-      updateCurrencyButtons();
-      if (!gigId) {
-        $("loadingState").style.display = "none";
-        $("errorState").style.display = "block";
-        return;
+    // Live site_settings/fees & site_settings/theme
+    onSnapshot(doc(db, "site_settings", "fees"), (s) => {
+      if (s.exists()) {
+        const d = s.data();
+        const cPct = d.clientFeePct ?? Math.round((d.clientFeeRate ?? 0.06) * 1000) / 10;
+        const dPct = d.designerFeePct ?? Math.round((d.designerFeeRate ?? 0.15) * 1000) / 10;
+        feeSettings = {
+          clientFeeRate: Number(d.clientFeeRate ?? cPct / 100),
+          designerFeeRate: Number(d.designerFeeRate ?? dPct / 100),
+          clientFeePct: Number(cPct),
+          designerFeePct: Number(dPct),
+          clearanceHours: Number(d.clearanceHours ?? 24)
+        };
+        renderPricingUI();
       }
+    });
+    onSnapshot(doc(db, "site_settings", "theme"), (s) => {
+      if (!s.exists()) return;
+      const d = s.data();
+      if (d.accentColor) document.documentElement.style.setProperty("--accent", d.accentColor);
+      const bar = $("announceBar");
+      if (d.announcementBar && String(d.announcementBar).trim()) { bar.textContent = d.announcementBar; bar.classList.add("show"); }
+      else { bar.classList.remove("show"); }
+      pauseNewOrders = Boolean(d.pauseNewOrders);
+      applyPauseState();
+    });
+
+    async function initGig() {
+      updateCurrButtons();
+      if (!gigId) { $("loadingState").style.display = "none"; $("errorState").style.display = "block"; return; }
       try {
         const snap = await getDoc(doc(db, "gigs", gigId));
-        if (!snap.exists()) {
-          $("loadingState").style.display = "none";
-          $("errorState").style.display = "block";
-          return;
-        }
+        if (!snap.exists()) { $("loadingState").style.display = "none"; $("errorState").style.display = "block"; return; }
         gig = { id: snap.id, ...snap.data() };
         document.title = `${gig.title || "Service"} — ceylodesk.`;
-
         $("bcCategory").textContent = gig.category || "Design";
         $("gigTitle").textContent = gig.title || "Design Service";
         $("designerName").textContent = `@${gig.designerName || "Designer"}`;
         $("designerAvatar").textContent = (gig.designerName || "D").charAt(0).toUpperCase();
-
-        const rating = Number(gig.rating || 0);
-        const rCount = Number(gig.reviewCount || 0);
-        $("gigRating").textContent = rating > 0 ? `★ ${rating.toFixed(1)} (${rCount})` : "★ New";
+        const r = Number(gig.rating || 0), rc = Number(gig.reviewCount || 0);
+        $("gigRating").textContent = r > 0 ? `★ ${r.toFixed(1)} (${rc})` : "★ New";
         $("gigOrders").textContent = `• ${Number(gig.completedOrders || 0)} completed orders`;
         $("gigDesc").textContent = gig.description || "Professional creative service protected by CeyloDesk Escrow.";
 
-        // Gallery
+        const shareText = `Check out "${gig.title || "this service"}" on ceylodesk. (Escrow-protected Sri Lankan Design Marketplace): ${window.location.href}`;
+        $("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
         const imgs = [];
         if (gig.coverUrl) imgs.push(gig.coverUrl);
         if (gig.imageUrl && !imgs.includes(gig.imageUrl)) imgs.push(gig.imageUrl);
         if (Array.isArray(gig.gallery)) gig.gallery.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
         if (!imgs.length) imgs.push("logo.png");
         $("mainGalleryImg").src = imgs[0];
-        $("galleryThumbs").innerHTML = imgs.map((u, i) => `
-          <img src="${esc(u)}" class="thumb-img ${i === 0 ? "active" : ""}" data-src="${esc(u)}" onerror="this.src='logo.png'" />
-        `).join("");
+        $("galleryThumbs").innerHTML = imgs.map((u,i) => `<img src="${esc(u)}" class="thumb-img ${i===0?"active":""}" data-src="${esc(u)}" onerror="this.src='logo.png'" />`).join("");
         document.querySelectorAll(".thumb-img").forEach(img => img.addEventListener("click", () => {
           $("mainGalleryImg").src = img.dataset.src;
           document.querySelectorAll(".thumb-img").forEach(x => x.classList.remove("active"));
           img.classList.add("active");
         }));
 
-        // Build all 3 tiers safely
         tiers.basic = extractTier(gig, "basic");
         tiers.standard = extractTier(gig, "standard");
         tiers.premium = extractTier(gig, "premium");
-
         renderPricingUI();
+        applyPauseState();
         loadReviews();
 
         $("loadingState").style.display = "none";
         $("gigContent").style.display = "block";
-      } catch (err) {
+      } catch (e) {
         $("loadingState").style.display = "none";
         $("errorState").style.display = "block";
       }
