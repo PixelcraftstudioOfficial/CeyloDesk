@@ -36,11 +36,11 @@
     .hero-left { display:flex; align-items:center; gap:18px; flex:1; min-width:0; }
     .avatar-lg { width:72px; height:72px; border-radius:50%; background:var(--accent); color:#062117; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
     .avatar-lg img { width:100%; height:100%; object-fit:cover; }
-    .hero-left h1 { font-size:1.45rem; font-weight:800; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .hero-left h1 { font-size:1.45rem; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .hero-meta { font-size:.85rem; color:var(--muted); margin-top:4px; display:flex; gap:14px; flex-wrap:wrap; }
     .badge { display:inline-block; font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; white-space:nowrap; }
     .b-emerald { background:var(--accent-soft); color:var(--accent); border:1px solid var(--border-strong); }
-    .b-gold { background:var(--gold-soft); color:var(--gold); }
+    .b-gold { background:var(--gold-soft); color:var(--gold); border:1px solid rgba(245,158,11,.35); }
     .b-danger { background:var(--danger-soft); color:var(--danger); }
     .kyc-banner { display:none; margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--gold-soft); border:1px solid rgba(245,158,11,.35); color:#FEF3C7; font-size:.88rem; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
     .kyc-banner.show { display:flex; }
@@ -114,21 +114,29 @@
       <div class="hero-left">
         <div id="dAvatar" class="avatar-lg">D</div>
         <div>
-          <h1><span id="dName">Loading...</span><span id="kycBadge" class="badge b-gold">Checking KYC...</span></h1>
-          <div class="hero-meta"><span id="dEmail">...</span><span>15% Platform Commission</span><span>⚡ 24h Fast Payout</span></div>
+          <h1>
+            <span id="dName">Loading...</span>
+            <span id="kycBadge" class="badge b-gold">Checking KYC...</span>
+            <span id="levelBadge" class="badge b-gold" style="display:none;">★ Level</span>
+          </h1>
+          <div class="hero-meta">
+            <span id="dEmail">...</span>
+            <span id="feeMetaText">15% Platform Commission</span>
+            <span>⚡ 24h Fast Payout</span>
+          </div>
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="designer-apply.html" class="btn btn-outline">KYC Profile</a><button type="button" id="heroCreateGigBtn" class="btn btn-primary">+ Create New Gig</button></div>
     </section>
 
-    <div id="kycBanner" class="kyc-banner"><div id="kycBannerText">Complete private Designer KYC (NIC + Bank Details) to unlock payouts.</div><a href="designer-apply.html" class="btn btn-primary btn-sm">Complete KYC →</a></div>
+    <div id="kycBanner" class="kyc-banner"><div id="kycBannerText">Complete &amp; get approved on private Designer KYC (NIC + Bank Details) to post gigs and unlock payouts.</div><a href="designer-apply.html" class="btn btn-primary btn-sm">Complete KYC →</a></div>
 
     <section class="kpi-grid">
       <div class="kpi-card"><div class="kpi-label">Active Orders</div><div id="kpiActive" class="kpi-val gold">0</div><div class="kpi-sub">In progress / delivered</div></div>
-      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val">0</div><div class="kpi-sub">Boosts gig ranking</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val">0</div><div id="kpiIntroSub" class="kpi-sub">Boosts gig ranking</div></div>
       <div class="kpi-card"><div class="kpi-label">Available Balance</div><div id="kpiAvailable" class="kpi-val emerald" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">Ready for payout</div></div>
       <div class="kpi-card"><div class="kpi-label">In 24h Clearance</div><div id="kpiClearing" class="kpi-val gold" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">24h post-approval</div></div>
-      <div class="kpi-card"><div class="kpi-label">Total Net Earned</div><div id="kpiTotalEarned" class="kpi-val" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">After 15% commission</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Net Earned</div><div id="kpiTotalEarned" class="kpi-val" style="font-size:1.15rem;">Rs. 0</div><div class="kpi-sub">After commission</div></div>
     </section>
 
     <div class="tabs">
@@ -149,7 +157,7 @@
     <section id="tab-earnings" class="tab-panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-          <div><h2>Monthly Net Earnings</h2><p style="font-size:.84rem;color:var(--muted);">Completed order earnings after 15% commission.</p></div>
+          <div><h2>Monthly Net Earnings</h2><p style="font-size:.84rem;color:var(--muted);">Completed order net earnings after commission.</p></div>
           <div style="display:flex;gap:8px;"><select id="chartCurrency" style="width:auto;padding:7px 12px;"><option value="LKR">LKR</option><option value="USD">USD</option></select><button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print Statement</button></div>
         </div>
         <div style="height:290px;position:relative;"><canvas id="earningsChart"></canvas></div>
@@ -220,18 +228,17 @@
     const R2_UPLOAD_URL = "https://ceylodesk-upload.lakmalvivo.workers.dev";
     const firebaseConfig = { apiKey:"AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain:"ceylodesk.firebaseapp.com", projectId:"ceylodesk", storageBucket:"ceylodesk.firebasestorage.app", messagingSenderId:"668943767347", appId:"1:668943767347:web:63f7f953d9479e5f8d5046", measurementId:"G-3KVGMPNH0W" };
     const DEFAULT_CATS=['Logo & Branding','Social Media','UI/UX Design','Video Editing','Print & Flyers','Thumbnails','Web Design','Typing & Data Entry','Business Cards'];
-    const DESIGNER_FEE_RATE=0.15, MIN_PAYOUT_LKR=1000;
+    const MIN_PAYOUT_LKR=1000;
     const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 
-    let currentUser=null, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], gigsCache=[], earningsChart=null, isUploading=false;
+    let currentUser=null, userProfile={}, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], gigsCache=[], earningsChart=null, isUploading=false;
+    let feeConfig={ designerFeeRate:0.15, introOrderLimit:10, introDesignerFeeRate:0.10 };
     function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
     function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function isKycApproved(){ return kycStatus==='approved' || Boolean(userProfile.kycVerified); }
 
-    // Upload helper to Cloudflare R2
     async function uploadToR2(file, folder='gigs'){
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('folder', folder);
+      const fd = new FormData(); fd.append('file', file); fd.append('folder', folder);
       const res = await fetch(R2_UPLOAD_URL, { method:'POST', body:fd });
       const data = await res.json();
       if(!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
@@ -239,26 +246,15 @@
     }
 
     document.getElementById('gCoverFile').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if(!file) return;
-      const status = document.getElementById('uploadStatus');
-      const btn = document.getElementById('publishGigBtn');
-      const prev = document.getElementById('gCoverPreview');
-      isUploading = true; btn.disabled = true;
-      status.style.color = 'var(--gold)';
-      status.textContent = 'Uploading image to Cloudflare R2...';
+      const file = e.target.files?.[0]; if(!file) return;
+      const status = document.getElementById('uploadStatus'), btn = document.getElementById('publishGigBtn'), prev = document.getElementById('gCoverPreview');
+      isUploading = true; btn.disabled = true; status.style.color = 'var(--gold)'; status.textContent = 'Uploading image to Cloudflare R2...';
       try {
         const url = await uploadToR2(file, 'gigs');
-        document.getElementById('gCover').value = url;
-        prev.src = url; prev.style.display = 'block';
-        status.style.color = 'var(--accent)';
-        status.textContent = '✓ Uploaded to R2 successfully!';
-      } catch(err) {
-        status.style.color = 'var(--danger)';
-        status.textContent = 'Upload failed: ' + err.message;
-      } finally {
-        isUploading = false; btn.disabled = false;
-      }
+        document.getElementById('gCover').value = url; prev.src = url; prev.style.display = 'block';
+        status.style.color = 'var(--accent)'; status.textContent = '✓ Uploaded to R2 successfully!';
+      } catch(err) { status.style.color = 'var(--danger)'; status.textContent = 'Upload failed: ' + err.message; }
+      finally { isUploading = false; btn.disabled = false; }
     });
 
     document.getElementById('gCover').addEventListener('input', (e) => {
@@ -267,13 +263,22 @@
       else prev.style.display = 'none';
     });
 
-    // Dynamic categories dropdown
     onSnapshot(doc(db,'site_settings','categories'),snap=>{
       const list=snap.exists()&&Array.isArray(snap.data().list)&&snap.data().list.length?snap.data().list:DEFAULT_CATS;
       const sel=document.getElementById('gCategory'); const currVal=sel.value;
       sel.innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       if(currVal && list.includes(currVal)) sel.value=currVal;
     },()=>{ document.getElementById('gCategory').innerHTML=DEFAULT_CATS.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); });
+
+    onSnapshot(doc(db,'site_settings','fees'),snap=>{
+      if(!snap.exists()) return; const d=snap.data();
+      feeConfig={
+        designerFeeRate:Number(d.designerFeeRate ?? (Number(d.designerFeePct??15)/100)),
+        introOrderLimit:Number(d.introOrderLimit ?? 10),
+        introDesignerFeeRate:Number(d.introDesignerFeeRate ?? 0.10)
+      };
+      recalc();
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
       document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -286,6 +291,7 @@
 
     const gigModal=document.getElementById('gigModal');
     function openCreateModal(){
+      if(!isKycApproved()){ showToast('KYC verification must be approved before publishing a gig.'); return; }
       document.getElementById('editingGigId').value='';
       document.getElementById('gigModalTitle').textContent='Create New Gig';
       document.getElementById('publishGigBtn').textContent='Publish Gig';
@@ -296,8 +302,7 @@
       gigModal.classList.add('open');
     }
     window.openEditGig = (id) => {
-      const g = gigsCache.find(x => x.id === id);
-      if(!g) return;
+      const g = gigsCache.find(x => x.id === id); if(!g) return;
       document.getElementById('editingGigId').value = id;
       document.getElementById('gigModalTitle').textContent = 'Edit Gig';
       document.getElementById('publishGigBtn').textContent = 'Save Changes';
@@ -319,6 +324,7 @@
     document.getElementById('gigForm').addEventListener('submit',async e=>{
       e.preventDefault(); if(!currentUser || isUploading) return;
       const editId = document.getElementById('editingGigId').value;
+      if(!editId && !isKycApproved()){ showToast('KYC approval required to publish a new gig.'); return; }
       const btn=document.getElementById('publishGigBtn'); btn.disabled=true; btn.textContent=editId?'Saving...':'Publishing...';
       const payload = {
         title:document.getElementById('gTitle').value.trim(),
@@ -332,13 +338,11 @@
         }
       };
       try {
-        if(editId){
-          await updateDoc(doc(db,'gigs',editId), payload);
-          showToast('Gig updated!');
-        } else {
+        if(editId){ await updateDoc(doc(db,'gigs',editId), payload); showToast('Gig updated!'); }
+        else {
           await addDoc(collection(db,'gigs'), {
             ...payload, designerId:currentUser.uid, designerName, status:'active',
-            completedOrders:0, rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0,
+            completedOrders:Number(userProfile.completedOrdersCount||0), rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0,
             createdAt:serverTimestamp()
           });
           showToast('Gig published live!');
@@ -350,7 +354,12 @@
     window.toggleGigStatus=async(id,st)=>{ await updateDoc(doc(db,'gigs',id),{status:st==='active'?'paused':'active'}); showToast('Updated.'); };
     window.deleteGig=async id=>{ if(confirm('Delete gig?')) await deleteDoc(doc(db,'gigs',id)); };
 
-    function getNet(o){ if(o.designerEarning!==undefined&&o.designerEarning!==null)return Number(o.designerEarning); return Math.round(Number(o.basePrice??o.subtotal??o.price??0)*(1-DESIGNER_FEE_RATE)); }
+    function getNet(o){
+      if(o.designerNet!==undefined&&o.designerNet!==null)return Number(o.designerNet);
+      if(o.designerEarning!==undefined&&o.designerEarning!==null)return Number(o.designerEarning);
+      const rate = Number(o.designerFeeRate ?? feeConfig.designerFeeRate);
+      return Math.round(Number(o.basePrice??o.subtotal??o.price??0)*(1-rate));
+    }
     function formatClear(o){ if((o.status||'').toLowerCase()!=='completed')return'—'; const ms=o.clearanceAt?.toMillis?o.clearanceAt.toMillis():(o.clearanceAt?new Date(o.clearanceAt).getTime():0); if(!ms||ms<=Date.now())return'<span class="badge b-emerald">Cleared</span>'; return `<span class="countdown">⏳ ${Math.ceil((ms-Date.now())/36e5)}h left</span>`; }
 
     function recalc(){
@@ -365,6 +374,11 @@
       });
       let resL=0; payoutsCache.forEach(p=>{ if((p.status||'').toLowerCase()!=='rejected') resL+=Number(p.amount||0); });
       const availL=Math.max(0,clL-resL); window._availL=availL;
+      const inIntro = comp < feeConfig.introOrderLimit;
+      const activeRatePct = Math.round((inIntro ? feeConfig.introDesignerFeeRate : feeConfig.designerFeeRate) * 1000) / 10;
+      document.getElementById('feeMetaText').textContent = `${activeRatePct}% Platform Commission${inIntro ? ` (Intro: first ${feeConfig.introOrderLimit} orders)` : ''}`;
+      document.getElementById('kpiIntroSub').textContent = inIntro ? `Intro rate: ${comp}/${feeConfig.introOrderLimit} orders used` : 'Boosts gig ranking';
+
       document.getElementById('kpiActive').textContent=act; document.getElementById('kpiCompleted').textContent=comp;
       document.getElementById('kpiAvailable').textContent=`Rs. ${availL.toLocaleString()}`+(clU?` • $${clU}`:'');
       document.getElementById('kpiClearing').textContent=`Rs. ${cL.toLocaleString()}`+(cU?` • $${cU}`:'');
@@ -392,7 +406,7 @@
 
     document.getElementById('payoutForm').addEventListener('submit',async e=>{
       e.preventDefault();
-      if(kycStatus!=='approved'){showToast('Verify your KYC before requesting payouts.');return;}
+      if(!isKycApproved()){showToast('Verify your KYC before requesting payouts.');return;}
       const amt=Number(document.getElementById('payAmount').value);
       if(amt<MIN_PAYOUT_LKR||amt>Number(window._availL||0)){showToast('Check minimum Rs. 1,000 & available balance.');return;}
       await addDoc(collection(db,'payouts'),{designerId:currentUser.uid,designerName,amount:amt,currency:'LKR',note:document.getElementById('payNote').value.trim(),status:'requested',transferRef:null,createdAt:serverTimestamp()});
@@ -405,9 +419,15 @@
       document.getElementById('dName').textContent=designerName; document.getElementById('dEmail').textContent=user.email||'';
       const av=document.getElementById('dAvatar'); if(user.photoURL)av.innerHTML=`<img src="${escapeHtml(user.photoURL)}" />`; else av.textContent=designerName.charAt(0).toUpperCase();
       try {
+        const uSnap = await getDoc(doc(db,'users',user.uid));
+        userProfile = uSnap.exists() ? uSnap.data() : {};
         const k=await getDoc(doc(db,'designer_kyc',user.uid)); const b=document.getElementById('kycBadge'), bn=document.getElementById('kycBanner');
-        if(k.exists()){ kycStatus=(k.data().status||'pending').toLowerCase(); if(kycStatus==='approved'){b.className='badge b-emerald';b.textContent='✓ Verified';bn.classList.remove('show');} else {b.className='badge b-gold';b.textContent='KYC '+kycStatus;bn.classList.add('show');} }
-        else { b.textContent='KYC Required'; bn.classList.add('show'); }
+        if(k.exists()){ kycStatus=(k.data().status||'pending').toLowerCase(); }
+        if(isKycApproved()){ b.className='badge b-emerald'; b.textContent='✓ NIC Verified'; bn.classList.remove('show'); }
+        else { b.className='badge b-gold'; b.textContent='KYC '+(kycStatus||'required'); bn.classList.add('show'); }
+
+        const lvl = document.getElementById('levelBadge');
+        if(userProfile.designerBadge){ lvl.textContent = `★ ${userProfile.designerBadge}`; lvl.style.display = 'inline-block'; }
       } catch {}
       onSnapshot(query(collection(db,'orders'),where('designerId','==',user.uid)),s=>{ ordersCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); recalc(); });
       onSnapshot(query(collection(db,'gigs'),where('designerId','==',user.uid)),s=>{
