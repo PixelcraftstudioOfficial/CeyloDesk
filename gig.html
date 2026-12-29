@@ -28,7 +28,7 @@
     .curr-btn.active { background: var(--accent); color: #062118; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
-    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062118; }
     .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-light); }
     .btn-wa { background: rgba(37, 211, 102, 0.14); color: #4ADE80; border-color: rgba(37, 211, 102, 0.4); }
@@ -45,6 +45,8 @@
     .share-bar { display: flex; align-items: center; gap: 8px; }
     .avatar-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,208,132,0.18); color: var(--accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
     .verified-pill { font-size: 0.72rem; font-weight: 700; color: var(--accent); background: rgba(0,208,132,0.14); border: 1px solid rgba(0,208,132,0.35); padding: 3px 9px; border-radius: 999px; }
+    .level-pill { font-size: 0.7rem; font-weight: 700; color: var(--gold); background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35); padding: 3px 9px; border-radius: 999px; display: none; }
+    .level-pill.show { display: inline-block; }
     .rating-text { color: var(--gold); font-weight: 700; }
     .muted { color: var(--muted); }
 
@@ -79,8 +81,11 @@
     .selected-tier-title { font-size: 1rem; font-weight: 800; }
     .selected-tier-price { font-size: 1.3rem; font-weight: 800; color: var(--accent); font-family: 'Plus Jakarta Sans', sans-serif; }
     .pkg-meta { display: flex; gap: 14px; font-size: 0.8rem; color: #CBD5E1; margin: 8px 0 14px; font-weight: 600; }
-    .pause-banner { display: none; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #FCA5A5; border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
-    .pause-banner.show { display: block; }
+
+    .notice-banner { display: none; border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
+    .notice-banner.show { display: block; }
+    .pause-banner { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #FCA5A5; }
+    .owner-banner { background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FDE68A; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 600; color: #CBD5E1; margin-bottom: 5px; }
@@ -131,7 +136,8 @@
             <div class="designer-bar">
               <span class="avatar-dot" id="designerAvatar">D</span>
               <strong id="designerName">@Designer</strong>
-              <span class="verified-pill">✓ NIC Verified</span>
+              <span class="verified-pill" id="designerVerifiedPill">✓ NIC Verified</span>
+              <span class="level-pill" id="designerLevelPill">★ Founding</span>
               <span class="rating-text" id="gigRating">★ New</span>
               <span class="muted" id="gigOrders">• 0 completed orders</span>
             </div>
@@ -174,18 +180,24 @@
           <div class="selected-tier-head"><span class="selected-tier-title" id="selTierTitle">Basic Package</span><span class="selected-tier-price" id="selTierPrice">-</span></div>
           <p class="muted" id="selTierDesc" style="font-size:0.84rem;"></p>
           <div class="pkg-meta"><span id="selTierDays">🕒 3 Days Delivery</span><span id="selTierRev">↻ 2 Revisions</span></div>
-          <div class="pause-banner" id="pauseBanner">⚠ New orders are temporarily paused for scheduled maintenance.</div>
 
-          <div class="field"><label for="orderBrief">Project Brief / Requirements *</label><textarea class="textarea" id="orderBrief" placeholder="Describe your idea, brand name, colors, text, or style..."></textarea></div>
-          <div class="field"><label for="payMethod">Payment Method</label><select class="select" id="payMethod"><option value="BOC_LKR">Sri Lankan Bank Transfer (BOC / LKR)</option><option value="WISE_USD">Wise Transfer (Global / USD)</option><option value="PAYONEER_USD">Payoneer Transfer (Global / USD)</option></select></div>
-          <div class="field"><label for="promoInput">Discount / Promo Code (Optional)</label><div class="promo-row"><input type="text" class="input" id="promoInput" placeholder="E.G. LAUNCH10" /><button type="button" class="btn btn-ghost btn-sm" id="applyPromoBtn">Apply</button></div><div class="promo-msg" id="promoMsg"></div></div>
-          <div class="fee-box">
-            <div class="fee-row"><span>Package Price</span><span id="feeBase">-</span></div>
-            <div class="fee-row"><span id="feeClientLabel">Escrow Protection Fee (6%)</span><span id="feeClient">-</span></div>
-            <div class="fee-row" id="feeDiscountRow" style="display:none;color:var(--accent);"><span>Promo Discount</span><span id="feeDiscount">-</span></div>
-            <div class="fee-row total"><span>Total You Pay</span><span id="feeTotal">-</span></div>
+          <div class="notice-banner pause-banner" id="pauseBanner">⚠ New orders are temporarily paused for scheduled maintenance.</div>
+          <div class="notice-banner owner-banner" id="ownerBanner">🛡 This is your own gig. Self-ordering is disabled to prevent accidental orders.</div>
+
+          <div id="orderFormFields">
+            <div class="field"><label for="orderBrief">Project Brief / Requirements *</label><textarea class="textarea" id="orderBrief" placeholder="Describe your idea, brand name, colors, text, or style..."></textarea></div>
+            <div class="field"><label for="payMethod">Payment Method</label><select class="select" id="payMethod"><option value="BOC_LKR">Sri Lankan Bank Transfer (BOC / LKR)</option><option value="WISE_USD">Wise Transfer (Global / USD)</option><option value="PAYONEER_USD">Payoneer Transfer (Global / USD)</option></select></div>
+            <div class="field"><label for="promoInput">Discount / Promo Code (Optional)</label><div class="promo-row"><input type="text" class="input" id="promoInput" placeholder="E.G. LAUNCH10" /><button type="button" class="btn btn-ghost btn-sm" id="applyPromoBtn">Apply</button></div><div class="promo-msg" id="promoMsg"></div></div>
+            <div class="fee-box">
+              <div class="fee-row"><span>Package Price</span><span id="feeBase">-</span></div>
+              <div class="fee-row"><span id="feeClientLabel">Escrow Protection Fee (6%)</span><span id="feeClient">-</span></div>
+              <div class="fee-row" id="feeDiscountRow" style="display:none;color:var(--accent);"><span>Promo / Level Discount</span><span id="feeDiscount">-</span></div>
+              <div class="fee-row total"><span>Total You Pay</span><span id="feeTotal">-</span></div>
+            </div>
           </div>
+
           <button type="button" class="btn btn-primary" id="placeOrderBtn" style="width:100%;padding:12px;">Continue & Place Escrow Order</button>
+          <a href="designer-dashboard.html" class="btn btn-ghost" id="manageOwnGigBtn" style="display:none;width:100%;margin-top:8px;">Manage in Designer ERP</a>
         </aside>
       </div>
     </div>
@@ -208,7 +220,6 @@
       measurementId: "G-3KVGMPNH0W"
     };
 
-    // Safe inline SVG placeholder — never 404s or loops!
     const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="#0F172A"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00D084" font-family="sans-serif" font-weight="800" font-size="48">ceylo<tspan fill="#F8FAFC">desk.</tspan></text></svg>`
     );
@@ -220,14 +231,16 @@
     const $ = (id) => document.getElementById(id);
 
     const gigId = new URLSearchParams(window.location.search).get("id");
-    let gig = null, currentUser = null, currentUserData = null;
+    let gig = null, currentUser = null, currentUserData = null, sellerData = null;
     let currency = localStorage.getItem("cd_currency") || "LKR";
     let selectedTier = "basic", appliedPromo = null, tiers = { basic: null, standard: null, premium: null }, pauseNewOrders = false;
-    let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, clientFeePct: 6, designerFeePct: 15, clearanceHours: 24 };
+    let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, clientFeePct: 6, designerFeePct: 15, clearanceHours: 24, introOrderLimit: 10, introDesignerFeeRate: 0.10 };
+    let levelOffers = { customer: {} };
 
     function showToast(msg, type = "ok") { const t = $("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => { t.className = "toast"; }, 3200); }
     function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
     function num(...vals) { for (const v of vals) { const n = Number(v); if (Number.isFinite(n) && n > 0) return n; } return 0; }
+    function isOwnGig() { return Boolean(currentUser && gig && gig.designerId === currentUser.uid); }
 
     function extractTier(g, key) {
       const pkg = (g.packages && g.packages[key]) || (g.pricing && g.pricing[key]) || g[key] || {};
@@ -244,21 +257,37 @@
     function fmt(amount, cur = currency) { const v = Number(amount || 0); return cur === "USD" ? `$${v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}` : `Rs. ${Math.round(v).toLocaleString("en-US")}`; }
     function getTierPrice(t) { return currency === "USD" ? Number(t.usd || 0) : Number(t.lkr || 0); }
 
+    function getEffectiveDesignerFeeRate() {
+      const completed = Number(sellerData?.completedOrdersCount ?? gig?.completedOrders ?? 0);
+      const limit = Number(feeSettings.introOrderLimit ?? 10);
+      const baseRate = completed < limit ? Number(feeSettings.introDesignerFeeRate ?? feeSettings.designerFeeRate) : Number(feeSettings.designerFeeRate);
+      const badgeDisc = Number(levelOffers?.designer?.[sellerData?.designerBadge]?.commissionDiscount || 0);
+      return Math.max(0, baseRate - badgeDisc);
+    }
+
     function calcTotals() {
       const t = tiers[selectedTier] || tiers.basic;
       const base = getTierPrice(t);
       const clientFee = currency === "USD" ? Math.round(base * feeSettings.clientFeeRate * 100) / 100 : Math.round(base * feeSettings.clientFeeRate);
+
       let discount = 0;
-      if (appliedPromo) {
-        if (appliedPromo.type === "percent") discount = (base + clientFee) * (Number(appliedPromo.value || 0) / 100);
-        else if (appliedPromo.type === "fixed_lkr" && currency === "LKR") discount = Number(appliedPromo.value || 0);
-        else if (appliedPromo.type === "fixed_usd" && currency === "USD") discount = Number(appliedPromo.value || 0);
-        discount = Math.min(discount, base + clientFee);
-        discount = currency === "USD" ? Math.round(discount * 100) / 100 : Math.round(discount);
+      const custBadge = currentUserData?.customerBadge || "";
+      const custOffer = levelOffers?.customer?.[custBadge];
+      if (custOffer && Number(custOffer.discountPct || 0) > 0) {
+        discount += (base + clientFee) * (Number(custOffer.discountPct) / 100);
       }
+      if (appliedPromo) {
+        if (appliedPromo.type === "percent") discount += (base + clientFee) * (Number(appliedPromo.value || 0) / 100);
+        else if (appliedPromo.type === "fixed_lkr" && currency === "LKR") discount += Number(appliedPromo.value || 0);
+        else if (appliedPromo.type === "fixed_usd" && currency === "USD") discount += Number(appliedPromo.value || 0);
+      }
+      discount = Math.min(discount, base + clientFee);
+      discount = currency === "USD" ? Math.round(discount * 100) / 100 : Math.round(discount);
+
       const total = Math.max(0, base + clientFee - discount);
-      const designerFee = currency === "USD" ? Math.round(base * feeSettings.designerFeeRate * 100) / 100 : Math.round(base * feeSettings.designerFeeRate);
-      return { base, clientFee, discount, total, designerFee, designerNet: Math.max(0, base - designerFee) };
+      const effDesignerRate = getEffectiveDesignerFeeRate();
+      const designerFee = currency === "USD" ? Math.round(base * effDesignerRate * 100) / 100 : Math.round(base * effDesignerRate);
+      return { base, clientFee, discount, total, designerFee, effDesignerRate, designerNet: Math.max(0, base - designerFee) };
     }
 
     function renderPricingUI() {
@@ -286,9 +315,14 @@
       $("feeTotal").textContent = fmt(tot.total);
     }
 
-    function applyPauseState() {
-      $("pauseBanner").classList.toggle("show", pauseNewOrders);
-      $("placeOrderBtn").disabled = pauseNewOrders;
+    function applyOrderControls() {
+      const own = isOwnGig();
+      $("pauseBanner").classList.toggle("show", pauseNewOrders && !own);
+      $("ownerBanner").classList.toggle("show", own);
+      $("orderFormFields").style.display = own ? "none" : "block";
+      $("manageOwnGigBtn").style.display = own ? "inline-flex" : "none";
+      $("placeOrderBtn").style.display = own ? "none" : "inline-flex";
+      $("placeOrderBtn").disabled = pauseNewOrders || own;
       $("placeOrderBtn").textContent = pauseNewOrders ? "New Orders Temporarily Paused" : "Continue & Place Escrow Order";
     }
 
@@ -308,16 +342,22 @@
       if (!currentUser) { msg.className = "promo-msg err"; msg.textContent = "Sign in first to apply a promo code."; return; }
       try {
         const snap = await getDoc(doc(db, "promo_codes", code));
-        if (!snap.exists() || snap.data()?.active === false) { appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = "Invalid or expired promo code."; }
-        else { appliedPromo = snap.data(); msg.className = "promo-msg ok"; msg.textContent = `✓ Applied ${code}!`; }
+        const pData = snap.data();
+        if (!snap.exists() || pData?.active === false) {
+          appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = "Invalid or expired promo code.";
+        } else if (pData.requiredBadge && currentUserData?.customerBadge !== pData.requiredBadge) {
+          appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = `This promo requires ${pData.requiredBadge} client badge.`;
+        } else {
+          appliedPromo = pData; msg.className = "promo-msg ok"; msg.textContent = `✓ Applied ${code}!`;
+        }
         renderPricingUI();
       } catch (e) { msg.className = "promo-msg err"; msg.textContent = "Could not verify promo code."; }
     });
 
     $("placeOrderBtn").addEventListener("click", async () => {
+      if (isOwnGig()) { showToast("You cannot place an order on your own gig.", "err"); applyOrderControls(); return; }
       if (pauseNewOrders) { showToast("New orders temporarily paused.", "err"); return; }
       if (!currentUser) { window.location.href = `auth.html?next=${encodeURIComponent(window.location.href)}`; return; }
-      if (gig.designerId === currentUser.uid) { showToast("You cannot order your own gig.", "err"); return; }
       const brief = $("orderBrief").value.trim(); if (!brief) { showToast("Please describe your requirements.", "err"); $("orderBrief").focus(); return; }
       const btn = $("placeOrderBtn"); btn.disabled = true; btn.textContent = "Creating Escrow Order...";
       try {
@@ -329,12 +369,12 @@
           packageName: t.name, tier: selectedTier, deliveryDays: t.days, revisions: t.revisions,
           requirements: brief, currency, paymentMethod: $("payMethod").value,
           basePrice: tot.base, clientFee: tot.clientFee, clientFeeRate: feeSettings.clientFeeRate,
-          designerFee: tot.designerFee, designerFeeRate: feeSettings.designerFeeRate, clearanceHours: feeSettings.clearanceHours,
+          designerFee: tot.designerFee, designerFeeRate: tot.effDesignerRate, clearanceHours: feeSettings.clearanceHours,
           discountAmount: tot.discount, promoCode: appliedPromo ? (appliedPromo.code || $("promoInput").value.trim().toUpperCase()) : "",
           totalAmount: tot.total, designerNet: tot.designerNet, status: "pending_payment", createdAt: serverTimestamp()
         });
         window.location.href = `order-room.html?id=${encodeURIComponent(orderId)}`;
-      } catch (err) { showToast("Failed: " + err.message, "err"); applyPauseState(); }
+      } catch (err) { showToast("Failed: " + err.message, "err"); applyOrderControls(); }
     });
 
     async function loadReviews() {
@@ -350,7 +390,16 @@
       if (!s.exists()) return; const d = s.data();
       const cPct = d.clientFeePct ?? Math.round((d.clientFeeRate ?? 0.06) * 1000) / 10;
       const dPct = d.designerFeePct ?? Math.round((d.designerFeeRate ?? 0.15) * 1000) / 10;
-      feeSettings = { clientFeeRate: Number(d.clientFeeRate ?? cPct / 100), designerFeeRate: Number(d.designerFeeRate ?? dPct / 100), clientFeePct: Number(cPct), designerFeePct: Number(dPct), clearanceHours: Number(d.clearanceHours ?? 24) };
+      feeSettings = {
+        clientFeeRate: Number(d.clientFeeRate ?? cPct / 100),
+        designerFeeRate: Number(d.designerFeeRate ?? dPct / 100),
+        clientFeePct: Number(cPct),
+        designerFeePct: Number(dPct),
+        clearanceHours: Number(d.clearanceHours ?? 24),
+        introOrderLimit: Number(d.introOrderLimit ?? 10),
+        introDesignerFeeRate: Number(d.introDesignerFeeRate ?? 0.10)
+      };
+      if (d.levelOffers) levelOffers = { ...levelOffers, ...d.levelOffers };
       renderPricingUI();
     });
     onSnapshot(doc(db, "site_settings", "theme"), (s) => {
@@ -359,7 +408,7 @@
       const bar = $("announceBar");
       if (d.announcementBar && String(d.announcementBar).trim()) { bar.textContent = d.announcementBar; bar.classList.add("show"); }
       else bar.classList.remove("show");
-      pauseNewOrders = Boolean(d.pauseNewOrders); applyPauseState();
+      pauseNewOrders = Boolean(d.pauseNewOrders); applyOrderControls();
     });
 
     async function initGig() {
@@ -379,6 +428,20 @@
         $("gigOrders").textContent = `• ${Number(gig.completedOrders || 0)} completed orders`;
         $("gigDesc").textContent = gig.description || "Professional creative service protected by CeyloDesk Escrow.";
 
+        if (gig.designerId) {
+          try {
+            const sSnap = await getDoc(doc(db, "users", gig.designerId));
+            if (sSnap.exists()) {
+              sellerData = sSnap.data();
+              $("designerVerifiedPill").style.display = sellerData.kycVerified ? "inline-flex" : "none";
+              if (sellerData.designerBadge) {
+                $("designerLevelPill").textContent = `★ ${sellerData.designerBadge}`;
+                $("designerLevelPill").classList.add("show");
+              }
+            }
+          } catch (e) {}
+        }
+
         $("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(`Check out "${gig.title || "this service"}" on ceylodesk.: ${window.location.href}`)}`;
 
         const imgs = [];
@@ -397,7 +460,7 @@
         }));
 
         tiers.basic = extractTier(gig, "basic"); tiers.standard = extractTier(gig, "standard"); tiers.premium = extractTier(gig, "premium");
-        renderPricingUI(); applyPauseState(); loadReviews();
+        renderPricingUI(); applyOrderControls(); loadReviews();
         $("loadingState").style.display = "none"; $("gigContent").style.display = "block";
       } catch (e) { $("loadingState").style.display = "none"; $("errorState").style.display = "block"; }
     }
@@ -412,6 +475,8 @@
           $("navAuthBtn").textContent = role === "admin" ? "Admin" : role === "designer" ? "Designer Hub" : "Dashboard";
         } catch (e) {}
       }
+      applyOrderControls();
+      renderPricingUI();
     });
 
     initGig();
