@@ -11,20 +11,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0B0F19;
-      --surface: #111827;
-      --surface-2: #161F33;
-      --border: #1F2937;
-      --border-light: #334155;
-      --accent: #00D084;
-      --accent-hover: #00b372;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --gold: #F59E0B;
-      --danger: #EF4444;
-      --info: #38BDF8;
+      --bg: #0B0F19; --surface: #111827; --surface-2: #161F33; --border: #1F2937;
+      --border-light: #334155; --accent: #00D084; --accent-hover: #00b372;
+      --text: #F8FAFC; --muted: #94A3B8; --gold: #F59E0B; --danger: #EF4444; --info: #38BDF8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; min-height: 100vh; }
     h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -124,6 +114,9 @@
     .ev-gig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
     .ev-gig-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; padding: 6px 8px; border-radius: 8px; background: var(--surface); cursor: pointer; }
 
+    .bank-card { background: var(--surface-2); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bank-card.active-bank { border-color: var(--accent); background: rgba(0,208,132,0.08); }
+
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--border-light); border-radius: 16px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; }
@@ -147,21 +140,21 @@
     <aside class="sidebar">
       <div class="brand"><span><span class="c-green">ceylo</span>desk<span class="c-green">.</span></span><span class="admin-pill">ADMIN</span></div>
       <div class="nav-section">Operations</div>
-      <button class="nav-btn active" data-tab="overview">📊 Overview & Growth</button>
-      <button class="nav-btn" data-tab="orders"><span>🧾 Orders & Slips</span><span class="nav-count" id="cntSlips">0</span></button>
-      <button class="nav-btn" data-tab="gigs">🚀 Gigs & Paid Boost</button>
+      <button class="nav-btn active" data-tab="overview">📊 Overview &amp; Growth</button>
+      <button class="nav-btn" data-tab="orders"><span>🧾 Orders &amp; Slips</span><span class="nav-count" id="cntSlips">0</span></button>
+      <button class="nav-btn" data-tab="gigs">🚀 Gigs &amp; Paid Boost</button>
       <button class="nav-btn" data-tab="kyc"><span>🪪 Designer KYC</span><span class="nav-count" id="cntKyc">0</span></button>
       <button class="nav-btn" data-tab="payouts"><span>💸 Payouts (SLA)</span><span class="nav-count" id="cntPayouts">0</span></button>
       <button class="nav-btn" data-tab="tickets"><span>🛟 Support Tickets</span><span class="nav-count" id="cntTickets">0</span></button>
-      <button class="nav-btn" data-tab="users"><span>🛡 Flags & Users</span><span class="nav-count" id="cntFlags">0</span></button>
+      <button class="nav-btn" data-tab="users"><span>🛡 Badges &amp; Users</span><span class="nav-count" id="cntFlags">0</span></button>
 
-      <div class="nav-section">Growth & Customization</div>
+      <div class="nav-section">Growth &amp; Customization</div>
       <button class="nav-btn" data-tab="events">🎪 Events / Designer පොළ</button>
       <button class="nav-btn" data-tab="themes">🎨 Seasonal Themes</button>
       <button class="nav-btn" data-tab="banner">🖼 Site Banner (R2)</button>
       <button class="nav-btn" data-tab="categories">🏷 Categories</button>
       <button class="nav-btn" data-tab="promos">🎟 Promo Codes</button>
-      <button class="nav-btn" data-tab="fees">⚙ Fees & Bank Details</button>
+      <button class="nav-btn" data-tab="fees">⚙ Fees, Badges &amp; Banks</button>
 
       <div class="sidebar-footer">
         <a href="index.html" class="btn btn-ghost btn-sm">↗ Live Site</a>
@@ -171,7 +164,7 @@
 
     <main class="main">
       <div class="top-bar">
-        <div><h1 id="pageTitle">Overview & Live Growth</h1><p class="muted" id="adminEmailText">Solo-Founder Control Tower</p></div>
+        <div><h1 id="pageTitle">Overview &amp; Live Growth</h1><p class="muted" id="adminEmailText">Solo-Founder Control Tower</p></div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="muted" id="topFeeBadge" style="font-size:0.78rem;">6% Client • 15% Designer • 24h Payout</span>
           <button class="btn btn-ghost btn-sm" id="exportCsvBtn">⬇ Export Orders CSV</button>
@@ -184,7 +177,7 @@
           <div class="kpi-card"><div class="kpi-label">Total Registered Users</div><div class="kpi-val val-purple" id="kpiTotalUsers">0</div><div class="kpi-sub" id="kpiUsersSplit">0 clients • 0 designers</div></div>
           <div class="kpi-card"><div class="kpi-label">New Signups Today</div><div class="kpi-val val-info" id="kpiNewToday">0</div><div class="kpi-sub" id="kpiNew7d">0 in last 7 days</div></div>
           <div class="kpi-card"><div class="kpi-label">Verified Designers</div><div class="kpi-val val-green" id="kpiDesigners">0</div><div class="kpi-sub" id="kpiActiveGigs">0 active gigs</div></div>
-          <div class="kpi-card"><div class="kpi-label">Action Needed</div><div class="kpi-val val-gold" id="kpiActionNeeded">0</div><div class="kpi-sub">Slips, KYCs, Payouts & Tickets</div></div>
+          <div class="kpi-card"><div class="kpi-label">Action Needed</div><div class="kpi-val val-gold" id="kpiActionNeeded">0</div><div class="kpi-sub">Slips, KYCs, Payouts &amp; Tickets</div></div>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Net Profit (LKR)</div><div class="kpi-val val-green" id="kpiProfitLkr">Rs. 0</div><div class="kpi-sub" id="kpiProfitLkrSub">Client fee + comm − promos</div></div>
@@ -198,7 +191,7 @@
       <!-- 2. ORDERS -->
       <section class="tab-pane" id="tab-orders">
         <div class="card">
-          <div class="card-head"><div class="card-title">Orders & Escrow Slips</div>
+          <div class="card-head"><div class="card-title">Orders &amp; Escrow Slips</div>
             <select class="select" id="orderFilterSelect" style="width:auto;">
               <option value="all">All Statuses</option><option value="payment_review">Payment Under Review</option><option value="pending_payment">Pending Payment</option><option value="in_progress">In Progress</option><option value="delivered">Delivered</option><option value="completed">Completed</option><option value="cancelled">Cancelled / Refunded</option>
             </select>
@@ -210,7 +203,7 @@
       <!-- 3. GIGS -->
       <section class="tab-pane" id="tab-gigs">
         <div class="card">
-          <div class="card-head"><div class="card-title">Gigs & Paid Boost Manager</div><input type="text" class="input" id="gigSearchInput" placeholder="Search gig or designer..." style="max-width:260px;" /></div>
+          <div class="card-head"><div class="card-title">Gigs &amp; Paid Boost Manager</div><input type="text" class="input" id="gigSearchInput" placeholder="Search gig or designer..." style="max-width:260px;" /></div>
           <div class="table-wrap"><table><thead><tr><th>Gig</th><th>Category</th><th>Stats</th><th>Status / Boost</th><th>Actions</th></tr></thead><tbody id="gigsTbody"></tbody></table></div>
         </div>
       </section>
@@ -219,6 +212,9 @@
       <section class="tab-pane" id="tab-kyc">
         <div class="card"><div class="card-head"><div class="card-title">Designer KYC Applications <span class="muted" style="font-size:0.74rem;">🔒 Private Firestore</span></div></div>
           <div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Specialty / NIC</th><th>Status</th><th>Actions</th></tr></thead><tbody id="kycTbody"></tbody></table></div>
+        </div>
+        <div class="card"><div class="card-head"><div class="card-title">Duplicate NIC / Identity Registry (<code>kyc_hashes</code>)</div></div>
+          <div class="table-wrap"><table><thead><tr><th>ID Hash</th><th>Owner UID</th><th>Status</th><th>Orders Used</th></tr></thead><tbody id="kycHashesTbody"></tbody></table></div>
         </div>
       </section>
 
@@ -231,22 +227,22 @@
 
       <!-- 6. TICKETS -->
       <section class="tab-pane" id="tab-tickets">
-        <div class="card"><div class="card-head"><div class="card-title">Support & Dispute Tickets <span class="muted" style="font-size:0.74rem;">🔒 Private Screenshots</span></div></div>
+        <div class="card"><div class="card-head"><div class="card-title">Support &amp; Dispute Tickets <span class="muted" style="font-size:0.74rem;">🔒 Private Screenshots</span></div></div>
           <div class="table-wrap"><table><thead><tr><th>Ticket / User</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead><tbody id="ticketsTbody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- 7. FLAGS & USERS -->
+      <!-- 7. FLAGS, BADGES & USERS -->
       <section class="tab-pane" id="tab-users">
         <div class="card"><div class="card-title" style="margin-bottom:12px;">Anti-Circumvention Chat Flags</div>
           <div class="table-wrap"><table><thead><tr><th>User</th><th>Order</th><th>Reason</th><th>Flagged Message</th></tr></thead><tbody id="flagsTbody"></tbody></table></div>
         </div>
-        <div class="card"><div class="card-title" style="margin-bottom:12px;">Registered Users & Roles</div>
-          <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Strikes</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersTbody"></tbody></table></div>
+        <div class="card"><div class="card-title" style="margin-bottom:12px;">Registered Users, Roles &amp; 2-Layer Badges</div>
+          <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>NIC Verified</th><th>Designer Badge</th><th>Customer Badge</th><th>Strikes</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersTbody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- 8. EVENTS / DESIGNER POLA -->
+      <!-- 8. EVENTS -->
       <section class="tab-pane" id="tab-events">
         <div class="card">
           <div class="card-head"><div class="card-title">🎪 Event / "Designer පොළ" Manager (<code>site_settings/events</code>)</div><span class="r2-pill">⚡ Cloudflare R2 • events/</span></div>
@@ -264,15 +260,15 @@
             <div class="field"><label>Event Banner Image (R2 → <code>events/</code>)</label><label class="upload-box"><input type="file" id="evFileInput" accept="image/*" /><div style="font-weight:700;font-size:0.86rem;">☁️ Upload Event Banner to R2</div></label><div class="upload-status" id="evUploadStatus"></div></div>
             <div class="field"><label>Event Banner URL</label><input class="input" type="url" id="evBannerUrl" /></div>
             <div class="field"><label>Featured Participating Gigs</label><div class="ev-gig-grid" id="evGigPicker"></div></div>
-            <button type="submit" class="btn btn-primary">Save & Publish Event Settings</button>
+            <button type="submit" class="btn btn-primary">Save &amp; Publish Event Settings</button>
           </form>
         </div>
       </section>
 
-      <!-- 9. SEASONAL THEMES -->
+      <!-- 9. THEMES -->
       <section class="tab-pane" id="tab-themes">
         <div class="card">
-          <div class="card-head"><div class="card-title">🎨 Seasonal Theme & Festive Customizer (<code>site_settings/theme</code>)</div></div>
+          <div class="card-head"><div class="card-title">🎨 Seasonal Theme &amp; Festive Customizer (<code>site_settings/theme</code>)</div></div>
           <div class="preset-grid">
             <button type="button" class="preset-btn" data-preset="default" data-accent="#00D084" data-effect="none" data-bar=""><div class="swatch" style="background:#00D084;"></div><div style="font-weight:700;font-size:0.82rem;">Default Emerald</div><div class="muted" style="font-size:0.72rem;">Classic CeyloDesk</div></button>
             <button type="button" class="preset-btn" data-preset="avurudu" data-accent="#F59E0B" data-effect="sparkles" data-bar="🌞 සුබ අලුත් අවුරුද්දක්! Special Avurudu Design Deals are live now!"><div class="swatch" style="background:linear-gradient(135deg,#F59E0B,#EA580C);"></div><div style="font-weight:700;font-size:0.82rem;">Avurudu Gold</div><div class="muted" style="font-size:0.72rem;">Warm Gold + Sparkles</div></button>
@@ -288,12 +284,12 @@
             </div>
             <div class="field"><label>Top Announcement Bar Text (Empty to hide)</label><input class="input" id="thBarText" /></div>
             <div class="field"><label>Maintenance / Pause New Orders?</label><select class="select" id="thPauseOrders"><option value="false">No — Open Normally</option><option value="true">Yes — Pause New Orders</option></select></div>
-            <button type="submit" class="btn btn-primary">Save & Apply Theme Live</button>
+            <button type="submit" class="btn btn-primary">Save &amp; Apply Theme Live</button>
           </form>
         </div>
       </section>
 
-      <!-- 10. SITE BANNER (R2) -->
+      <!-- 10. BANNER -->
       <section class="tab-pane" id="tab-banner">
         <div class="card">
           <div class="card-head"><div class="card-title">Homepage Promo Banner (<code>site_settings/home</code>)</div><span class="r2-pill">⚡ Cloudflare R2 • banners/</span></div>
@@ -311,12 +307,11 @@
             <div class="field"><label>Banner Image (R2 → <code>banners/</code>)</label><label class="upload-box"><input type="file" id="bnFileInput" accept="image/*" /><div style="font-weight:700;font-size:0.86rem;">☁️ Upload Promo Banner to R2</div></label><div class="upload-status" id="bnUploadStatus"></div></div>
             <div class="field"><label>Banner Image URL</label><input class="input" type="url" id="bnImageUrl" /></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary">Save & Publish Banner</button>
+              <button type="submit" class="btn btn-primary">Save &amp; Publish Banner</button>
               <button type="button" class="btn btn-ghost" id="clearBannerImgBtn">Clear Image</button>
             </div>
           </form>
         </div>
-
         <div class="card">
           <div class="card-title" style="margin-bottom:12px;">Live Preview</div>
           <div class="banner-preview">
@@ -345,44 +340,67 @@
         <div class="card">
           <div class="card-title" style="margin-bottom:12px;">Create / Update Promo Code</div>
           <form id="promoForm">
-            <div class="form-grid-2">
+            <div class="form-grid-3">
               <div class="field"><label>Code</label><input class="input" id="promoCode" placeholder="LAUNCH10" required /></div>
               <div class="field"><label>Type</label><select class="select" id="promoType"><option value="percent">Percentage (%)</option><option value="fixed_lkr">Fixed LKR</option><option value="fixed_usd">Fixed USD</option></select></div>
               <div class="field"><label>Value</label><input class="input" type="number" step="0.01" id="promoVal" required /></div>
+            </div>
+            <div class="form-grid-2">
               <div class="field"><label>Max Uses (0 = unlimited)</label><input class="input" type="number" id="promoMax" value="0" /></div>
+              <div class="field"><label>Required Customer Badge (Optional)</label><select class="select" id="promoBadgeReq"><option value="">Any Buyer</option><option value="Verified Buyer">Verified Buyer</option><option value="Repeat Client">Repeat Client</option><option value="VIP / Agency">VIP / Agency</option></select></div>
             </div>
             <button type="submit" class="btn btn-primary">Save Promo Code</button>
           </form>
         </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Discount</th><th>Used</th><th>Status</th><th>Action</th></tr></thead><tbody id="promosTbody"></tbody></table></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Discount</th><th>Badge Lock</th><th>Used</th><th>Status</th><th>Action</th></tr></thead><tbody id="promosTbody"></tbody></table></div></div>
       </section>
 
-      <!-- 13. FEES & PAYMENT DETAILS -->
+      <!-- 13. FEES, LEVEL OFFERS & MULTI-BANK ROTATION -->
       <section class="tab-pane" id="tab-fees">
         <div class="card">
-          <div class="card-head"><div class="card-title">⚙ Dynamic Commission & Payout Rules (<code>site_settings/fees</code>)</div></div>
+          <div class="card-head"><div class="card-title">⚙ Dynamic Commission, Intro Quota &amp; Level Offers (<code>site_settings/fees</code>)</div></div>
           <form id="feesForm">
             <div class="form-grid-2">
               <div class="field"><label>Client Escrow Fee (%)</label><input class="input" type="number" step="0.1" min="0" max="50" id="feeClientPct" value="6" required /></div>
-              <div class="field"><label>Designer Commission (%)</label><input class="input" type="number" step="0.1" min="0" max="50" id="feeDesignerPct" value="15" required /></div>
+              <div class="field"><label>Normal Designer Commission (%)</label><input class="input" type="number" step="0.1" min="0" max="50" id="feeDesignerPct" value="15" required /></div>
+              <div class="field"><label>Intro Order Limit (First N Orders)</label><input class="input" type="number" min="0" max="100" id="feeIntroLimit" value="10" required /></div>
+              <div class="field"><label>Intro Designer Commission (%)</label><input class="input" type="number" step="0.1" min="0" max="50" id="feeIntroPct" value="10" required /></div>
               <div class="field"><label>Minimum Payout (LKR)</label><input class="input" type="number" min="100" id="feeMinPayout" value="1000" required /></div>
               <div class="field"><label>Clearance Window (Hours)</label><input class="input" type="number" min="1" id="feeClearHours" value="24" required /></div>
             </div>
-            <button type="submit" class="btn btn-primary">Save Commission Settings</button>
+            <div class="form-grid-2">
+              <div class="field"><label>Founding Designer Comm. Discount (%)</label><input class="input" type="number" step="0.5" min="0" max="20" id="offerFoundingDisc" value="5" /></div>
+              <div class="field"><label>VIP / Agency Buyer Discount (%)</label><input class="input" type="number" step="0.5" min="0" max="30" id="offerVipDisc" value="10" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Commission &amp; Level Offers</button>
           </form>
         </div>
+
         <div class="card">
-          <div class="card-head"><div class="card-title">🏦 Escrow Bank & Payment Details (<code>site_settings/payment</code>)</div></div>
+          <div class="card-head"><div class="card-title">🏦 Multi-Bank Account Switcher (Savings / Partners Rotation)</div></div>
+          <div id="bankAccountsList" style="margin-bottom:14px;"></div>
+          <form id="addBankForm">
+            <div class="form-grid-3">
+              <div class="field"><label>Owner Label</label><input class="input" id="bkOwner" placeholder="Lakmal Savings / Partner A" required /></div>
+              <div class="field"><label>Bank Name</label><input class="input" id="bkName" placeholder="Bank of Ceylon (BOC)" required /></div>
+              <div class="field"><label>Branch</label><input class="input" id="bkBranch" placeholder="Peradeniya" required /></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field"><label>Account Name</label><input class="input" id="bkAccName" placeholder="Account Holder Name" required /></div>
+              <div class="field"><label>Account Number</label><input class="input" id="bkAccNo" placeholder="91493785" required /></div>
+            </div>
+            <button type="submit" class="btn btn-gold">+ Add Account to Rotation</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">🌐 Global Escrow Emails (<code>site_settings/payment</code>)</div></div>
           <form id="paySettingsForm">
             <div class="form-grid-2">
-              <div class="field"><label>Bank Name</label><input class="input" id="psBankName" value="Bank of Ceylon (BOC)" /></div>
-              <div class="field"><label>Branch</label><input class="input" id="psBranch" value="Peradeniya" /></div>
-              <div class="field"><label>Account Name</label><input class="input" id="psAccName" value="Lakmal Madhushan Kumara" /></div>
-              <div class="field"><label>Account Number</label><input class="input" id="psAccNo" value="91493785" /></div>
               <div class="field"><label>Wise Email (USD)</label><input class="input" id="psWise" value="lakmalvivo@gmail.com" /></div>
               <div class="field"><label>Payoneer Email (USD)</label><input class="input" id="psPayoneer" value="lakmalvivo@gmail.com" /></div>
             </div>
-            <button type="submit" class="btn btn-primary">Save Payment Details</button>
+            <button type="submit" class="btn btn-primary">Save Global Emails</button>
           </form>
         </div>
       </section>
@@ -398,29 +416,23 @@
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-      authDomain: "ceylodesk.firebaseapp.com",
-      projectId: "ceylodesk",
-      storageBucket: "ceylodesk.firebasestorage.app",
-      messagingSenderId: "668943767347",
-      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-      measurementId: "G-3KVGMPNH0W"
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain: "ceylodesk.firebaseapp.com", projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app", messagingSenderId: "668943767347", appId: "1:668943767347:web:63f7f953d9479e5f8d5046", measurementId: "G-3KVGMPNH0W"
     };
-
     const R2_WORKER_URL = "https://ceylodesk-upload.lakmalvivo.workers.dev";
     const R2_MAX_BYTES = 25 * 1024 * 1024;
-    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#0F172A"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00D084" font-family="sans-serif" font-weight="800" font-size="36">ceylo<tspan fill="#F8FAFC">desk.</tspan></text></svg>`
-    );
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#0F172A"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00D084" font-family="sans-serif" font-weight="800" font-size="36">ceylo<tspan fill="#F8FAFC">desk.</tspan></text></svg>`);
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const DESIGNER_BADGES = ["", "Founding Designer", "Rising Talent", "Level 1", "Top Rated", "Pro"];
+    const CUSTOMER_BADGES = ["", "New Buyer", "Verified Buyer", "Repeat Client", "VIP / Agency"];
+
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     const $ = (id) => document.getElementById(id);
 
-    let orders = [], gigs = [], kycs = [], payouts = [], promos = [], tickets = [], flags = [], users = [];
-    let categories = [], selectedEventGigs = [];
-    let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, minPayoutLkr: 1000, clearanceHours: 24 };
+    let orders = [], gigs = [], kycs = [], kycHashes = [], payouts = [], promos = [], tickets = [], flags = [], users = [];
+    let categories = [], selectedEventGigs = [], bankAccounts = [];
+    let payDoc = { bankName: "Bank of Ceylon (BOC)", branch: "Peradeniya", accountName: "Lakmal Madhushan Kumara", accountNumber: "91493785", wiseEmail: "lakmalvivo@gmail.com", payoneerEmail: "lakmalvivo@gmail.com" };
+    let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, minPayoutLkr: 1000, clearanceHours: 24, introOrderLimit: 10, introDesignerFeeRate: 0.10 };
     let revChart = null;
 
     function showToast(msg, type = "ok") { const t = $("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => { t.className = "toast"; }, 3400); }
@@ -441,7 +453,7 @@
       return data;
     }
 
-    const tabTitles = { overview: "Overview & Live Growth", orders: "Orders & Escrow Slips", gigs: "Gigs & Paid Boost", kyc: "Designer KYC", payouts: "Payouts (SLA)", tickets: "Support Tickets", users: "Chat Flags & Users", events: "Events / Designer පොළ Manager", themes: "Seasonal Theme Customizer", banner: "Site Banner (Cloudflare R2)", categories: "Dynamic Categories", promos: "Promo Codes", fees: "Commission Fees & Bank Details" };
+    const tabTitles = { overview: "Overview & Live Growth", orders: "Orders & Escrow Slips", gigs: "Gigs & Paid Boost", kyc: "Designer KYC & Duplicate Registry", payouts: "Payouts (SLA)", tickets: "Support Tickets", users: "Badges, Flags & Users", events: "Events / Designer පොළ Manager", themes: "Seasonal Theme Customizer", banner: "Site Banner (Cloudflare R2)", categories: "Dynamic Categories", promos: "Promo Codes", fees: "Fees, Intro Quota & Multi-Bank Accounts" };
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
@@ -533,8 +545,18 @@
       const tb = $("kycTbody");
       tb.innerHTML = kycs.length ? kycs.map(k=>`<tr><td><strong>${esc(k.fullName||k.name||"Designer")}</strong><div class="muted" style="font-size:0.74rem;">${esc(k.email||k.id)}</div></td><td>${esc(k.specialty||"-")}<div class="muted" style="font-size:0.74rem;">NIC: ${esc(k.nicNumber||"-")}</div></td><td><span class="badge ${k.status==="approved"?"b-green":k.status==="rejected"?"b-red":"b-gold"}">${esc(k.status||"pending")}</span></td><td><div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-vk="${esc(k.id)}">NIC</button>${k.status!=="approved"?`<button class="btn btn-primary btn-sm" data-ak="${esc(k.id)}">Approve</button>`:""}${k.status!=="rejected"?`<button class="btn btn-danger btn-sm" data-rk="${esc(k.id)}">Reject</button>`:""}</div></td></tr>`).join("") : `<tr><td colspan="4" class="muted">No KYC submissions.</td></tr>`;
       tb.querySelectorAll("[data-vk]").forEach(b=>b.addEventListener("click",()=>{const k=kycs.find(x=>x.id===b.dataset.vk);openModal(`KYC — ${k.fullName||k.id}`,`${k.nicFrontData?`<img class="modal-img" src="${esc(k.nicFrontData)}"/>`:""}${k.nicBackData?`<img class="modal-img" src="${esc(k.nicBackData)}"/>`:""}`);}));
-      tb.querySelectorAll("[data-ak]").forEach(b=>b.addEventListener("click",async()=>{await updateDoc(doc(db,"designer_kyc",b.dataset.ak),{status:"approved",reviewedAt:serverTimestamp()});await setDoc(doc(db,"users",b.dataset.ak),{role:"designer",kycVerified:true},{merge:true});showToast("KYC approved!");}));
-      tb.querySelectorAll("[data-rk]").forEach(b=>b.addEventListener("click",async()=>{await updateDoc(doc(db,"designer_kyc",b.dataset.rk),{status:"rejected",reviewedAt:serverTimestamp()});showToast("KYC rejected.");}));
+      tb.querySelectorAll("[data-ak]").forEach(b=>b.addEventListener("click",async()=>{
+        await updateDoc(doc(db,"designer_kyc",b.dataset.ak),{status:"approved",reviewedAt:serverTimestamp()});
+        await setDoc(doc(db,"users",b.dataset.ak),{role:"designer",kycVerified:true},{merge:true});
+        showToast("KYC approved & verified badge assigned!");
+      }));
+      tb.querySelectorAll("[data-rk]").forEach(b=>b.addEventListener("click",async()=>{
+        await updateDoc(doc(db,"designer_kyc",b.dataset.rk),{status:"rejected",reviewedAt:serverTimestamp()});
+        await setDoc(doc(db,"users",b.dataset.rk),{kycVerified:false},{merge:true});
+        showToast("KYC rejected.");
+      }));
+
+      $("kycHashesTbody").innerHTML = kycHashes.length ? kycHashes.map(h=>`<tr><td style="font-family:monospace;font-size:0.74rem;">${esc(h.id.slice(0,18))}…</td><td style="font-family:monospace;font-size:0.74rem;">${esc(h.ownerUid||"-")}</td><td><span class="badge b-blue">${esc(h.status||"registered")}</span></td><td>${Number(h.totalCompletedOrders||0)}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">No ID hashes recorded yet.</td></tr>`;
     }
 
     function renderPayouts() {
@@ -546,16 +568,78 @@
     function renderTickets() {
       const tb = $("ticketsTbody");
       tb.innerHTML = tickets.length ? tickets.map(t=>`<tr><td><strong>${esc(t.userName||t.userEmail||"User")}</strong><div class="muted" style="font-size:0.74rem;">${esc(t.orderId||"")}</div></td><td>${esc(t.subject||t.topic||"Ticket")}</td><td><span class="badge ${t.status==="resolved"?"b-green":"b-gold"}">${esc(t.status||"open")}</span></td><td><button class="btn btn-ghost btn-sm" data-tk="${esc(t.id)}">Reply</button></td></tr>`).join("") : `<tr><td colspan="4" class="muted">No tickets.</td></tr>`;
-      tb.querySelectorAll("[data-tk]").forEach(b=>b.addEventListener("click",()=>{const t=tickets.find(x=>x.id===b.dataset.tk);openModal(`Ticket — ${t.subject||"Support"}`,`<p class="muted" style="margin-bottom:10px;white-space:pre-wrap;">${esc(t.message||"")}</p>${t.screenshotData?`<img class="modal-img" src="${esc(t.screenshotData)}"/>`:""}<div class="field"><label>Reply</label><textarea class="textarea" id="tkReply">${esc(t.adminReply||"")}</textarea></div><button class="btn btn-primary" id="tkSaveBtn">Reply & Resolve</button>`);$("tkSaveBtn").addEventListener("click",async()=>{await updateDoc(doc(db,"support_tickets",t.id),{adminReply:$("tkReply").value.trim(),status:"resolved",repliedAt:serverTimestamp()});closeModal();showToast("Resolved!");});}));
+      tb.querySelectorAll("[data-tk]").forEach(b=>b.addEventListener("click",()=>{const t=tickets.find(x=>x.id===b.dataset.tk);openModal(`Ticket — ${t.subject||"Support"}`,`<p class="muted" style="margin-bottom:10px;white-space:pre-wrap;">${esc(t.message||"")}</p>${t.screenshotData?`<img class="modal-img" src="${esc(t.screenshotData)}"/>`:""}<div class="field"><label>Reply</label><textarea class="textarea" id="tkReply">${esc(t.adminReply||"")}</textarea></div><button class="btn btn-primary" id="tkSaveBtn">Reply &amp; Resolve</button>`);$("tkSaveBtn").addEventListener("click",async()=>{await updateDoc(doc(db,"support_tickets",t.id),{adminReply:$("tkReply").value.trim(),status:"resolved",repliedAt:serverTimestamp()});closeModal();showToast("Resolved!");});}));
     }
 
     function renderFlagsAndUsers() {
       $("flagsTbody").innerHTML = flags.length ? flags.slice(0,50).map(f=>`<tr><td><strong>${esc(f.userName||f.userEmail||f.userId)}</strong></td><td>#${esc(f.orderId||"-")}</td><td><span class="badge b-red">${esc(f.reason||"Flag")}</span></td><td class="muted">${esc(f.message||"")}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">No flagged messages.</td></tr>`;
       const ub = $("usersTbody");
-      ub.innerHTML = users.length ? users.map(u=>`<tr><td><strong>${esc(u.name||"User")}</strong><div class="muted" style="font-size:0.74rem;">${esc(u.email||u.id)}</div></td><td><select class="select" data-role="${esc(u.id)}" style="width:auto;padding:4px 8px;font-size:0.78rem;"><option value="client" ${u.role==="client"?"selected":""}>client</option><option value="designer" ${u.role==="designer"?"selected":""}>designer</option><option value="admin" ${u.role==="admin"?"selected":""}>admin</option></select></td><td>${Number(u.strikes||0)}</td><td><span class="badge ${u.banned?"b-red":"b-green"}">${u.banned?"Banned":"Active"}</span></td><td><button class="btn ${u.banned?"btn-primary":"btn-danger"} btn-sm" data-ban="${esc(u.id)}" data-cur="${u.banned?"1":"0"}">${u.banned?"Unban":"Ban"}</button></td></tr>`).join("") : `<tr><td colspan="5" class="muted">No users.</td></tr>`;
+      ub.innerHTML = users.length ? users.map(u=>`
+        <tr>
+          <td><strong>${esc(u.name||"User")}</strong><div class="muted" style="font-size:0.74rem;">${esc(u.email||u.id)}</div></td>
+          <td><select class="select" data-role="${esc(u.id)}" style="width:auto;padding:4px 8px;font-size:0.78rem;"><option value="client" ${u.role==="client"?"selected":""}>client</option><option value="designer" ${u.role==="designer"?"selected":""}>designer</option><option value="admin" ${u.role==="admin"?"selected":""}>admin</option></select></td>
+          <td><input type="checkbox" data-kyc="${esc(u.id)}" ${u.kycVerified?"checked":""} /></td>
+          <td><select class="select" data-dbadge="${esc(u.id)}" style="width:auto;padding:4px 8px;font-size:0.78rem;">${DESIGNER_BADGES.map(b=>`<option value="${b}" ${(u.designerBadge||"")===b?"selected":""}>${b||"None"}</option>`).join("")}</select></td>
+          <td><select class="select" data-cbadge="${esc(u.id)}" style="width:auto;padding:4px 8px;font-size:0.78rem;">${CUSTOMER_BADGES.map(b=>`<option value="${b}" ${(u.customerBadge||"")===b?"selected":""}>${b||"None"}</option>`).join("")}</select></td>
+          <td>${Number(u.strikes||0)}</td>
+          <td><span class="badge ${u.banned?"b-red":"b-green"}">${u.banned?"Banned":"Active"}</span></td>
+          <td><button class="btn ${u.banned?"btn-primary":"btn-danger"} btn-sm" data-ban="${esc(u.id)}" data-cur="${u.banned?"1":"0"}">${u.banned?"Unban":"Ban"}</button></td>
+        </tr>`).join("") : `<tr><td colspan="8" class="muted">No users.</td></tr>`;
       ub.querySelectorAll("[data-role]").forEach(s=>s.addEventListener("change",async()=>{await updateDoc(doc(db,"users",s.dataset.role),{role:s.value});showToast("Role updated.");}));
+      ub.querySelectorAll("[data-kyc]").forEach(cb=>cb.addEventListener("change",async()=>{await setDoc(doc(db,"users",cb.dataset.kyc),{kycVerified:cb.checked},{merge:true});showToast("KYC badge updated.");}));
+      ub.querySelectorAll("[data-dbadge]").forEach(s=>s.addEventListener("change",async()=>{await updateDoc(doc(db,"users",s.dataset.dbadge),{designerBadge:s.value});showToast("Designer badge updated.");}));
+      ub.querySelectorAll("[data-cbadge]").forEach(s=>s.addEventListener("change",async()=>{await updateDoc(doc(db,"users",s.dataset.cbadge),{customerBadge:s.value});showToast("Customer badge updated.");}));
       ub.querySelectorAll("[data-ban]").forEach(b=>b.addEventListener("click",async()=>{const ban=b.dataset.cur!=="1";await updateDoc(doc(db,"users",b.dataset.ban),{banned:ban});showToast(ban?"Banned.":"Unbanned.");}));
     }
+
+    function renderBankAccounts() {
+      const box = $("bankAccountsList");
+      if (!bankAccounts.length) { box.innerHTML = `<div class="muted">No accounts in rotation yet. Add your savings or partner accounts below.</div>`; return; }
+      box.innerHTML = bankAccounts.map((a, i) => `
+        <div class="bank-card ${a.active ? "active-bank" : ""}">
+          <div>
+            <strong>${esc(a.ownerLabel || "Account")}</strong> ${a.active ? `<span class="badge b-green">ACTIVE FOR ESCROW</span>` : `<span class="badge b-gray">STANDBY</span>`}
+            <div class="muted" style="font-size:0.79rem;">${esc(a.bankName)} (${esc(a.branch)}) • ${esc(a.accountName)} • <span style="font-family:monospace;">${esc(a.accountNumber)}</span></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${!a.active ? `<button type="button" class="btn btn-primary btn-sm" data-setbank="${i}">Set Active</button>` : ""}
+            <button type="button" class="btn btn-danger btn-sm" data-delbank="${i}">Remove</button>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll("[data-setbank]").forEach(b => b.addEventListener("click", async () => {
+        const idx = Number(b.dataset.setbank);
+        const updated = bankAccounts.map((acc, i) => ({ ...acc, active: i === idx }));
+        const chosen = updated[idx];
+        await setDoc(doc(db, "site_settings", "payment"), {
+          accounts: updated,
+          bankName: chosen.bankName, branch: chosen.branch, accountName: chosen.accountName, accountNumber: chosen.accountNumber,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast(`Active escrow account switched to ${chosen.ownerLabel}!`);
+      }));
+      box.querySelectorAll("[data-delbank]").forEach(b => b.addEventListener("click", async () => {
+        const idx = Number(b.dataset.delbank);
+        const updated = bankAccounts.filter((_, i) => i !== idx);
+        await setDoc(doc(db, "site_settings", "payment"), { accounts: updated, updatedAt: serverTimestamp() }, { merge: true });
+        showToast("Account removed.");
+      }));
+    }
+
+    $("addBankForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newAcc = {
+        ownerLabel: $("bkOwner").value.trim(), bankName: $("bkName").value.trim(),
+        branch: $("bkBranch").value.trim(), accountName: $("bkAccName").value.trim(),
+        accountNumber: $("bkAccNo").value.trim(), active: bankAccounts.length === 0
+      };
+      const updated = [...bankAccounts, newAcc];
+      const payload = { accounts: updated, updatedAt: serverTimestamp() };
+      if (newAcc.active) { payload.bankName = newAcc.bankName; payload.branch = newAcc.branch; payload.accountName = newAcc.accountName; payload.accountNumber = newAcc.accountNumber; }
+      await setDoc(doc(db, "site_settings", "payment"), payload, { merge: true });
+      $("addBankForm").reset();
+      showToast("Bank account added to rotation!");
+    });
 
     $("evFileInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return; const st = $("evUploadStatus"); st.className = "upload-status"; st.textContent = "Uploading to R2...";
@@ -579,17 +663,14 @@
       showToast("Seasonal theme published live!");
     });
 
-    // Safe banner preview — NO logo.png 404 loop!
     function syncBannerPreview() {
       $("pvBadge").textContent = $("bnBadge").value.trim() || "PROMO";
       $("pvTitle").textContent = $("bnTitle").value.trim() || "Headline";
       $("pvSub").textContent = $("bnSubtitle").value.trim() || "Subtitle";
       $("pvCta").textContent = `${$("bnCtaText").value.trim() || "Explore"} →`;
-      const pvUrl = $("bnImageUrl").value.trim();
-      const pvImg = $("pvImg");
+      const pvUrl = $("bnImageUrl").value.trim(), pvImg = $("pvImg");
       pvImg.onerror = () => { pvImg.onerror = null; pvImg.src = FALLBACK_IMG; };
-      pvImg.style.display = "block";
-      pvImg.src = pvUrl || FALLBACK_IMG;
+      pvImg.style.display = "block"; pvImg.src = pvUrl || FALLBACK_IMG;
     }
     ["bnBadge","bnTitle","bnSubtitle","bnCtaText","bnImageUrl"].forEach(id => $(id).addEventListener("input", syncBannerPreview));
     $("bnFileInput").addEventListener("change", async (e) => {
@@ -612,26 +693,41 @@
 
     function renderPromos() {
       const tb = $("promosTbody");
-      tb.innerHTML = promos.length ? promos.map(p=>`<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.value)} (${esc(p.type||"percent")})</td><td>${Number(p.usedCount||0)} / ${Number(p.maxUses||0)||"∞"}</td><td><span class="badge ${p.active!==false?"b-green":"b-gray"}">${p.active!==false?"Active":"Paused"}</span></td><td><button class="btn btn-danger btn-sm" data-dp="${esc(p.id)}">Delete</button></td></tr>`).join("") : `<tr><td colspan="5" class="muted">No promos.</td></tr>`;
+      tb.innerHTML = promos.length ? promos.map(p=>`<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.value)} (${esc(p.type||"percent")})</td><td>${esc(p.requiredBadge||"Any")}</td><td>${Number(p.usedCount||0)} / ${Number(p.maxUses||0)||"∞"}</td><td><span class="badge ${p.active!==false?"b-green":"b-gray"}">${p.active!==false?"Active":"Paused"}</span></td><td><button class="btn btn-danger btn-sm" data-dp="${esc(p.id)}">Delete</button></td></tr>`).join("") : `<tr><td colspan="6" class="muted">No promos.</td></tr>`;
       tb.querySelectorAll("[data-dp]").forEach(b=>b.addEventListener("click",async()=>{await deleteDoc(doc(db,"promo_codes",b.dataset.dp));showToast("Deleted.");}));
     }
-    $("promoForm").addEventListener("submit", async (e) => { e.preventDefault(); const code = $("promoCode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,""); if (!code) return; await setDoc(doc(db,"promo_codes",code),{code,type:$("promoType").value,value:Number($("promoVal").value),maxUses:Number($("promoMax").value||0),active:true,updatedAt:serverTimestamp()},{merge:true}); $("promoForm").reset(); showToast(`Promo ${code} saved!`); });
+    $("promoForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const code = $("promoCode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,""); if (!code) return;
+      await setDoc(doc(db,"promo_codes",code),{code,type:$("promoType").value,value:Number($("promoVal").value),maxUses:Number($("promoMax").value||0),requiredBadge:$("promoBadgeReq").value,active:true,updatedAt:serverTimestamp()},{merge:true});
+      $("promoForm").reset(); showToast(`Promo ${code} saved!`);
+    });
 
     $("feesForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); const cPct=Number($("feeClientPct").value), dPct=Number($("feeDesignerPct").value), minP=Number($("feeMinPayout").value), clrH=Number($("feeClearHours").value);
-      await setDoc(doc(db,"site_settings","fees"),{clientFeeRate:cPct/100,designerFeeRate:dPct/100,clientFeePct:cPct,designerFeePct:dPct,minPayoutLkr:minP,clearanceHours:clrH,updatedAt:serverTimestamp()},{merge:true});
-      showToast(`Fees updated! Client ${cPct}% • Designer ${dPct}%`);
+      e.preventDefault();
+      const cPct=Number($("feeClientPct").value), dPct=Number($("feeDesignerPct").value), introLim=Number($("feeIntroLimit").value), introPct=Number($("feeIntroPct").value);
+      const minP=Number($("feeMinPayout").value), clrH=Number($("feeClearHours").value);
+      const fDisc = Number($("offerFoundingDisc").value || 0) / 100;
+      const vDisc = Number($("offerVipDisc").value || 0);
+      await setDoc(doc(db,"site_settings","fees"),{
+        clientFeeRate:cPct/100, designerFeeRate:dPct/100, clientFeePct:cPct, designerFeePct:dPct,
+        introOrderLimit:introLim, introDesignerFeeRate:introPct/100, minPayoutLkr:minP, clearanceHours:clrH,
+        levelOffers:{ designer:{ "Founding Designer":{ commissionDiscount:fDisc } }, customer:{ "VIP / Agency":{ discountPct:vDisc } } },
+        updatedAt:serverTimestamp()
+      },{merge:true});
+      showToast(`Fees updated! Intro ${introPct}% (first ${introLim}) → ${dPct}%`);
     });
+
     $("paySettingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await setDoc(doc(db,"site_settings","payment"),{bankName:$("psBankName").value.trim(),branch:$("psBranch").value.trim(),accountName:$("psAccName").value.trim(),accountNumber:$("psAccNo").value.trim(),wiseEmail:$("psWise").value.trim(),payoneerEmail:$("psPayoneer").value.trim(),updatedAt:serverTimestamp()},{merge:true});
-      showToast("Payment details saved!");
+      await setDoc(doc(db,"site_settings","payment"),{ wiseEmail:$("psWise").value.trim(), payoneerEmail:$("psPayoneer").value.trim(), updatedAt:serverTimestamp() },{merge:true});
+      showToast("Global payment emails saved!");
     });
 
     function startListeners() {
       onSnapshot(collection(db,"orders"), s => { orders=s.docs.map(d=>({id:d.id,...d.data()})); renderOverview(); renderOrders(); });
       onSnapshot(collection(db,"gigs"), s => { gigs=s.docs.map(d=>({id:d.id,...d.data()})); renderOverview(); renderGigs(); });
       onSnapshot(collection(db,"designer_kyc"), s => { kycs=s.docs.map(d=>({id:d.id,...d.data()})); renderOverview(); renderKycs(); });
+      onSnapshot(collection(db,"kyc_hashes"), s => { kycHashes=s.docs.map(d=>({id:d.id,...d.data()})); renderKycs(); }, () => {});
       onSnapshot(collection(db,"payouts"), s => { payouts=s.docs.map(d=>({id:d.id,...d.data()})); renderOverview(); renderPayouts(); });
       onSnapshot(collection(db,"promo_codes"), s => { promos=s.docs.map(d=>({id:d.id,...d.data()})); renderPromos(); });
       onSnapshot(collection(db,"support_tickets"), s => { tickets=s.docs.map(d=>({id:d.id,...d.data()})); renderOverview(); renderTickets(); });
@@ -645,13 +741,20 @@
       onSnapshot(doc(db,"site_settings","fees"), s => {
         if (!s.exists()) return; const d=s.data();
         const cPct=d.clientFeePct??Math.round((d.clientFeeRate??0.06)*1000)/10, dPct=d.designerFeePct??Math.round((d.designerFeeRate??0.15)*1000)/10;
-        feeSettings={clientFeeRate:Number(d.clientFeeRate??cPct/100),designerFeeRate:Number(d.designerFeeRate??dPct/100),minPayoutLkr:Number(d.minPayoutLkr??1000),clearanceHours:Number(d.clearanceHours??24)};
-        $("feeClientPct").value=cPct; $("feeDesignerPct").value=dPct; $("feeMinPayout").value=feeSettings.minPayoutLkr; $("feeClearHours").value=feeSettings.clearanceHours;
-        $("topFeeBadge").textContent=`${cPct}% Client • ${dPct}% Designer • ${feeSettings.clearanceHours}h Payout`; renderOverview();
+        const introLim=Number(d.introOrderLimit??10), introPct=Math.round(Number(d.introDesignerFeeRate??0.10)*1000)/10;
+        feeSettings={clientFeeRate:Number(d.clientFeeRate??cPct/100),designerFeeRate:Number(d.designerFeeRate??dPct/100),minPayoutLkr:Number(d.minPayoutLkr??1000),clearanceHours:Number(d.clearanceHours??24),introOrderLimit:introLim,introDesignerFeeRate:introPct/100};
+        $("feeClientPct").value=cPct; $("feeDesignerPct").value=dPct; $("feeIntroLimit").value=introLim; $("feeIntroPct").value=introPct;
+        $("feeMinPayout").value=feeSettings.minPayoutLkr; $("feeClearHours").value=feeSettings.clearanceHours;
+        $("offerFoundingDisc").value=Math.round(Number(d.levelOffers?.designer?.["Founding Designer"]?.commissionDiscount??0.05)*1000)/10;
+        $("offerVipDisc").value=Number(d.levelOffers?.customer?.["VIP / Agency"]?.discountPct??10);
+        $("topFeeBadge").textContent=`${cPct}% Client • ${introPct}%→${dPct}% Designer • ${feeSettings.clearanceHours}h Payout`; renderOverview();
       });
       onSnapshot(doc(db,"site_settings","payment"), s => {
-        if (!s.exists()) return; const d=s.data();
-        $("psBankName").value=d.bankName||"Bank of Ceylon (BOC)"; $("psBranch").value=d.branch||""; $("psAccName").value=d.accountName||""; $("psAccNo").value=d.accountNumber||""; $("psWise").value=d.wiseEmail||""; $("psPayoneer").value=d.payoneerEmail||"";
+        if (!s.exists()) { renderBankAccounts(); return; } const d=s.data();
+        payDoc = { ...payDoc, ...d };
+        bankAccounts = Array.isArray(d.accounts) ? d.accounts : (d.accountNumber ? [{ ownerLabel:"Primary Account", bankName:d.bankName||"Bank", branch:d.branch||"", accountName:d.accountName||"", accountNumber:d.accountNumber, active:true }] : []);
+        $("psWise").value=d.wiseEmail||"lakmalvivo@gmail.com"; $("psPayoneer").value=d.payoneerEmail||"lakmalvivo@gmail.com";
+        renderBankAccounts();
       });
       onSnapshot(doc(db,"site_settings","events"), s => {
         if (!s.exists()) return; const d=s.data();
