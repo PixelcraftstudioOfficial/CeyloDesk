@@ -51,68 +51,17 @@
     h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
     a { color: inherit; text-decoration: none; }
 
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-      width: 100%;
-    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
 
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 70;
-      background: rgba(11, 15, 25, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 13px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      display: inline-flex;
-      align-items: baseline;
-    }
+    .navbar { position: sticky; top: 0; z-index: 70; background: rgba(11, 15, 25, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; display: inline-flex; align-items: baseline; }
     .brand .ceylo, .brand .dot { color: var(--accent); }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .nav-link {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); font-size: 0.88rem; font-weight: 500; }
     .nav-link:hover { color: var(--text); }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
     .btn-primary { background: var(--accent); color: #062117; }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -122,187 +71,51 @@
     .btn-danger:hover { background: var(--danger); color: #fff; }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
 
-    /* Profile Hero Card */
-    .profile-card {
-      margin-top: 28px;
-      background: linear-gradient(135deg, rgba(0, 208, 132, 0.1), rgba(17, 24, 39, 0.96) 55%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      min-width: 0;
-      flex: 1;
-    }
-    .avatar-lg {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #062117;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 3px solid rgba(0, 208, 132, 0.35);
-    }
+    .profile-card { margin-top: 28px; background: linear-gradient(135deg, rgba(0, 208, 132, 0.1), rgba(17, 24, 39, 0.96) 55%); border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .profile-left { display: flex; align-items: center; gap: 20px; min-width: 0; flex: 1; }
+    .avatar-lg { width: 78px; height: 78px; border-radius: 50%; background: var(--accent); color: #062117; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 3px solid rgba(0, 208, 132, 0.35); }
     .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
 
-    .profile-info h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .role-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-strong);
-    }
-    .profile-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .profile-bio {
-      font-size: 0.9rem;
-      color: #CBD5E1;
-      margin-top: 8px;
-      max-width: 640px;
-    }
-    .profile-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .profile-info h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .buyer-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); display: none; }
+    .buyer-pill.show { display: inline-block; }
+    .verified-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: var(--info-soft); color: var(--info); border: 1px solid rgba(56, 189, 248, 0.35); display: none; }
+    .verified-pill.show { display: inline-block; }
 
-    /* KPI Row */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
+    .profile-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .profile-bio { font-size: 0.9rem; color: #CBD5E1; margin-top: 8px; max-width: 640px; }
+    .profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
     .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text); line-height: 1.2; }
     .kpi-val.emerald { color: var(--accent); }
     .kpi-val.gold { color: var(--gold); }
     .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-top: 26px;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .tabs { display: flex; gap: 6px; margin-top: 26px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 12px 18px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
+    .tab-btn { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-family: inherit; font-size: 0.92rem; font-weight: 600; padding: 12px 18px; cursor: pointer; white-space: nowrap; transition: all 0.18s ease; }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-    .tab-count {
-      margin-left: 6px;
-      font-size: 0.74rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-    .tab-btn.active .tab-count {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-count { margin-left: 6px; font-size: 0.74rem; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .tab-btn.active .tab-count { background: var(--accent-soft); color: var(--accent); }
 
     .tab-panel { display: none; padding: 24px 0 60px; }
     .tab-panel.active { display: block; }
 
-    /* Tables / Order Cards */
-    .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
     th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { background: var(--surface-2); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     .order-id { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--accent); font-size: 0.85rem; }
-    .promo-tag {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
+    .promo-tag { display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--gold); }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
     .b-pending { background: var(--gold-soft); color: var(--gold); }
     .b-review { background: var(--info-soft); color: var(--info); }
     .b-progress { background: rgba(167, 139, 250, 0.16); color: #C4B5FD; }
@@ -310,166 +123,47 @@
     .b-completed { background: rgba(0, 208, 132, 0.2); color: var(--accent); }
     .b-cancelled { background: var(--danger-soft); color: var(--danger); }
 
-    /* Saved Gigs Grid */
-    .gig-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .gig-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .gig-cover {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: var(--surface-2);
-      display: block;
-    }
+    .gig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gig-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .gig-cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); display: block; }
     .gig-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .gig-title { font-size: 0.94rem; font-weight: 700; line-height: 1.35; }
-    .gig-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .gig-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Settings Grid */
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .settings-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
     .settings-card h3 { font-size: 1.04rem; margin-bottom: 6px; }
     .settings-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
 
-    .empty-state {
-      text-align: center;
-      padding: 48px 24px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 48px 24px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
     .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1.05rem; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 15, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 120;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120; }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 500px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 500px; padding: 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .modal-head h2 { font-size: 1.2rem; }
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
     .close-btn:hover { color: var(--text); }
 
     .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
     label { font-size: 0.83rem; font-weight: 600; color: #E2E8F0; }
-    input, select, textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
+    input, select, textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     textarea { resize: vertical; min-height: 80px; }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: none;
-      z-index: 150;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 600; display: none; z-index: 150; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
     .toast.show { display: block; }
 
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      background: rgba(17, 24, 39, 0.6);
-      padding: 22px 24px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .footer-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    footer { margin-top: auto; border-top: 1px solid var(--border); background: rgba(17, 24, 39, 0.6); padding: 22px 24px; color: var(--muted); font-size: 0.84rem; }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .gig-grid, .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .kpi-grid, .gig-grid, .settings-grid { grid-template-columns: 1fr; }
-      .profile-left { flex-direction: column; align-items: flex-start; }
-      .profile-card { padding: 20px; }
-    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gig-grid, .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid, .gig-grid, .settings-grid { grid-template-columns: 1fr; } .profile-left { flex-direction: column; align-items: flex-start; } .profile-card { padding: 20px; } }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="CeyloDesk Home">
@@ -485,7 +179,6 @@
   </header>
 
   <main class="container">
-    <!-- Profile Card -->
     <section class="profile-card">
       <div class="profile-left">
         <div id="avatarLg" class="avatar-lg">U</div>
@@ -493,6 +186,8 @@
           <h1>
             <span id="pName">Loading...</span>
             <span id="pRole" class="role-pill">Client</span>
+            <span id="pVerified" class="verified-pill">✓ Verified</span>
+            <span id="pBuyerBadge" class="buyer-pill">★ Buyer</span>
           </h1>
           <div class="profile-meta">
             <span id="pEmail">...</span>
@@ -508,68 +203,24 @@
       </div>
     </section>
 
-    <!-- KPI Stats -->
     <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Orders</div>
-        <div id="kpiTotal" class="kpi-val">0</div>
-        <div class="kpi-sub">All-time CeyloDesk orders</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Active Orders</div>
-        <div id="kpiActive" class="kpi-val gold">0</div>
-        <div class="kpi-sub">In progress or awaiting review</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Completed Orders</div>
-        <div id="kpiCompleted" class="kpi-val emerald">0</div>
-        <div class="kpi-sub">Approved &amp; unlocked deliveries</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Spent</div>
-        <div id="kpiSpent" class="kpi-val" style="font-size:1.2rem;">Rs. 0</div>
-        <div id="kpiSpentSub" class="kpi-sub">LKR / USD tracked separately</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-label">Total Orders</div><div id="kpiTotal" class="kpi-val">0</div><div class="kpi-sub">All-time CeyloDesk orders</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Orders</div><div id="kpiActive" class="kpi-val gold">0</div><div class="kpi-sub">In progress or awaiting review</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val emerald">0</div><div class="kpi-sub">Approved &amp; unlocked deliveries</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Spent</div><div id="kpiSpent" class="kpi-val" style="font-size:1.2rem;">Rs. 0</div><div id="kpiSpentSub" class="kpi-sub">LKR / USD tracked separately</div></div>
     </section>
 
-    <!-- Tabs -->
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="active">
-        Active Orders <span id="cntActive" class="tab-count">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="history">
-        Order History <span id="cntHistory" class="tab-count">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="saved">
-        Saved Gigs <span id="cntSaved" class="tab-count">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="settings">
-        Account Settings
-      </button>
+      <button type="button" class="tab-btn active" data-tab="active">Active Orders <span id="cntActive" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="history">Order History <span id="cntHistory" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="saved">Saved Gigs <span id="cntSaved" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="settings">Account Settings</button>
     </div>
 
-    <!-- Active Orders Panel -->
-    <section id="tab-active" class="tab-panel active">
-      <div id="activeContainer">
-        <div class="empty-state">Loading active orders...</div>
-      </div>
-    </section>
+    <section id="tab-active" class="tab-panel active"><div id="activeContainer"><div class="empty-state">Loading active orders...</div></div></section>
+    <section id="tab-history" class="tab-panel"><div id="historyContainer"><div class="empty-state">Loading order history...</div></div></section>
+    <section id="tab-saved" class="tab-panel"><div id="savedContainer" class="gig-grid"><div class="empty-state" style="grid-column:1/-1;">Loading saved gigs...</div></div></section>
 
-    <!-- History Panel -->
-    <section id="tab-history" class="tab-panel">
-      <div id="historyContainer">
-        <div class="empty-state">Loading order history...</div>
-      </div>
-    </section>
-
-    <!-- Saved Gigs Panel -->
-    <section id="tab-saved" class="tab-panel">
-      <div id="savedContainer" class="gig-grid">
-        <div class="empty-state" style="grid-column:1/-1;">Loading saved gigs...</div>
-      </div>
-    </section>
-
-    <!-- Account Settings Panel -->
     <section id="tab-settings" class="tab-panel">
       <div class="settings-grid">
         <div class="settings-card">
@@ -580,19 +231,16 @@
             <button type="button" id="prefUSD" class="btn btn-outline">USD ($)</button>
           </div>
         </div>
-
         <div class="settings-card">
           <h3>Security &amp; Password</h3>
           <p>Send a password reset link to your registered email address.</p>
           <button type="button" id="resetPassBtn" class="btn btn-outline">Send Password Reset Email</button>
         </div>
-
         <div class="settings-card">
           <h3>Become a Verified Designer</h3>
           <p>Want to sell your design services on CeyloDesk with 24-hour fast payouts?</p>
           <a href="designer-apply.html" class="btn btn-primary">Apply as a Designer</a>
         </div>
-
         <div class="settings-card">
           <h3>Session &amp; Support</h3>
           <p>Need help with an order dispute or payment slip? Visit our Support Center.</p>
@@ -605,7 +253,6 @@
     </section>
   </main>
 
-  <!-- Edit Profile Modal -->
   <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <div class="modal-box">
       <div class="modal-head">
@@ -613,22 +260,10 @@
         <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">×</button>
       </div>
       <form id="editProfileForm">
-        <div class="form-group">
-          <label for="fName">Display Name *</label>
-          <input type="text" id="fName" required maxlength="60" />
-        </div>
-        <div class="form-group">
-          <label for="fCity">City</label>
-          <input type="text" id="fCity" placeholder="e.g., Kandy, Colombo" maxlength="50" />
-        </div>
-        <div class="form-group">
-          <label for="fCountry">Country</label>
-          <input type="text" id="fCountry" placeholder="e.g., Sri Lanka, USA" maxlength="50" />
-        </div>
-        <div class="form-group">
-          <label for="fBio">Short Bio / Brand Note</label>
-          <textarea id="fBio" placeholder="Tell designers about your business or preferred style..." maxlength="220"></textarea>
-        </div>
+        <div class="form-group"><label for="fName">Display Name *</label><input type="text" id="fName" required maxlength="60" /></div>
+        <div class="form-group"><label for="fCity">City</label><input type="text" id="fCity" placeholder="e.g., Kandy, Colombo" maxlength="50" /></div>
+        <div class="form-group"><label for="fCountry">Country</label><input type="text" id="fCountry" placeholder="e.g., Sri Lanka, USA" maxlength="50" /></div>
+        <div class="form-group"><label for="fBio">Short Bio / Brand Note</label><textarea id="fBio" placeholder="Tell designers about your business or preferred style..." maxlength="220"></textarea></div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
           <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
           <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
@@ -643,68 +278,36 @@
     <div class="footer-inner">
       <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
       <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="terms.html">Terms &amp; Policies</a>
-        <a href="support.html">Support</a>
+        <a href="index.html">Home</a><a href="explore.html">Explore</a><a href="terms.html">Terms &amp; Policies</a><a href="support.html">Support</a>
       </div>
     </div>
   </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signOut,
-      updateProfile, sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc,
-      collection, query, where, onSnapshot
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signOut, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-      authDomain: "ceylodesk.firebaseapp.com",
-      projectId: "ceylodesk",
-      storageBucket: "ceylodesk.firebasestorage.app",
-      messagingSenderId: "668943767347",
-      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-      measurementId: "G-3KVGMPNH0W"
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain: "ceylodesk.firebaseapp.com", projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app", messagingSenderId: "668943767347", appId: "1:668943767347:web:63f7f953d9479e5f8d5046", measurementId: "G-3KVGMPNH0W"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    let currentUser = null, userDocData = {}, unsubOrders = null;
 
-    let currentUser = null;
-    let userDocData = {};
-    let unsubOrders = null;
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
+    function escapeHtml(str = "") { return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // Tabs switching
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${target}`).classList.add('active');
+        btn.classList.add('active'); document.getElementById(`tab-${target}`).classList.add('active');
       });
     });
 
-    // Currency preferences
     function refreshCurrencyPrefs() {
       const curr = localStorage.getItem('cd_currency') || 'LKR';
       document.getElementById('prefLKR').style.borderColor = curr === 'LKR' ? 'var(--accent)' : 'var(--border)';
@@ -712,40 +315,20 @@
       document.getElementById('prefUSD').style.borderColor = curr === 'USD' ? 'var(--accent)' : 'var(--border)';
       document.getElementById('prefUSD').style.color = curr === 'USD' ? 'var(--accent)' : 'var(--text)';
     }
-    document.getElementById('prefLKR').addEventListener('click', () => {
-      localStorage.setItem('cd_currency', 'LKR');
-      refreshCurrencyPrefs();
-      loadSavedGigs();
-      showToast('Default currency set to LKR (Rs.)');
-    });
-    document.getElementById('prefUSD').addEventListener('click', () => {
-      localStorage.setItem('cd_currency', 'USD');
-      refreshCurrencyPrefs();
-      loadSavedGigs();
-      showToast('Default currency set to USD ($)');
-    });
+    document.getElementById('prefLKR').addEventListener('click', () => { localStorage.setItem('cd_currency', 'LKR'); refreshCurrencyPrefs(); loadSavedGigs(); showToast('Default currency set to LKR (Rs.)'); });
+    document.getElementById('prefUSD').addEventListener('click', () => { localStorage.setItem('cd_currency', 'USD'); refreshCurrencyPrefs(); loadSavedGigs(); showToast('Default currency set to USD ($)'); });
     refreshCurrencyPrefs();
 
-    // Logout handlers
-    async function handleLogout() {
-      await signOut(auth);
-      window.location.href = 'index.html';
-    }
+    async function handleLogout() { await signOut(auth); window.location.href = 'index.html'; }
     document.getElementById('topLogoutBtn').addEventListener('click', handleLogout);
     document.getElementById('settingsLogoutBtn').addEventListener('click', handleLogout);
 
-    // Password reset
     document.getElementById('resetPassBtn').addEventListener('click', async () => {
       if (!currentUser?.email) return;
-      try {
-        await sendPasswordResetEmail(auth, currentUser.email);
-        showToast('Password reset link sent to ' + currentUser.email);
-      } catch (err) {
-        showToast('Could not send reset email: ' + err.message);
-      }
+      try { await sendPasswordResetEmail(auth, currentUser.email); showToast('Password reset link sent to ' + currentUser.email); }
+      catch (err) { showToast('Could not send reset email: ' + err.message); }
     });
 
-    // Edit Profile Modal
     const modal = document.getElementById('editModal');
     function openModal() {
       document.getElementById('fName').value = userDocData.name || currentUser?.displayName || '';
@@ -761,32 +344,16 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
     document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
+      e.preventDefault(); if (!currentUser) return;
       const saveBtn = document.getElementById('saveProfileBtn');
-      const name = document.getElementById('fName').value.trim();
-      const city = document.getElementById('fCity').value.trim();
-      const country = document.getElementById('fCountry').value.trim();
-      const bio = document.getElementById('fBio').value.trim();
-
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'Saving...';
+      const name = document.getElementById('fName').value.trim(), city = document.getElementById('fCity').value.trim(), country = document.getElementById('fCountry').value.trim(), bio = document.getElementById('fBio').value.trim();
+      saveBtn.disabled = true; saveBtn.textContent = 'Saving...';
       try {
-        await setDoc(doc(db, 'users', currentUser.uid), {
-          name, city, country, bio
-        }, { merge: true });
+        await setDoc(doc(db, 'users', currentUser.uid), { name, city, country, bio }, { merge: true });
         await updateProfile(currentUser, { displayName: name });
         userDocData = { ...userDocData, name, city, country, bio };
-        renderProfile();
-        closeModal();
-        showToast('Profile updated successfully!');
-      } catch (err) {
-        console.error(err);
-        showToast('Failed to update profile.');
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Save Changes';
-      }
+        renderProfile(); closeModal(); showToast('Profile updated successfully!');
+      } catch { showToast('Failed to update profile.'); } finally { saveBtn.disabled = false; saveBtn.textContent = 'Save Changes'; }
     });
 
     function renderProfile() {
@@ -794,27 +361,21 @@
       const role = userDocData.role || 'client';
       document.getElementById('pName').textContent = name;
       document.getElementById('pRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+      const vPill = document.getElementById('pVerified');
+      vPill.classList.toggle('show', Boolean(userDocData.kycVerified));
+      const bPill = document.getElementById('pBuyerBadge');
+      if (userDocData.customerBadge) { bPill.textContent = `★ ${userDocData.customerBadge}`; bPill.classList.add('show'); }
+      else bPill.classList.remove('show');
+
       document.getElementById('pEmail').textContent = currentUser?.email || '';
-
       const locParts = [userDocData.city, userDocData.country].filter(Boolean);
-      document.getElementById('pLocation').textContent = locParts.length
-        ? `📍 ${locParts.join(', ')}`
-        : '📍 Location not set';
-
-      const createdTime = currentUser?.metadata?.creationTime
-        ? new Date(currentUser.metadata.creationTime).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-        : '2026';
+      document.getElementById('pLocation').textContent = locParts.length ? `📍 ${locParts.join(', ')}` : '📍 Location not set';
+      const createdTime = currentUser?.metadata?.creationTime ? new Date(currentUser.metadata.creationTime).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '2026';
       document.getElementById('pJoined').textContent = `Member since ${createdTime}`;
-
-      document.getElementById('pBio').textContent =
-        userDocData.bio || 'Add a short bio so designers know your brand style and project goals.';
-
+      document.getElementById('pBio').textContent = userDocData.bio || 'Add a short bio so designers know your brand style and project goals.';
       const av = document.getElementById('avatarLg');
-      if (currentUser?.photoURL) {
-        av.innerHTML = `<img src="${escapeHtml(currentUser.photoURL)}" alt="${escapeHtml(name)}" />`;
-      } else {
-        av.textContent = name.charAt(0).toUpperCase();
-      }
+      if (currentUser?.photoURL) av.innerHTML = `<img src="${escapeHtml(currentUser.photoURL)}" alt="${escapeHtml(name)}" />`;
+      else av.textContent = name.charAt(0).toUpperCase();
     }
 
     function statusBadge(status = '') {
@@ -835,178 +396,68 @@
 
     function buildOrdersTable(list, isHistory = false) {
       if (!list.length) {
-        return `
-          <div class="empty-state">
-            <h3>${isHistory ? 'No completed orders yet' : 'No active orders right now'}</h3>
-            <p style="margin-bottom:14px;">${isHistory ? 'Your finished projects will appear here once you approve delivery.' : 'Explore verified Sri Lankan designers to start your first project.'}</p>
-            <a href="index.html" class="btn btn-primary">Browse Gigs</a>
-          </div>
-        `;
+        return `<div class="empty-state"><h3>${isHistory ? 'No completed orders yet' : 'No active orders right now'}</h3><p style="margin-bottom:14px;">${isHistory ? 'Your finished projects will appear here once you approve delivery.' : 'Explore verified Sri Lankan designers to start your first project.'}</p><a href="index.html" class="btn btn-primary">Browse Gigs</a></div>`;
       }
-
-      return `
-        <div class="table-card">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Order ID</th>
-                  <th>Service</th>
-                  <th>Package</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${list.map((o) => `
-                  <tr>
-                    <td><span class="order-id">${escapeHtml(o.id)}</span></td>
-                    <td>
-                      <div style="font-weight:600;color:var(--text);">${escapeHtml(o.gigTitle || 'Design Order')}</div>
-                      <div style="font-size:0.78rem;color:var(--muted);">
-                        ${escapeHtml(o.paymentMethod || 'Escrow')}
-                        ${o.promoCode ? `<span class="promo-tag">PROMO: ${escapeHtml(o.promoCode)}</span>` : ''}
-                      </div>
-                    </td>
-                    <td style="text-transform:capitalize;">${escapeHtml(o.package || o.tier || 'Standard')}</td>
-                    <td style="font-weight:700;">${formatOrderTotal(o)}</td>
-                    <td>${statusBadge(o.status)}</td>
-                    <td>
-                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Open Room</a>
-                        ${isHistory && o.gigId ? `<a href="gig.html?id=${encodeURIComponent(o.gigId)}" class="btn btn-outline btn-sm">Re-order</a>` : ''}
-                      </div>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      return `<div class="table-card"><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Service</th><th>Package</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>${list.map((o) => `<tr><td><span class="order-id">${escapeHtml(o.id)}</span></td><td><div style="font-weight:600;color:var(--text);">${escapeHtml(o.gigTitle || 'Design Order')}</div><div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(o.paymentMethod || 'Escrow')}${o.promoCode ? `<span class="promo-tag">PROMO: ${escapeHtml(o.promoCode)}</span>` : ''}</div></td><td style="text-transform:capitalize;">${escapeHtml(o.package || o.tier || 'Standard')}</td><td style="font-weight:700;">${formatOrderTotal(o)}</td><td>${statusBadge(o.status)}</td><td><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Open Room</a>${isHistory && o.gigId ? `<a href="gig.html?id=${encodeURIComponent(o.gigId)}" class="btn btn-outline btn-sm">Re-order</a>` : ''}</div></td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
     function listenOrders(uid) {
       if (unsubOrders) unsubOrders();
       const q = query(collection(db, 'orders'), where('clientId', '==', uid));
       unsubOrders = onSnapshot(q, (snap) => {
-        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        all.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
+        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         const active = all.filter((o) => !['completed', 'cancelled', 'refunded'].includes((o.status || '').toLowerCase()));
         const history = all.filter((o) => ['completed', 'cancelled', 'refunded'].includes((o.status || '').toLowerCase()));
-
-        // Separate USD & LKR spending accurately
-        let spentLKR = 0;
-        let spentUSD = 0;
+        let spentLKR = 0, spentUSD = 0;
         all.forEach((o) => {
           if (['cancelled', 'refunded'].includes((o.status || '').toLowerCase())) return;
           const amt = Number(o.totalAmount ?? o.clientTotal ?? o.price ?? 0);
-          if ((o.currency || 'LKR').toUpperCase() === 'USD') spentUSD += amt;
-          else spentLKR += amt;
+          if ((o.currency || 'LKR').toUpperCase() === 'USD') spentUSD += amt; else spentLKR += amt;
         });
-
         document.getElementById('kpiTotal').textContent = all.length;
         document.getElementById('kpiActive').textContent = active.length;
         document.getElementById('kpiCompleted').textContent = all.filter((o) => (o.status || '').toLowerCase() === 'completed').length;
-
         const spentParts = [];
         if (spentLKR > 0 || spentUSD === 0) spentParts.push(`Rs. ${spentLKR.toLocaleString()}`);
         if (spentUSD > 0) spentParts.push(`$${spentUSD.toLocaleString()}`);
         document.getElementById('kpiSpent').textContent = spentParts.join(' • ');
-
         document.getElementById('cntActive').textContent = active.length;
         document.getElementById('cntHistory').textContent = history.length;
-
         document.getElementById('activeContainer').innerHTML = buildOrdersTable(active, false);
         document.getElementById('historyContainer').innerHTML = buildOrdersTable(history, true);
-      }, (err) => {
-        console.error('Orders error:', err);
-        document.getElementById('activeContainer').innerHTML = '<div class="empty-state">Unable to load orders right now.</div>';
       });
     }
 
     window.removeSaved = function(gigId) {
       const saved = new Set(JSON.parse(localStorage.getItem('cd_saved_gigs') || '[]'));
-      saved.delete(gigId);
-      localStorage.setItem('cd_saved_gigs', JSON.stringify([...saved]));
-      loadSavedGigs();
-      showToast('Removed from Saved Gigs');
+      saved.delete(gigId); localStorage.setItem('cd_saved_gigs', JSON.stringify([...saved]));
+      loadSavedGigs(); showToast('Removed from Saved Gigs');
     };
 
     async function loadSavedGigs() {
       const ids = JSON.parse(localStorage.getItem('cd_saved_gigs') || '[]');
       const container = document.getElementById('savedContainer');
       document.getElementById('cntSaved').textContent = ids.length;
-
-      if (!ids.length) {
-        container.innerHTML = `
-          <div class="empty-state" style="grid-column:1/-1;">
-            <h3>No saved gigs yet</h3>
-            <p style="margin-bottom:14px;">Tap the ♥ icon on any gig on the homepage to save it for later.</p>
-            <a href="index.html" class="btn btn-primary">Explore Gigs</a>
-          </div>
-        `;
-        return;
-      }
-
-      const curr = localStorage.getItem('cd_currency') || 'LKR';
-      const cards = [];
+      if (!ids.length) { container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No saved gigs yet</h3><p style="margin-bottom:14px;">Tap the ♥ icon on any gig on the homepage to save it for later.</p><a href="index.html" class="btn btn-primary">Explore Gigs</a></div>`; return; }
+      const curr = localStorage.getItem('cd_currency') || 'LKR', cards = [];
       for (const id of ids) {
         try {
-          const snap = await getDoc(doc(db, 'gigs', id));
-          if (!snap.exists()) continue;
+          const snap = await getDoc(doc(db, 'gigs', id)); if (!snap.exists()) continue;
           const g = { id: snap.id, ...snap.data() };
           const cover = g.coverImage || g.cover || g.image || 'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
-          const basic = g.packages?.basic || {};
-          const usd = Number(basic.usd ?? g.priceUSD ?? 0);
-          const lkr = Number(basic.lkr ?? g.priceLKR ?? (usd ? usd * 300 : 0));
+          const basic = g.packages?.basic || {}, usd = Number(basic.usd ?? g.priceUSD ?? 0), lkr = Number(basic.lkr ?? g.priceLKR ?? (usd ? usd * 300 : 0));
           const priceStr = curr === 'USD' ? `$${usd.toLocaleString()}` : `Rs. ${lkr.toLocaleString()}`;
-
-          cards.push(`
-            <article class="gig-card">
-              <a href="gig.html?id=${encodeURIComponent(g.id)}">
-                <img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title || 'Gig')}" class="gig-cover" />
-              </a>
-              <div class="gig-body">
-                <div style="font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;">${escapeHtml(g.category || 'Design')}</div>
-                <a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title || 'Untitled Gig')}</a>
-                <div class="gig-footer">
-                  <strong style="font-family:'Plus Jakarta Sans',sans-serif;">${priceStr}</strong>
-                  <div style="display:flex;gap:6px;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="removeSaved('${escapeHtml(g.id)}')">Remove</button>
-                    <a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-primary btn-sm">View</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `);
-        } catch {
-          // Skip unavailable gig
-        }
+          cards.push(`<article class="gig-card"><a href="gig.html?id=${encodeURIComponent(g.id)}"><img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title || 'Gig')}" class="gig-cover" /></a><div class="gig-body"><div style="font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;">${escapeHtml(g.category || 'Design')}</div><a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title || 'Untitled Gig')}</a><div class="gig-footer"><strong style="font-family:'Plus Jakarta Sans',sans-serif;">${priceStr}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="removeSaved('${escapeHtml(g.id)}')">Remove</button><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-primary btn-sm">View</a></div></div></div></article>`);
+        } catch {}
       }
-
-      container.innerHTML = cards.length
-        ? cards.join('')
-        : '<div class="empty-state" style="grid-column:1/-1;">Saved gigs could not be found.</div>';
+      container.innerHTML = cards.length ? cards.join('') : '<div class="empty-state" style="grid-column:1/-1;">Saved gigs could not be found.</div>';
     }
 
     onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.href = 'auth.html?next=client-dashboard.html';
-        return;
-      }
+      if (!user) { window.location.href = 'auth.html?next=client-dashboard.html'; return; }
       currentUser = user;
-      try {
-        const uSnap = await getDoc(doc(db, 'users', user.uid));
-        userDocData = uSnap.exists() ? uSnap.data() : {};
-      } catch {
-        userDocData = {};
-      }
-      renderProfile();
-      listenOrders(user.uid);
-      loadSavedGigs();
+      try { const uSnap = await getDoc(doc(db, 'users', user.uid)); userDocData = uSnap.exists() ? uSnap.data() : {}; } catch { userDocData = {}; }
+      renderProfile(); listenOrders(user.uid); loadSavedGigs();
     });
   </script>
 </body>
