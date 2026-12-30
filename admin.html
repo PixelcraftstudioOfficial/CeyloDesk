@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Admin Control Tower — ceylodesk.</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,54 +21,64 @@
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font-family: inherit; }
 
-    .gate-box { max-width: 480px; margin: 100px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; text-align: center; }
+    .gate-box { max-width: 480px; margin: 90px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; }
     .gate-box h2 { margin-bottom: 8px; }
     .gate-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
 
     .app-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
-    @media (max-width: 960px) { .app-shell { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,0.65); backdrop-filter: blur(2px); }
+    .drawer-backdrop.open { display: block; }
 
-    .sidebar { background: #0D1322; border-right: 1px solid var(--border); padding: 18px 13px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .sidebar { background: #0D1322; border-right: 1px solid var(--border); padding: 18px 13px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; z-index: 70; }
     .brand { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.03em; padding: 4px 10px 12px; display: flex; align-items: center; justify-content: space-between; }
     .brand .c-green { color: var(--accent); }
     .admin-pill { font-size: 0.63rem; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .nav-section { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; padding: 10px 12px 4px; }
 
-    .nav-btn { width: 100%; background: transparent; border: 1px solid transparent; color: var(--muted); padding: 9px 11px; border-radius: 10px; font-size: 0.83rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
+    .nav-btn { width: 100%; background: transparent; border: 1px solid transparent; color: var(--muted); padding: 10px 11px; min-height: 40px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
     .nav-btn:hover { color: var(--text); background: var(--surface); }
     .nav-btn.active { background: rgba(0,208,132,0.14); color: var(--accent); border-color: rgba(0,208,132,0.35); }
     .nav-count { font-size: 0.68rem; background: var(--danger); color: #fff; padding: 1px 7px; border-radius: 999px; font-weight: 700; display: none; }
     .nav-count.show { display: inline-block; }
     .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
 
-    .main { padding: 24px 26px 64px; max-width: 1320px; width: 100%; }
-    @media (max-width: 640px) { .main { padding: 16px 14px 48px; } }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .top-bar h1 { font-size: 1.5rem; font-weight: 800; }
+    .menu-toggle-btn { display: none; }
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; left: -272px; top: 0; bottom: 0; height: 100dvh; width: 264px; transition: left 0.2s ease; }
+      .sidebar.open { left: 0; }
+      .menu-toggle-btn { display: inline-flex; }
+    }
+
+    .main { padding: 20px 24px calc(68px + env(safe-area-inset-bottom)); max-width: 1320px; width: 100%; }
+    @media (max-width: 640px) { .main { padding: 14px 12px calc(68px + env(safe-area-inset-bottom)); } }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .top-bar h1 { font-size: clamp(1.18rem, 4vw, 1.5rem); font-weight: 800; }
     .muted { color: var(--muted); font-size: 0.84rem; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px; }
-    .kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 1.38rem; font-weight: 800; margin-top: 5px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; }
+    .kpi-label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; margin-top: 5px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
     .val-green { color: var(--accent); } .val-gold { color: var(--gold); } .val-info { color: var(--info); } .val-purple { color: #C084FC; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .card-title { font-size: 1.02rem; font-weight: 700; }
+    .card-title { font-size: 1rem; font-weight: 700; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 9px 14px; min-height: 40px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062118; }
     .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border-light); }
     .btn-gold { background: rgba(245,158,11,0.16); color: var(--gold); border-color: rgba(245,158,11,0.45); }
     .btn-danger { background: rgba(239,68,68,0.14); color: #FCA5A5; border-color: rgba(239,68,68,0.4); }
-    .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 7px; }
+    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.75rem; border-radius: 7px; }
 
-    .input, .textarea, .select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; outline: none; }
+    .input, .textarea, .select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; font-size: 16px; outline: none; }
+    @media (min-width: 961px) { .input, .textarea, .select { font-size: 0.85rem; } }
     .textarea { resize: vertical; min-height: 76px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
@@ -76,8 +86,8 @@
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 720px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.82rem; }
     th, td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
     tr:last-child td { border-bottom: none; }
@@ -93,7 +103,7 @@
     .tab-pane.active { display: block; }
     .cat-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .cat-item { display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border-light); padding: 6px 10px 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-    .cat-del { background: rgba(239,68,68,0.2); color: #FCA5A5; border: none; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; }
+    .cat-del { background: rgba(239,68,68,0.2); color: #FCA5A5; border: none; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; }
 
     .upload-box { border: 1.5px dashed var(--border-light); border-radius: 12px; padding: 15px; background: var(--bg); text-align: center; cursor: pointer; display: block; }
     .upload-box input[type="file"] { display: none; }
@@ -102,28 +112,28 @@
     .upload-status.ok { color: var(--accent); font-weight: 600; }
     .upload-status.err { color: #FCA5A5; font-weight: 600; }
 
-    .banner-preview { border-radius: 16px; border: 1px solid rgba(0,208,132,0.35); background: linear-gradient(135deg, #0D1B2A 0%, #0F2922 100%); padding: 20px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: center; }
+    .banner-preview { border-radius: 16px; border: 1px solid rgba(0,208,132,0.35); background: linear-gradient(135deg, #0D1B2A 0%, #0F2922 100%); padding: 18px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: center; }
     @media (max-width: 720px) { .banner-preview { grid-template-columns: 1fr; } }
     .banner-preview img { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: var(--bg); }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .preset-btn { background: var(--bg); border: 1.5px solid var(--border-light); border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer; text-align: left; }
     .preset-btn.active, .preset-btn:hover { border-color: var(--accent); background: var(--surface-2); }
     .swatch { width: 24px; height: 24px; border-radius: 50%; margin-bottom: 6px; border: 2px solid rgba(255,255,255,0.2); }
 
-    .ev-gig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+    .ev-gig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
     .ev-gig-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; padding: 6px 8px; border-radius: 8px; background: var(--surface); cursor: pointer; }
 
     .bank-card { background: var(--surface-2); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
     .bank-card.active-bank { border-color: var(--accent); background: rgba(0,208,132,0.08); }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border-light); border-radius: 16px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; }
+    .modal { background: var(--surface); border: 1px solid var(--border-light); border-radius: 16px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 12px; }
+    .modal-img { width: 100%; max-height: 340px; object-fit: contain; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 12px; }
 
-    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 99; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 11px 16px; border-radius: 11px; font-size: 0.84rem; display: none; }
+    .toast { position: fixed; bottom: 20px; left: 14px; right: 14px; max-width: 420px; margin-left: auto; z-index: 99; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 11px 16px; border-radius: 11px; font-size: 0.84rem; display: none; }
     .toast.show { display: block; }
     .toast.ok { border-color: var(--accent); }
     .toast.err { border-color: var(--danger); color: #FCA5A5; }
@@ -136,8 +146,10 @@
     <a href="index.html" class="btn btn-primary" id="gateBtn" style="display:none;">Back to Marketplace</a>
   </div>
 
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
   <div id="adminShell" class="app-shell" style="display:none;">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="brand"><span><span class="c-green">ceylo</span>desk<span class="c-green">.</span></span><span class="admin-pill">ADMIN</span></div>
       <div class="nav-section">Operations</div>
       <button class="nav-btn active" data-tab="overview">📊 Overview &amp; Growth</button>
@@ -164,18 +176,21 @@
 
     <main class="main">
       <div class="top-bar">
-        <div><h1 id="pageTitle">Overview &amp; Live Growth</h1><p class="muted" id="adminEmailText">Solo-Founder Control Tower</p></div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="muted" id="topFeeBadge" style="font-size:0.78rem;">6% Client • 15% Designer • 24h Payout</span>
-          <button class="btn btn-ghost btn-sm" id="exportCsvBtn">⬇ Export Orders CSV</button>
+        <div class="top-left">
+          <button type="button" class="btn btn-ghost btn-sm menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle Menu">☰ Menu</button>
+          <div><h1 id="pageTitle">Overview &amp; Live Growth</h1><p class="muted" id="adminEmailText">Solo-Founder Control Tower</p></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="muted" id="topFeeBadge" style="font-size:0.76rem;">6% Client • 15% Designer • 24h Payout</span>
+          <button class="btn btn-ghost btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
         </div>
       </div>
 
       <!-- 1. OVERVIEW -->
       <section class="tab-pane active" id="tab-overview">
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Total Registered Users</div><div class="kpi-val val-purple" id="kpiTotalUsers">0</div><div class="kpi-sub" id="kpiUsersSplit">0 clients • 0 designers</div></div>
-          <div class="kpi-card"><div class="kpi-label">New Signups Today</div><div class="kpi-val val-info" id="kpiNewToday">0</div><div class="kpi-sub" id="kpiNew7d">0 in last 7 days</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Users</div><div class="kpi-val val-purple" id="kpiTotalUsers">0</div><div class="kpi-sub" id="kpiUsersSplit">0 clients • 0 designers</div></div>
+          <div class="kpi-card"><div class="kpi-label">New Today</div><div class="kpi-val val-info" id="kpiNewToday">0</div><div class="kpi-sub" id="kpiNew7d">0 in last 7 days</div></div>
           <div class="kpi-card"><div class="kpi-label">Verified Designers</div><div class="kpi-val val-green" id="kpiDesigners">0</div><div class="kpi-sub" id="kpiActiveGigs">0 active gigs</div></div>
           <div class="kpi-card"><div class="kpi-label">Action Needed</div><div class="kpi-val val-gold" id="kpiActionNeeded">0</div><div class="kpi-sub">Slips, KYCs, Payouts &amp; Tickets</div></div>
         </div>
@@ -183,7 +198,7 @@
           <div class="kpi-card"><div class="kpi-label">Net Profit (LKR)</div><div class="kpi-val val-green" id="kpiProfitLkr">Rs. 0</div><div class="kpi-sub" id="kpiProfitLkrSub">Client fee + comm − promos</div></div>
           <div class="kpi-card"><div class="kpi-label">Net Profit (USD)</div><div class="kpi-val val-green" id="kpiProfitUsd">$0.00</div><div class="kpi-sub" id="kpiProfitUsdSub">Client fee + comm − promos</div></div>
           <div class="kpi-card"><div class="kpi-label">Total Orders</div><div class="kpi-val val-info" id="kpiTotalOrders">0</div><div class="kpi-sub" id="kpiCompletedOrders">0 completed</div></div>
-          <div class="kpi-card"><div class="kpi-label">Active Event / Theme</div><div class="kpi-val val-gold" id="kpiLiveEvent" style="font-size:1.05rem;">None</div><div class="kpi-sub" id="kpiLiveTheme">Theme: default</div></div>
+          <div class="kpi-card"><div class="kpi-label">Active Event / Theme</div><div class="kpi-val val-gold" id="kpiLiveEvent" style="font-size:1.02rem;">None</div><div class="kpi-sub" id="kpiLiveTheme">Theme: default</div></div>
         </div>
         <div class="card"><div class="card-head"><div class="card-title">Order Pipeline Breakdown</div></div><div style="height:260px;position:relative;"><canvas id="revChart"></canvas></div></div>
       </section>
@@ -245,16 +260,16 @@
       <!-- 8. EVENTS -->
       <section class="tab-pane" id="tab-events">
         <div class="card">
-          <div class="card-head"><div class="card-title">🎪 Event / "Designer පොළ" Manager (<code>site_settings/events</code>)</div><span class="r2-pill">⚡ Cloudflare R2 • events/</span></div>
+          <div class="card-head"><div class="card-title">🎪 Event / "Designer පොළ" Manager</div><span class="r2-pill">⚡ R2 • events/</span></div>
           <form id="eventForm">
             <div class="form-grid-3">
               <div class="field"><label>Status</label><select class="select" id="evActive"><option value="false">Inactive (Hidden)</option><option value="true">LIVE NOW (Visible)</option></select></div>
               <div class="field"><label>Badge Label</label><input class="input" id="evBadge" placeholder="DESIGNER පොළ 2026" /></div>
-              <div class="field"><label>Ends At (Countdown)</label><input class="input" type="datetime-local" id="evEndAt" /></div>
+              <div class="field"><label>Ends At</label><input class="input" type="datetime-local" id="evEndAt" /></div>
             </div>
             <div class="form-grid-2">
               <div class="field"><label>Event Title</label><input class="input" id="evTitle" placeholder="Avurudu Designer Pola" /></div>
-              <div class="field"><label>Promo Code (Optional)</label><input class="input" id="evPromoCode" placeholder="AVURUDU20" /></div>
+              <div class="field"><label>Promo Code</label><input class="input" id="evPromoCode" placeholder="AVURUDU20" /></div>
             </div>
             <div class="field"><label>Description</label><textarea class="textarea" id="evDesc"></textarea></div>
             <div class="field"><label>Event Banner Image (R2 → <code>events/</code>)</label><label class="upload-box"><input type="file" id="evFileInput" accept="image/*" /><div style="font-weight:700;font-size:0.86rem;">☁️ Upload Event Banner to R2</div></label><div class="upload-status" id="evUploadStatus"></div></div>
@@ -268,7 +283,7 @@
       <!-- 9. THEMES -->
       <section class="tab-pane" id="tab-themes">
         <div class="card">
-          <div class="card-head"><div class="card-title">🎨 Seasonal Theme &amp; Festive Customizer (<code>site_settings/theme</code>)</div></div>
+          <div class="card-head"><div class="card-title">🎨 Seasonal Theme &amp; Festive Customizer</div></div>
           <div class="preset-grid">
             <button type="button" class="preset-btn" data-preset="default" data-accent="#00D084" data-effect="none" data-bar=""><div class="swatch" style="background:#00D084;"></div><div style="font-weight:700;font-size:0.82rem;">Default Emerald</div><div class="muted" style="font-size:0.72rem;">Classic CeyloDesk</div></button>
             <button type="button" class="preset-btn" data-preset="avurudu" data-accent="#F59E0B" data-effect="sparkles" data-bar="🌞 සුබ අලුත් අවුරුද්දක්! Special Avurudu Design Deals are live now!"><div class="swatch" style="background:linear-gradient(135deg,#F59E0B,#EA580C);"></div><div style="font-weight:700;font-size:0.82rem;">Avurudu Gold</div><div class="muted" style="font-size:0.72rem;">Warm Gold + Sparkles</div></button>
@@ -279,11 +294,11 @@
           <form id="themeForm">
             <div class="form-grid-3">
               <div class="field"><label>Theme Preset Key</label><input class="input" id="thPreset" value="default" /></div>
-              <div class="field"><label>Accent Color</label><input class="input" type="color" id="thAccent" value="#00D084" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Accent Color</label><input class="input" type="color" id="thAccent" value="#00D084" style="height:42px;padding:4px;" /></div>
               <div class="field"><label>Seasonal Effect</label><select class="select" id="thEffect"><option value="none">None (Clean)</option><option value="snow">Gentle Snowflakes</option><option value="sparkles">Gold Sparkles</option></select></div>
             </div>
-            <div class="field"><label>Top Announcement Bar Text (Empty to hide)</label><input class="input" id="thBarText" /></div>
-            <div class="field"><label>Maintenance / Pause New Orders?</label><select class="select" id="thPauseOrders"><option value="false">No — Open Normally</option><option value="true">Yes — Pause New Orders</option></select></div>
+            <div class="field"><label>Top Announcement Bar Text</label><input class="input" id="thBarText" /></div>
+            <div class="field"><label>Pause New Orders?</label><select class="select" id="thPauseOrders"><option value="false">No — Open Normally</option><option value="true">Yes — Pause New Orders</option></select></div>
             <button type="submit" class="btn btn-primary">Save &amp; Apply Theme Live</button>
           </form>
         </div>
@@ -292,7 +307,7 @@
       <!-- 10. BANNER -->
       <section class="tab-pane" id="tab-banner">
         <div class="card">
-          <div class="card-head"><div class="card-title">Homepage Promo Banner (<code>site_settings/home</code>)</div><span class="r2-pill">⚡ Cloudflare R2 • banners/</span></div>
+          <div class="card-head"><div class="card-title">Homepage Promo Banner</div><span class="r2-pill">⚡ R2 • banners/</span></div>
           <form id="bannerForm">
             <div class="form-grid-2">
               <div class="field"><label>Status</label><select class="select" id="bnActive"><option value="true">Active</option><option value="false">Hidden</option></select></div>
@@ -329,8 +344,8 @@
       <!-- 11. CATEGORIES -->
       <section class="tab-pane" id="tab-categories">
         <div class="card">
-          <div class="card-head"><div class="card-title">Dynamic Categories (<code>site_settings/categories</code>)</div></div>
-          <form id="addCatForm" style="display:flex;gap:10px;max-width:460px;"><input type="text" class="input" id="newCatInput" placeholder="e.g., 3D Modeling" required /><button type="submit" class="btn btn-primary">+ Add</button></form>
+          <div class="card-head"><div class="card-title">Dynamic Categories</div></div>
+          <form id="addCatForm" style="display:flex;gap:10px;max-width:460px;flex-wrap:wrap;"><input type="text" class="input" id="newCatInput" placeholder="e.g., 3D Modeling" required style="flex:1;min-width:200px;" /><button type="submit" class="btn btn-primary">+ Add</button></form>
           <div class="cat-list" id="catList"></div>
         </div>
       </section>
@@ -347,7 +362,7 @@
             </div>
             <div class="form-grid-2">
               <div class="field"><label>Max Uses (0 = unlimited)</label><input class="input" type="number" id="promoMax" value="0" /></div>
-              <div class="field"><label>Required Customer Badge (Optional)</label><select class="select" id="promoBadgeReq"><option value="">Any Buyer</option><option value="Verified Buyer">Verified Buyer</option><option value="Repeat Client">Repeat Client</option><option value="VIP / Agency">VIP / Agency</option></select></div>
+              <div class="field"><label>Required Customer Badge</label><select class="select" id="promoBadgeReq"><option value="">Any Buyer</option><option value="Verified Buyer">Verified Buyer</option><option value="Repeat Client">Repeat Client</option><option value="VIP / Agency">VIP / Agency</option></select></div>
             </div>
             <button type="submit" class="btn btn-primary">Save Promo Code</button>
           </form>
@@ -358,7 +373,7 @@
       <!-- 13. FEES, LEVEL OFFERS & MULTI-BANK ROTATION -->
       <section class="tab-pane" id="tab-fees">
         <div class="card">
-          <div class="card-head"><div class="card-title">⚙ Dynamic Commission, Intro Quota &amp; Level Offers (<code>site_settings/fees</code>)</div></div>
+          <div class="card-head"><div class="card-title">⚙ Dynamic Commission, Intro Quota &amp; Level Offers</div></div>
           <form id="feesForm">
             <div class="form-grid-2">
               <div class="field"><label>Client Escrow Fee (%)</label><input class="input" type="number" step="0.1" min="0" max="50" id="feeClientPct" value="6" required /></div>
@@ -394,7 +409,7 @@
         </div>
 
         <div class="card">
-          <div class="card-head"><div class="card-title">🌐 Global Escrow Emails (<code>site_settings/payment</code>)</div></div>
+          <div class="card-head"><div class="card-title">🌐 Global Escrow Emails</div></div>
           <form id="paySettingsForm">
             <div class="form-grid-2">
               <div class="field"><label>Wise Email (USD)</label><input class="input" id="psWise" placeholder="wise@example.com" /></div>
@@ -435,6 +450,11 @@
     let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, minPayoutLkr: 1000, clearanceHours: 24, introOrderLimit: 10, introDesignerFeeRate: 0.10 };
     let revChart = null;
 
+    function openDrawer() { $("sidebar").classList.add("open"); $("drawerBackdrop").classList.add("open"); }
+    function closeDrawer() { $("sidebar").classList.remove("open"); $("drawerBackdrop").classList.remove("open"); }
+    $("menuToggleBtn").addEventListener("click", openDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+
     function showToast(msg, type = "ok") { const t = $("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => { t.className = "toast"; }, 3400); }
     function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
     function fmtMoney(n, cur = "LKR") { const v = Number(n || 0); return cur === "USD" ? `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `Rs. ${Math.round(v).toLocaleString("en-US")}`; }
@@ -453,12 +473,13 @@
       return data;
     }
 
-    const tabTitles = { overview: "Overview & Live Growth", orders: "Orders & Escrow Slips", gigs: "Gigs & Paid Boost", kyc: "Designer KYC & Duplicate Registry", payouts: "Payouts (SLA)", tickets: "Support Tickets", users: "Badges, Flags & Users", events: "Events / Designer පොළ Manager", themes: "Seasonal Theme Customizer", banner: "Site Banner (Cloudflare R2)", categories: "Dynamic Categories", promos: "Promo Codes", fees: "Fees, Intro Quota & Multi-Bank Accounts" };
+    const tabTitles = { overview: "Overview & Live Growth", orders: "Orders & Escrow Slips", gigs: "Gigs & Paid Boost", kyc: "Designer KYC & Registry", payouts: "Payouts (SLA)", tickets: "Support Tickets", users: "Badges, Flags & Users", events: "Events / Designer පොළ", themes: "Seasonal Themes", banner: "Site Banner (R2)", categories: "Categories", promos: "Promo Codes", fees: "Fees, Badges & Banks" };
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       btn.classList.add("active"); $(`tab-${btn.dataset.tab}`).classList.add("active");
       $("pageTitle").textContent = tabTitles[btn.dataset.tab] || "Admin";
+      closeDrawer();
     }));
     $("logoutBtn").addEventListener("click", async () => { await signOut(auth); window.location.href = "auth.html"; });
     function setBadgeCount(elId, count) { const el = $(elId); el.textContent = count; el.classList.toggle("show", count > 0); }
@@ -545,16 +566,8 @@
       const tb = $("kycTbody");
       tb.innerHTML = kycs.length ? kycs.map(k=>`<tr><td><strong>${esc(k.fullName||k.name||"Designer")}</strong><div class="muted" style="font-size:0.74rem;">${esc(k.email||k.id)}</div></td><td>${esc(k.specialty||"-")}<div class="muted" style="font-size:0.74rem;">NIC: ${esc(k.nicNumber||"-")}</div></td><td><span class="badge ${k.status==="approved"?"b-green":k.status==="rejected"?"b-red":"b-gold"}">${esc(k.status||"pending")}</span></td><td><div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-vk="${esc(k.id)}">NIC</button>${k.status!=="approved"?`<button class="btn btn-primary btn-sm" data-ak="${esc(k.id)}">Approve</button>`:""}${k.status!=="rejected"?`<button class="btn btn-danger btn-sm" data-rk="${esc(k.id)}">Reject</button>`:""}</div></td></tr>`).join("") : `<tr><td colspan="4" class="muted">No KYC submissions.</td></tr>`;
       tb.querySelectorAll("[data-vk]").forEach(b=>b.addEventListener("click",()=>{const k=kycs.find(x=>x.id===b.dataset.vk);openModal(`KYC — ${k.fullName||k.id}`,`${k.nicFrontData?`<img class="modal-img" src="${esc(k.nicFrontData)}"/>`:""}${k.nicBackData?`<img class="modal-img" src="${esc(k.nicBackData)}"/>`:""}`);}));
-      tb.querySelectorAll("[data-ak]").forEach(b=>b.addEventListener("click",async()=>{
-        await updateDoc(doc(db,"designer_kyc",b.dataset.ak),{status:"approved",reviewedAt:serverTimestamp()});
-        await setDoc(doc(db,"users",b.dataset.ak),{role:"designer",kycVerified:true},{merge:true});
-        showToast("KYC approved & verified badge assigned!");
-      }));
-      tb.querySelectorAll("[data-rk]").forEach(b=>b.addEventListener("click",async()=>{
-        await updateDoc(doc(db,"designer_kyc",b.dataset.rk),{status:"rejected",reviewedAt:serverTimestamp()});
-        await setDoc(doc(db,"users",b.dataset.rk),{kycVerified:false},{merge:true});
-        showToast("KYC rejected.");
-      }));
+      tb.querySelectorAll("[data-ak]").forEach(b=>b.addEventListener("click",async()=>{await updateDoc(doc(db,"designer_kyc",b.dataset.ak),{status:"approved",reviewedAt:serverTimestamp()});await setDoc(doc(db,"users",b.dataset.ak),{role:"designer",kycVerified:true},{merge:true});showToast("KYC approved & verified badge assigned!");}));
+      tb.querySelectorAll("[data-rk]").forEach(b=>b.addEventListener("click",async()=>{await updateDoc(doc(db,"designer_kyc",b.dataset.rk),{status:"rejected",reviewedAt:serverTimestamp()});await setDoc(doc(db,"users",b.dataset.rk),{kycVerified:false},{merge:true});showToast("KYC rejected.");}));
 
       $("kycHashesTbody").innerHTML = kycHashes.length ? kycHashes.map(h=>`<tr><td style="font-family:monospace;font-size:0.74rem;">${esc(h.id.slice(0,18))}…</td><td style="font-family:monospace;font-size:0.74rem;">${esc(h.ownerUid||"-")}</td><td><span class="badge b-blue">${esc(h.status||"registered")}</span></td><td>${Number(h.totalCompletedOrders||0)}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">No ID hashes recorded yet.</td></tr>`;
     }
@@ -598,7 +611,7 @@
       box.innerHTML = bankAccounts.map((a, i) => `
         <div class="bank-card ${a.active ? "active-bank" : ""}">
           <div>
-            <strong>${esc(a.ownerLabel || "Account")}</strong> ${a.active ? `<span class="badge b-green">ACTIVE FOR ESCROW</span>` : `<span class="badge b-gray">STANDBY</span>`}
+            <strong>${esc(a.ownerLabel || "Account")}</strong> ${a.active ? `<span class="badge b-green">ACTIVE</span>` : `<span class="badge b-gray">STANDBY</span>`}
             <div class="muted" style="font-size:0.79rem;">${esc(a.bankName)} (${esc(a.branch)}) • ${esc(a.accountName)} • <span style="font-family:monospace;">${esc(a.accountNumber)}</span></div>
           </div>
           <div style="display:flex;gap:6px;">
@@ -608,19 +621,12 @@
         </div>
       `).join("");
       box.querySelectorAll("[data-setbank]").forEach(b => b.addEventListener("click", async () => {
-        const idx = Number(b.dataset.setbank);
-        const updated = bankAccounts.map((acc, i) => ({ ...acc, active: i === idx }));
-        const chosen = updated[idx];
-        await setDoc(doc(db, "site_settings", "payment"), {
-          accounts: updated,
-          bankName: chosen.bankName, branch: chosen.branch, accountName: chosen.accountName, accountNumber: chosen.accountNumber,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
+        const idx = Number(b.dataset.setbank), updated = bankAccounts.map((acc, i) => ({ ...acc, active: i === idx })), chosen = updated[idx];
+        await setDoc(doc(db, "site_settings", "payment"), { accounts: updated, bankName: chosen.bankName, branch: chosen.branch, accountName: chosen.accountName, accountNumber: chosen.accountNumber, updatedAt: serverTimestamp() }, { merge: true });
         showToast(`Active escrow account switched to ${chosen.ownerLabel}!`);
       }));
       box.querySelectorAll("[data-delbank]").forEach(b => b.addEventListener("click", async () => {
-        const idx = Number(b.dataset.delbank);
-        const updated = bankAccounts.filter((_, i) => i !== idx);
+        const idx = Number(b.dataset.delbank), updated = bankAccounts.filter((_, i) => i !== idx);
         await setDoc(doc(db, "site_settings", "payment"), { accounts: updated, updatedAt: serverTimestamp() }, { merge: true });
         showToast("Account removed.");
       }));
@@ -628,23 +634,15 @@
 
     $("addBankForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const newAcc = {
-        ownerLabel: $("bkOwner").value.trim(), bankName: $("bkName").value.trim(),
-        branch: $("bkBranch").value.trim(), accountName: $("bkAccName").value.trim(),
-        accountNumber: $("bkAccNo").value.trim(), active: bankAccounts.length === 0
-      };
-      const updated = [...bankAccounts, newAcc];
-      const payload = { accounts: updated, updatedAt: serverTimestamp() };
+      const newAcc = { ownerLabel: $("bkOwner").value.trim(), bankName: $("bkName").value.trim(), branch: $("bkBranch").value.trim(), accountName: $("bkAccName").value.trim(), accountNumber: $("bkAccNo").value.trim(), active: bankAccounts.length === 0 };
+      const updated = [...bankAccounts, newAcc], payload = { accounts: updated, updatedAt: serverTimestamp() };
       if (newAcc.active) { payload.bankName = newAcc.bankName; payload.branch = newAcc.branch; payload.accountName = newAcc.accountName; payload.accountNumber = newAcc.accountNumber; }
-      await setDoc(doc(db, "site_settings", "payment"), payload, { merge: true });
-      $("addBankForm").reset();
-      showToast("Bank account added to rotation!");
+      await setDoc(doc(db, "site_settings", "payment"), payload, { merge: true }); $("addBankForm").reset(); showToast("Bank account added to rotation!");
     });
 
     $("evFileInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return; const st = $("evUploadStatus"); st.className = "upload-status"; st.textContent = "Uploading to R2...";
-      try { const res = await uploadToR2(f, "events"); $("evBannerUrl").value = res.url; st.className = "upload-status ok"; st.textContent = `✓ Uploaded: ${res.key}`; }
-      catch (err) { st.className = "upload-status err"; st.textContent = err.message; }
+      try { const res = await uploadToR2(f, "events"); $("evBannerUrl").value = res.url; st.className = "upload-status ok"; st.textContent = `✓ Uploaded: ${res.key}`; } catch (err) { st.className = "upload-status err"; st.textContent = err.message; }
     });
     $("eventForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -664,19 +662,15 @@
     });
 
     function syncBannerPreview() {
-      $("pvBadge").textContent = $("bnBadge").value.trim() || "PROMO";
-      $("pvTitle").textContent = $("bnTitle").value.trim() || "Headline";
-      $("pvSub").textContent = $("bnSubtitle").value.trim() || "Subtitle";
-      $("pvCta").textContent = `${$("bnCtaText").value.trim() || "Explore"} →`;
+      $("pvBadge").textContent = $("bnBadge").value.trim() || "PROMO"; $("pvTitle").textContent = $("bnTitle").value.trim() || "Headline";
+      $("pvSub").textContent = $("bnSubtitle").value.trim() || "Subtitle"; $("pvCta").textContent = `${$("bnCtaText").value.trim() || "Explore"} →`;
       const pvUrl = $("bnImageUrl").value.trim(), pvImg = $("pvImg");
-      pvImg.onerror = () => { pvImg.onerror = null; pvImg.src = FALLBACK_IMG; };
-      pvImg.style.display = "block"; pvImg.src = pvUrl || FALLBACK_IMG;
+      pvImg.onerror = () => { pvImg.onerror = null; pvImg.src = FALLBACK_IMG; }; pvImg.style.display = "block"; pvImg.src = pvUrl || FALLBACK_IMG;
     }
     ["bnBadge","bnTitle","bnSubtitle","bnCtaText","bnImageUrl"].forEach(id => $(id).addEventListener("input", syncBannerPreview));
     $("bnFileInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return; const st = $("bnUploadStatus"); st.className = "upload-status"; st.textContent = "Uploading to R2...";
-      try { const res = await uploadToR2(f, "banners"); $("bnImageUrl").value = res.url; syncBannerPreview(); st.className = "upload-status ok"; st.textContent = `✓ Uploaded: ${res.key}`; }
-      catch (err) { st.className = "upload-status err"; st.textContent = err.message; }
+      try { const res = await uploadToR2(f, "banners"); $("bnImageUrl").value = res.url; syncBannerPreview(); st.className = "upload-status ok"; st.textContent = `✓ Uploaded: ${res.key}`; } catch (err) { st.className = "upload-status err"; st.textContent = err.message; }
     });
     $("clearBannerImgBtn").addEventListener("click", () => { $("bnImageUrl").value = ""; syncBannerPreview(); });
     $("bannerForm").addEventListener("submit", async (e) => {
@@ -704,16 +698,9 @@
 
     $("feesForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const cPct=Number($("feeClientPct").value), dPct=Number($("feeDesignerPct").value), introLim=Number($("feeIntroLimit").value), introPct=Number($("feeIntroPct").value);
-      const minP=Number($("feeMinPayout").value), clrH=Number($("feeClearHours").value);
-      const fDisc = Number($("offerFoundingDisc").value || 0) / 100;
-      const vDisc = Number($("offerVipDisc").value || 0);
-      await setDoc(doc(db,"site_settings","fees"),{
-        clientFeeRate:cPct/100, designerFeeRate:dPct/100, clientFeePct:cPct, designerFeePct:dPct,
-        introOrderLimit:introLim, introDesignerFeeRate:introPct/100, minPayoutLkr:minP, clearanceHours:clrH,
-        levelOffers:{ designer:{ "Founding Designer":{ commissionDiscount:fDisc } }, customer:{ "VIP / Agency":{ discountPct:vDisc } } },
-        updatedAt:serverTimestamp()
-      },{merge:true});
+      const cPct=Number($("feeClientPct").value), dPct=Number($("feeDesignerPct").value), introLim=Number($("feeIntroLimit").value), introPct=Number($("feeIntroPct").value), minP=Number($("feeMinPayout").value), clrH=Number($("feeClearHours").value);
+      const fDisc = Number($("offerFoundingDisc").value || 0) / 100, vDisc = Number($("offerVipDisc").value || 0);
+      await setDoc(doc(db,"site_settings","fees"),{ clientFeeRate:cPct/100, designerFeeRate:dPct/100, clientFeePct:cPct, designerFeePct:dPct, introOrderLimit:introLim, introDesignerFeeRate:introPct/100, minPayoutLkr:minP, clearanceHours:clrH, levelOffers:{ designer:{ "Founding Designer":{ commissionDiscount:fDisc } }, customer:{ "VIP / Agency":{ discountPct:vDisc } } }, updatedAt:serverTimestamp() },{merge:true});
       showToast(`Fees updated! Intro ${introPct}% (first ${introLim}) → ${dPct}%`);
     });
 
@@ -740,13 +727,10 @@
       });
       onSnapshot(doc(db,"site_settings","fees"), s => {
         if (!s.exists()) return; const d=s.data();
-        const cPct=d.clientFeePct??Math.round((d.clientFeeRate??0.06)*1000)/10, dPct=d.designerFeePct??Math.round((d.designerFeeRate??0.15)*1000)/10;
-        const introLim=Number(d.introOrderLimit??10), introPct=Math.round(Number(d.introDesignerFeeRate??0.10)*1000)/10;
+        const cPct=d.clientFeePct??Math.round((d.clientFeeRate??0.06)*1000)/10, dPct=d.designerFeePct??Math.round((d.designerFeeRate??0.15)*1000)/10, introLim=Number(d.introOrderLimit??10), introPct=Math.round(Number(d.introDesignerFeeRate??0.10)*1000)/10;
         feeSettings={clientFeeRate:Number(d.clientFeeRate??cPct/100),designerFeeRate:Number(d.designerFeeRate??dPct/100),minPayoutLkr:Number(d.minPayoutLkr??1000),clearanceHours:Number(d.clearanceHours??24),introOrderLimit:introLim,introDesignerFeeRate:introPct/100};
-        $("feeClientPct").value=cPct; $("feeDesignerPct").value=dPct; $("feeIntroLimit").value=introLim; $("feeIntroPct").value=introPct;
-        $("feeMinPayout").value=feeSettings.minPayoutLkr; $("feeClearHours").value=feeSettings.clearanceHours;
-        $("offerFoundingDisc").value=Math.round(Number(d.levelOffers?.designer?.["Founding Designer"]?.commissionDiscount??0.05)*1000)/10;
-        $("offerVipDisc").value=Number(d.levelOffers?.customer?.["VIP / Agency"]?.discountPct??10);
+        $("feeClientPct").value=cPct; $("feeDesignerPct").value=dPct; $("feeIntroLimit").value=introLim; $("feeIntroPct").value=introPct; $("feeMinPayout").value=feeSettings.minPayoutLkr; $("feeClearHours").value=feeSettings.clearanceHours;
+        $("offerFoundingDisc").value=Math.round(Number(d.levelOffers?.designer?.["Founding Designer"]?.commissionDiscount??0.05)*1000)/10; $("offerVipDisc").value=Number(d.levelOffers?.customer?.["VIP / Agency"]?.discountPct??10);
         $("topFeeBadge").textContent=`${cPct}% Client • ${introPct}%→${dPct}% Designer • ${feeSettings.clearanceHours}h Payout`; renderOverview();
       });
       onSnapshot(doc(db,"site_settings","payment"), s => {
