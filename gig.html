@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Service Details — ceylodesk.</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,31 +19,31 @@
     .announce-bar { display: none; background: var(--accent); color: #061310; text-align: center; font-size: 0.82rem; font-weight: 700; padding: 8px 16px; }
     .announce-bar.show { display: block; }
     .navbar { position: sticky; top: 0; z-index: 40; background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav-inner { max-width: 1240px; margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
+    .nav-inner { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.03em; }
     .brand .c-accent { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
     .curr-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border-light); border-radius: 9px; padding: 2px; }
-    .curr-btn { background: transparent; border: none; color: var(--muted); font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer; }
+    .curr-btn { background: transparent; border: none; color: var(--muted); font-size: 0.74rem; font-weight: 700; padding: 6px 9px; border-radius: 7px; cursor: pointer; min-height: 32px; }
     .curr-btn.active { background: var(--accent); color: #062118; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 10px 16px; min-height: 42px; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062118; }
     .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-light); }
     .btn-wa { background: rgba(37, 211, 102, 0.14); color: #4ADE80; border-color: rgba(37, 211, 102, 0.4); }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; min-height: 36px; font-size: 0.78rem; border-radius: 8px; }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 70px; }
-    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
-    .state-box { max-width: 520px; margin: 80px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; text-align: center; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(350px, 430px); gap: 28px; align-items: start; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-    .gig-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
-    .meta-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .designer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.86rem; }
-    .share-bar { display: flex; align-items: center; gap: 8px; }
-    .avatar-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,208,132,0.18); color: var(--accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 16px 80px; }
+    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .state-box { max-width: 520px; margin: 72px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(350px, 430px); gap: 26px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; gap: 18px; } }
+    .gig-title { font-size: clamp(1.35rem, 4.5vw, 1.75rem); font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+    .meta-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .designer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; }
+    .share-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .avatar-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,208,132,0.18); color: var(--accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .verified-pill { font-size: 0.72rem; font-weight: 700; color: var(--accent); background: rgba(0,208,132,0.14); border: 1px solid rgba(0,208,132,0.35); padding: 3px 9px; border-radius: 999px; }
     .level-pill { font-size: 0.7rem; font-weight: 700; color: var(--gold); background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35); padding: 3px 9px; border-radius: 999px; display: none; }
     .level-pill.show { display: inline-block; }
@@ -51,36 +51,38 @@
     .muted { color: var(--muted); }
 
     .gallery-main { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); display: block; }
-    .gallery-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .gallery-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
     .thumb-img { width: 84px; height: 56px; object-fit: cover; border-radius: 9px; border: 2px solid var(--border); cursor: pointer; opacity: 0.72; flex-shrink: 0; }
     .thumb-img.active, .thumb-img:hover { border-color: var(--accent); opacity: 1; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 20px; }
-    .card h2 { font-size: 1.08rem; margin-bottom: 10px; }
-    .compare-wrap { overflow-x: auto; margin-top: 8px; }
-    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 18px; }
+    .card h2 { font-size: 1.06rem; margin-bottom: 10px; }
+    .compare-wrap { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+    .compare-table { width: 100%; min-width: 500px; border-collapse: collapse; font-size: 0.84rem; }
     .compare-table th, .compare-table td { padding: 11px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
     .compare-table th { background: var(--surface-2); font-weight: 700; }
     .compare-table th.is-selected, .compare-table td.is-selected { background: rgba(0,208,132,0.09); border-color: rgba(0,208,132,0.45); }
 
-    .order-box { position: sticky; top: 78px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 18px; padding: 18px; box-shadow: 0 20px 44px rgba(0,0,0,0.35); }
+    .order-box { position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 18px; padding: 18px; box-shadow: 0 20px 44px rgba(0,0,0,0.35); }
+    @media (max-width: 960px) { .order-box { position: static; padding: 16px; } }
+
     .tier-heading { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
     .promo-fee-pill { font-size: 0.65rem; background: rgba(245,158,11,0.18); color: var(--gold); border: 1px solid rgba(245,158,11,0.4); padding: 2px 7px; border-radius: 999px; display: none; }
     .promo-fee-pill.show { display: inline-block; }
 
     .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .tier-card { background: var(--bg); border: 1.5px solid var(--border-light); border-radius: 12px; padding: 10px 7px; cursor: pointer; text-align: center; color: var(--text); position: relative; }
+    .tier-card { background: var(--bg); border: 1.5px solid var(--border-light); border-radius: 12px; padding: 10px 6px; cursor: pointer; text-align: center; color: var(--text); position: relative; min-height: 68px; }
     .tier-card.active { border-color: var(--accent); background: rgba(0,208,132,0.14); }
     .tier-popular { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #0B0F19; font-size: 0.58rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
-    .tier-name { font-size: 0.74rem; font-weight: 700; color: #CBD5E1; text-transform: uppercase; }
+    .tier-name { font-size: 0.73rem; font-weight: 700; color: #CBD5E1; text-transform: uppercase; }
     .tier-card.active .tier-name { color: var(--accent); }
-    .tier-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 800; margin-top: 3px; }
-    .tier-days { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .tier-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; font-weight: 800; margin-top: 3px; }
+    .tier-days { font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
 
-    .selected-tier-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .selected-tier-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; gap: 8px; }
     .selected-tier-title { font-size: 1rem; font-weight: 800; }
-    .selected-tier-price { font-size: 1.3rem; font-weight: 800; color: var(--accent); font-family: 'Plus Jakarta Sans', sans-serif; }
-    .pkg-meta { display: flex; gap: 14px; font-size: 0.8rem; color: #CBD5E1; margin: 8px 0 14px; font-weight: 600; }
+    .selected-tier-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .pkg-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: #CBD5E1; margin: 8px 0 14px; font-weight: 600; }
 
     .notice-banner { display: none; border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
     .notice-banner.show { display: block; }
@@ -89,8 +91,9 @@
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 600; color: #CBD5E1; margin-bottom: 5px; }
-    .input, .textarea, .select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; outline: none; }
-    .textarea { resize: vertical; min-height: 76px; }
+    .input, .textarea, .select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; font-size: 16px; outline: none; }
+    @media (min-width: 961px) { .input, .textarea, .select { font-size: 0.86rem; } }
+    .textarea { resize: vertical; min-height: 78px; }
     .promo-row { display: flex; gap: 8px; }
     .promo-msg { font-size: 0.76rem; margin-top: 5px; }
     .promo-msg.ok { color: var(--accent); }
@@ -101,7 +104,12 @@
     .review-item { border-top: 1px solid var(--border); padding: 12px 0; }
     .review-item:first-child { border-top: none; padding-top: 0; }
     .review-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
-    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 90; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 11px 16px; border-radius: 11px; font-size: 0.84rem; display: none; }
+
+    /* Mobile Sticky Bottom Order Bar */
+    .mobile-sticky-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(11, 15, 25, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border-light); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 12px; }
+    @media (max-width: 960px) { .mobile-sticky-bar.show { display: flex; } }
+
+    .toast { position: fixed; bottom: 82px; left: 16px; right: 16px; max-width: 420px; margin-left: auto; z-index: 90; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 11px 16px; border-radius: 11px; font-size: 0.84rem; display: none; }
     .toast.show { display: block; }
     .toast.ok { border-color: var(--accent); }
     .toast.err { border-color: var(--danger); color: #FCA5A5; }
@@ -142,8 +150,8 @@
               <span class="muted" id="gigOrders">• 0 completed orders</span>
             </div>
             <div class="share-bar">
-              <button type="button" class="btn btn-ghost btn-sm" id="copyLinkBtn">🔗 Copy Link</button>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" id="waShareBtn">Share on WhatsApp</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyLinkBtn">🔗 Copy</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" id="waShareBtn">WhatsApp</a>
             </div>
           </div>
 
@@ -170,7 +178,7 @@
           <div class="card"><h2 id="reviewsTitle">Client Reviews</h2><div id="reviewsList"><p class="muted">No reviews yet. Be the first to order!</p></div></div>
         </div>
 
-        <aside class="order-box">
+        <aside class="order-box" id="orderBox">
           <div class="tier-heading"><span>Select a Package</span><span class="promo-fee-pill" id="promoFeePill">🔥 PROMO FEE</span></div>
           <div class="tier-grid">
             <button type="button" class="tier-card active" data-tier="basic"><div class="tier-name">Basic</div><div class="tier-price" id="tcPrice-basic">-</div><div class="tier-days" id="tcDays-basic">-</div></button>
@@ -186,7 +194,7 @@
 
           <div id="orderFormFields">
             <div class="field"><label for="orderBrief">Project Brief / Requirements *</label><textarea class="textarea" id="orderBrief" placeholder="Describe your idea, brand name, colors, text, or style..."></textarea></div>
-            <div class="field"><label for="payMethod">Payment Method</label><select class="select" id="payMethod"><option value="BOC_LKR">Sri Lankan Bank Transfer (BOC / LKR)</option><option value="WISE_USD">Wise Transfer (Global / USD)</option><option value="PAYONEER_USD">Payoneer Transfer (Global / USD)</option></select></div>
+            <div class="field"><label for="payMethod">Payment Method</label><select class="select" id="payMethod"><option value="BOC_LKR">Bank Transfer (LKR Escrow)</option><option value="WISE_USD">Wise Transfer (Global / USD)</option><option value="PAYONEER_USD">Payoneer Transfer (Global / USD)</option></select></div>
             <div class="field"><label for="promoInput">Discount / Promo Code (Optional)</label><div class="promo-row"><input type="text" class="input" id="promoInput" placeholder="E.G. LAUNCH10" /><button type="button" class="btn btn-ghost btn-sm" id="applyPromoBtn">Apply</button></div><div class="promo-msg" id="promoMsg"></div></div>
             <div class="fee-box">
               <div class="fee-row"><span>Package Price</span><span id="feeBase">-</span></div>
@@ -196,12 +204,20 @@
             </div>
           </div>
 
-          <button type="button" class="btn btn-primary" id="placeOrderBtn" style="width:100%;padding:12px;">Continue & Place Escrow Order</button>
+          <button type="button" class="btn btn-primary" id="placeOrderBtn" style="width:100%;padding:12px;">Continue &amp; Place Escrow Order</button>
           <a href="designer-dashboard.html" class="btn btn-ghost" id="manageOwnGigBtn" style="display:none;width:100%;margin-top:8px;">Manage in Designer ERP</a>
         </aside>
       </div>
     </div>
   </main>
+
+  <div class="mobile-sticky-bar" id="mobileStickyBar">
+    <div>
+      <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700;" id="mStickyTier">Basic Package</div>
+      <div style="font-size:1.05rem;font-weight:800;color:var(--accent);font-family:'Plus Jakarta Sans',sans-serif;" id="mStickyTotal">-</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="mStickyActionBtn">Order Now →</button>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -211,23 +227,12 @@
     import { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs",
-      authDomain: "ceylodesk.firebaseapp.com",
-      projectId: "ceylodesk",
-      storageBucket: "ceylodesk.firebasestorage.app",
-      messagingSenderId: "668943767347",
-      appId: "1:668943767347:web:63f7f953d9479e5f8d5046",
-      measurementId: "G-3KVGMPNH0W"
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain: "ceylodesk.firebaseapp.com", projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app", messagingSenderId: "668943767347", appId: "1:668943767347:web:63f7f953d9479e5f8d5046", measurementId: "G-3KVGMPNH0W"
     };
-
-    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="#0F172A"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00D084" font-family="sans-serif" font-weight="800" font-size="48">ceylo<tspan fill="#F8FAFC">desk.</tspan></text></svg>`
-    );
-
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="#0F172A"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00D084" font-family="sans-serif" font-weight="800" font-size="48">ceylo<tspan fill="#F8FAFC">desk.</tspan></text></svg>`);
     const USD_TO_LKR = 300;
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     const $ = (id) => document.getElementById(id);
 
     const gigId = new URLSearchParams(window.location.search).get("id");
@@ -269,13 +274,9 @@
       const t = tiers[selectedTier] || tiers.basic;
       const base = getTierPrice(t);
       const clientFee = currency === "USD" ? Math.round(base * feeSettings.clientFeeRate * 100) / 100 : Math.round(base * feeSettings.clientFeeRate);
-
       let discount = 0;
-      const custBadge = currentUserData?.customerBadge || "";
-      const custOffer = levelOffers?.customer?.[custBadge];
-      if (custOffer && Number(custOffer.discountPct || 0) > 0) {
-        discount += (base + clientFee) * (Number(custOffer.discountPct) / 100);
-      }
+      const custOffer = levelOffers?.customer?.[currentUserData?.customerBadge || ""];
+      if (custOffer && Number(custOffer.discountPct || 0) > 0) discount += (base + clientFee) * (Number(custOffer.discountPct) / 100);
       if (appliedPromo) {
         if (appliedPromo.type === "percent") discount += (base + clientFee) * (Number(appliedPromo.value || 0) / 100);
         else if (appliedPromo.type === "fixed_lkr" && currency === "LKR") discount += Number(appliedPromo.value || 0);
@@ -283,7 +284,6 @@
       }
       discount = Math.min(discount, base + clientFee);
       discount = currency === "USD" ? Math.round(discount * 100) / 100 : Math.round(discount);
-
       const total = Math.max(0, base + clientFee - discount);
       const effDesignerRate = getEffectiveDesignerFeeRate();
       const designerFee = currency === "USD" ? Math.round(base * effDesignerRate * 100) / 100 : Math.round(base * effDesignerRate);
@@ -310,9 +310,10 @@
       $("promoFeePill").classList.toggle("show", feeSettings.clientFeePct < 6);
       $("promoFeePill").textContent = feeSettings.clientFeePct === 0 ? "🔥 0% PROMO FEE" : `🔥 ${feeSettings.clientFeePct}% PROMO FEE`;
       $("feeBase").textContent = fmt(tot.base); $("feeClient").textContent = fmt(tot.clientFee);
-      if (tot.discount > 0) { $("feeDiscountRow").style.display = "flex"; $("feeDiscount").textContent = `-${fmt(tot.discount)}`; }
-      else $("feeDiscountRow").style.display = "none";
+      if (tot.discount > 0) { $("feeDiscountRow").style.display = "flex"; $("feeDiscount").textContent = `-${fmt(tot.discount)}`; } else $("feeDiscountRow").style.display = "none";
       $("feeTotal").textContent = fmt(tot.total);
+      $("mStickyTier").textContent = `${curTier.name} • ${curTier.days}d`;
+      $("mStickyTotal").textContent = fmt(tot.total);
     }
 
     function applyOrderControls() {
@@ -324,6 +325,7 @@
       $("placeOrderBtn").style.display = own ? "none" : "inline-flex";
       $("placeOrderBtn").disabled = pauseNewOrders || own;
       $("placeOrderBtn").textContent = pauseNewOrders ? "New Orders Temporarily Paused" : "Continue & Place Escrow Order";
+      $("mobileStickyBar").classList.toggle("show", Boolean(gig) && !own && !pauseNewOrders);
     }
 
     function updateCurrButtons() {
@@ -336,20 +338,23 @@
     $("payMethod").addEventListener("change", (e) => { currency = e.target.value === "BOC_LKR" ? "LKR" : "USD"; localStorage.setItem("cd_currency", currency); updateCurrButtons(); renderPricingUI(); });
     document.querySelectorAll(".tier-card").forEach(c => c.addEventListener("click", () => { selectedTier = c.dataset.tier; renderPricingUI(); }));
     $("copyLinkBtn").addEventListener("click", () => { navigator.clipboard?.writeText(window.location.href); showToast("Gig link copied!"); });
+    $("mStickyActionBtn").addEventListener("click", () => {
+      if (!$("orderBrief").value.trim()) {
+        $("orderBox").scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => $("orderBrief").focus(), 350);
+      } else {
+        $("placeOrderBtn").click();
+      }
+    });
 
     $("applyPromoBtn").addEventListener("click", async () => {
       const code = $("promoInput").value.trim().toUpperCase(), msg = $("promoMsg"); if (!code) return;
       if (!currentUser) { msg.className = "promo-msg err"; msg.textContent = "Sign in first to apply a promo code."; return; }
       try {
-        const snap = await getDoc(doc(db, "promo_codes", code));
-        const pData = snap.data();
-        if (!snap.exists() || pData?.active === false) {
-          appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = "Invalid or expired promo code.";
-        } else if (pData.requiredBadge && currentUserData?.customerBadge !== pData.requiredBadge) {
-          appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = `This promo requires ${pData.requiredBadge} client badge.`;
-        } else {
-          appliedPromo = pData; msg.className = "promo-msg ok"; msg.textContent = `✓ Applied ${code}!`;
-        }
+        const snap = await getDoc(doc(db, "promo_codes", code)); const pData = snap.data();
+        if (!snap.exists() || pData?.active === false) { appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = "Invalid or expired promo code."; }
+        else if (pData.requiredBadge && currentUserData?.customerBadge !== pData.requiredBadge) { appliedPromo = null; msg.className = "promo-msg err"; msg.textContent = `This promo requires ${pData.requiredBadge} client badge.`; }
+        else { appliedPromo = pData; msg.className = "promo-msg ok"; msg.textContent = `✓ Applied ${code}!`; }
         renderPricingUI();
       } catch (e) { msg.className = "promo-msg err"; msg.textContent = "Could not verify promo code."; }
     });
@@ -366,7 +371,7 @@
           orderId, gigId, gigTitle: gig.title || "Design Order", category: gig.category || "",
           designerId: gig.designerId || "", designerName: gig.designerName || "Designer",
           clientId: currentUser.uid, clientName: currentUserData?.name || currentUser.displayName || currentUser.email, clientEmail: currentUser.email || "",
-          packageName: t.name, tier: selectedTier, deliveryDays: t.days, revisions: t.revisions,
+          packageName: t.name, tier: selectedTier, deliveryDays: t.days, revisions: t.revisions, revisionsUsed: 0,
           requirements: brief, currency, paymentMethod: $("payMethod").value,
           basePrice: tot.base, clientFee: tot.clientFee, clientFeeRate: feeSettings.clientFeeRate,
           designerFee: tot.designerFee, designerFeeRate: tot.effDesignerRate, clearanceHours: feeSettings.clearanceHours,
@@ -390,15 +395,7 @@
       if (!s.exists()) return; const d = s.data();
       const cPct = d.clientFeePct ?? Math.round((d.clientFeeRate ?? 0.06) * 1000) / 10;
       const dPct = d.designerFeePct ?? Math.round((d.designerFeeRate ?? 0.15) * 1000) / 10;
-      feeSettings = {
-        clientFeeRate: Number(d.clientFeeRate ?? cPct / 100),
-        designerFeeRate: Number(d.designerFeeRate ?? dPct / 100),
-        clientFeePct: Number(cPct),
-        designerFeePct: Number(dPct),
-        clearanceHours: Number(d.clearanceHours ?? 24),
-        introOrderLimit: Number(d.introOrderLimit ?? 10),
-        introDesignerFeeRate: Number(d.introDesignerFeeRate ?? 0.10)
-      };
+      feeSettings = { clientFeeRate: Number(d.clientFeeRate ?? cPct / 100), designerFeeRate: Number(d.designerFeeRate ?? dPct / 100), clientFeePct: Number(cPct), designerFeePct: Number(dPct), clearanceHours: Number(d.clearanceHours ?? 24), introOrderLimit: Number(d.introOrderLimit ?? 10), introDesignerFeeRate: Number(d.introDesignerFeeRate ?? 0.10) };
       if (d.levelOffers) levelOffers = { ...levelOffers, ...d.levelOffers };
       renderPricingUI();
     });
@@ -434,16 +431,12 @@
             if (sSnap.exists()) {
               sellerData = sSnap.data();
               $("designerVerifiedPill").style.display = sellerData.kycVerified ? "inline-flex" : "none";
-              if (sellerData.designerBadge) {
-                $("designerLevelPill").textContent = `★ ${sellerData.designerBadge}`;
-                $("designerLevelPill").classList.add("show");
-              }
+              if (sellerData.designerBadge) { $("designerLevelPill").textContent = `★ ${sellerData.designerBadge}`; $("designerLevelPill").classList.add("show"); }
             }
           } catch (e) {}
         }
 
         $("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(`Check out "${gig.title || "this service"}" on ceylodesk.: ${window.location.href}`)}`;
-
         const imgs = [];
         [gig.coverUrl, gig.coverImage, gig.imageUrl, gig.thumbnail, gig.cover, gig.image].forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
         if (Array.isArray(gig.gallery)) gig.gallery.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
@@ -453,11 +446,7 @@
         $("mainGalleryImg").onerror = () => { $("mainGalleryImg").onerror = null; $("mainGalleryImg").src = FALLBACK_IMG; };
         $("mainGalleryImg").src = imgs[0];
         $("galleryThumbs").innerHTML = imgs.map((u, i) => `<img src="${esc(u)}" class="thumb-img ${i === 0 ? "active" : ""}" data-src="${esc(u)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />`).join("");
-        document.querySelectorAll(".thumb-img").forEach(img => img.addEventListener("click", () => {
-          $("mainGalleryImg").src = img.dataset.src;
-          document.querySelectorAll(".thumb-img").forEach(x => x.classList.remove("active"));
-          img.classList.add("active");
-        }));
+        document.querySelectorAll(".thumb-img").forEach(img => img.addEventListener("click", () => { $("mainGalleryImg").src = img.dataset.src; document.querySelectorAll(".thumb-img").forEach(x => x.classList.remove("active")); img.classList.add("active"); }));
 
         tiers.basic = extractTier(gig, "basic"); tiers.standard = extractTier(gig, "standard"); tiers.premium = extractTier(gig, "premium");
         renderPricingUI(); applyOrderControls(); loadReviews();
@@ -475,8 +464,7 @@
           $("navAuthBtn").textContent = role === "admin" ? "Admin" : role === "designer" ? "Designer Hub" : "Dashboard";
         } catch (e) {}
       }
-      applyOrderControls();
-      renderPricingUI();
+      applyOrderControls(); renderPricingUI();
     });
 
     initGig();
