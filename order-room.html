@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Order Room — ceylodesk.</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,65 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B0F19;
-      --surface: #111827;
-      --surface-2: #161F33;
-      --border: #1F2937;
-      --border-light: #334155;
-      --accent: #00D084;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --gold: #F59E0B;
-      --danger: #EF4444;
-      --info: #38BDF8;
+      --bg: #0B0F19; --surface: #111827; --surface-2: #161F33; --border: #1F2937;
+      --border-light: #334155; --accent: #00D084; --text: #F8FAFC; --muted: #94A3B8;
+      --gold: #F59E0B; --danger: #EF4444; --info: #38BDF8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+    html, body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; min-height: 100vh; }
     h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font-family: inherit; }
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 15, 25, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 13px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
+    .navbar { position: sticky; top: 0; z-index: 40; background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; }
     .brand .c-accent { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.16s ease;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 10px 15px; min-height: 42px; font-size: 0.86rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease; }
     .btn:disabled { opacity: 0.52; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #062118; }
     .btn-primary:hover:not(:disabled) { filter: brightness(0.92); }
@@ -76,43 +34,18 @@
     .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .btn-gold { background: rgba(245, 158, 11, 0.16); color: var(--gold); border-color: rgba(245, 158, 11, 0.45); }
     .btn-info { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.4); }
-    .btn-sm { padding: 7px 12px; font-size: 0.79rem; border-radius: 8px; }
+    .btn-sm { padding: 8px 12px; min-height: 38px; font-size: 0.8rem; border-radius: 8px; }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
-    .state-box {
-      max-width: 560px;
-      margin: 80px auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 28px;
-      text-align: center;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px calc(76px + env(safe-area-inset-bottom)); }
+    .state-box { max-width: 560px; margin: 72px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; }
     .state-box h2 { margin-bottom: 8px; }
     .state-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
 
-    .header-bar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .order-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 5px; }
-    .order-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: var(--muted); font-size: 0.85rem; }
+    .header-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .order-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .order-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.83rem; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
+    .badge { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 5px 11px; border-radius: 999px; border: 1px solid transparent; }
     .badge-pending { background: rgba(245, 158, 11, 0.14); color: var(--gold); border-color: rgba(245, 158, 11, 0.35); }
     .badge-review { background: rgba(56, 189, 248, 0.14); color: var(--info); border-color: rgba(56, 189, 248, 0.35); }
     .badge-progress { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -120,71 +53,83 @@
     .badge-completed { background: rgba(0, 208, 132, 0.22); color: #6EE7B7; border-color: rgba(0, 208, 132, 0.55); }
     .badge-cancelled { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.38); }
 
-    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     @media (max-width: 640px) { .timeline { grid-template-columns: repeat(2, 1fr); } }
-    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; display: flex; align-items: center; gap: 9px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
     .step.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
     .step.done { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-    .step-num { width: 25px; height: 25px; border-radius: 50%; background: var(--surface-2); color: var(--muted); font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); color: var(--muted); font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .step.active .step-num, .step.done .step-num { background: var(--accent); color: #062118; }
-    .step-label { font-size: 0.79rem; font-weight: 600; color: var(--muted); }
+    .step-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
     .step.active .step-label, .step.done .step-label { color: var(--text); }
 
-    .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr); gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    /* Mobile View Switcher */
+    .mobile-tabs { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 5px; margin-bottom: 14px; }
+    .m-tab-btn { background: transparent; border: none; color: var(--muted); font-size: 0.82rem; font-weight: 700; padding: 10px 8px; border-radius: 9px; cursor: pointer; min-height: 40px; }
+    .m-tab-btn.active { background: var(--accent); color: #062118; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
-    .card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 960px) {
+      .mobile-tabs { display: grid; }
+      .grid { grid-template-columns: 1fr; gap: 0; }
+      .col-pane { display: none; }
+      .col-pane.m-active { display: block; }
+    }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
+    .card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .muted { color: var(--muted); font-size: 0.84rem; }
 
     /* Chat */
-    .chat-card { display: flex; flex-direction: column; height: 540px; padding: 0; overflow: hidden; }
-    .chat-header { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .shield-note { font-size: 0.72rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
-    .chat-messages { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; background: #0D1322; }
-    .msg { max-width: 78%; padding: 10px 13px; border-radius: 14px; font-size: 0.87rem; line-height: 1.45; word-break: break-word; }
+    .chat-card { display: flex; flex-direction: column; height: min(620px, calc(100dvh - 230px)); min-height: 420px; padding: 0; overflow: hidden; }
+    @media (max-width: 960px) { .chat-card { height: calc(100dvh - 255px); min-height: 390px; } }
+    .chat-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .shield-note { font-size: 0.7rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); padding: 4px 9px; border-radius: 999px; font-weight: 600; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: #0D1322; -webkit-overflow-scrolling: touch; }
+    .msg { max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 0.9rem; line-height: 1.45; word-break: break-word; }
     .msg-me { align-self: flex-end; background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent); border-bottom-right-radius: 4px; }
     .msg-them { align-self: flex-start; background: var(--surface); border: 1px solid var(--border-light); border-bottom-left-radius: 4px; }
-    .msg-system { align-self: center; max-width: 92%; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #BAE6FD; font-size: 0.79rem; text-align: center; border-radius: 10px; }
+    .msg-system { align-self: center; max-width: 94%; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #BAE6FD; font-size: 0.79rem; text-align: center; border-radius: 10px; }
     .msg-meta { font-size: 0.69rem; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; gap: 12px; }
-    .chat-warning { display: none; margin: 0 16px 8px; padding: 9px 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; font-size: 0.79rem; border-radius: 10px; }
-    .chat-form { border-top: 1px solid var(--border); padding: 12px 15px; display: flex; gap: 9px; background: var(--surface); }
-    .chat-input { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 13px; font-size: 0.87rem; outline: none; }
+    .chat-warning { display: none; margin: 0 14px 8px; padding: 9px 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; font-size: 0.79rem; border-radius: 10px; }
+    .chat-form { border-top: 1px solid var(--border); padding: 11px 13px calc(11px + env(safe-area-inset-bottom)); display: flex; gap: 8px; background: var(--surface); }
+    .chat-input { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 13px; font-size: 16px; outline: none; min-width: 0; }
     .chat-input:focus { border-color: var(--accent); }
 
     .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .input, .textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; outline: none; }
+    .input, .textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; font-size: 16px; outline: none; }
+    @media (min-width: 961px) { .input, .textarea, .chat-input { font-size: 0.86rem; } }
     .input:focus, .textarea:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 74px; }
+    .textarea { resize: vertical; min-height: 76px; }
 
-    .kv { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.84rem; gap: 12px; }
+    .kv { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; gap: 12px; }
     .kv:last-child { border-bottom: none; }
     .kv .k { color: var(--muted); }
     .kv .v { font-weight: 600; text-align: right; word-break: break-word; }
 
-    .bank-box { background: var(--surface-2); border: 1px solid var(--border-light); border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 0.82rem; }
-    .slip-preview { width: 100%; max-height: 210px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg); margin-top: 9px; }
+    .bank-box { background: var(--surface-2); border: 1px solid var(--border-light); border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 0.84rem; }
+    .slip-preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg); margin-top: 9px; }
 
-    .upload-box { border: 1.5px dashed var(--border-light); border-radius: 12px; padding: 13px; background: var(--bg); text-align: center; cursor: pointer; display: block; }
+    .upload-box { border: 1.5px dashed var(--border-light); border-radius: 12px; padding: 14px; background: var(--bg); text-align: center; cursor: pointer; display: block; min-height: 64px; }
     .upload-box:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
     .upload-box input[type="file"] { display: none; }
-    .upload-status { margin-top: 7px; font-size: 0.77rem; color: var(--muted); }
+    .upload-status { margin-top: 7px; font-size: 0.78rem; color: var(--muted); }
     .upload-status.ok { color: var(--accent); font-weight: 600; }
     .upload-status.err { color: #FCA5A5; font-weight: 600; }
     .r2-pill { font-size: 0.67rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); }
     .progress-bar { width: 100%; height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 7px; display: none; }
     .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
 
-    .lock-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 12px; font-size: 0.82rem; color: #FDE68A; margin: 10px 0; }
-    .unlock-banner { background: rgba(0, 208, 132, 0.1); border: 1px solid rgba(0, 208, 132, 0.4); border-radius: 12px; padding: 12px; font-size: 0.82rem; color: #A7F3D0; margin: 10px 0; }
+    .lock-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 12px; font-size: 0.83rem; color: #FDE68A; margin: 10px 0; }
+    .unlock-banner { background: rgba(0, 208, 132, 0.1); border: 1px solid rgba(0, 208, 132, 0.4); border-radius: 12px; padding: 12px; font-size: 0.83rem; color: #A7F3D0; margin: 10px 0; }
     .vault-box { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
 
-    .star-row { display: flex; gap: 6px; margin: 8px 0 12px; }
-    .star-btn { font-size: 1.6rem; background: none; border: none; color: #334155; cursor: pointer; }
+    .star-row { display: flex; gap: 8px; margin: 8px 0 12px; }
+    .star-btn { font-size: 1.75rem; background: none; border: none; color: #334155; cursor: pointer; min-width: 40px; min-height: 40px; }
     .star-btn.active { color: var(--gold); }
 
-    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 90; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 11px 16px; border-radius: 11px; font-size: 0.84rem; display: none; }
+    .toast { position: fixed; bottom: 20px; left: 16px; right: 16px; z-index: 90; max-width: 420px; margin-left: auto; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); padding: 12px 16px; border-radius: 11px; font-size: 0.85rem; display: none; }
     .toast.show { display: block; }
     .toast.ok { border-color: var(--accent); }
     .toast.err { border-color: var(--danger); color: #FCA5A5; }
@@ -197,7 +142,7 @@
       <a href="index.html" class="brand"><span class="c-accent">ceylo</span>desk<span class="c-accent">.</span></a>
       <div class="nav-right">
         <a href="client-dashboard.html" class="btn btn-ghost btn-sm" id="navBackBtn">← Dashboard</a>
-        <a href="support.html" class="btn btn-ghost btn-sm">Help &amp; Dispute</a>
+        <a href="support.html" class="btn btn-ghost btn-sm">Dispute</a>
       </div>
     </div>
   </nav>
@@ -236,22 +181,30 @@
         <div class="step" id="st4"><div class="step-num">4</div><div class="step-label">Completed</div></div>
       </div>
 
+      <!-- Mobile View Switcher -->
+      <div class="mobile-tabs" role="tablist">
+        <button type="button" class="m-tab-btn active" data-pane="chat">💬 Chat</button>
+        <button type="button" class="m-tab-btn" data-pane="summary">🧾 Summary &amp; Pay</button>
+        <button type="button" class="m-tab-btn" data-pane="delivery">📦 Files &amp; Action</button>
+      </div>
+
       <div class="grid">
-        <div>
+        <!-- CHAT PANE -->
+        <div class="col-pane m-active" data-pane="chat">
           <div class="card chat-card">
             <div class="chat-header">
               <div>
                 <div style="font-weight:700;font-size:0.96rem;">Monitored Order Chat</div>
                 <div class="muted" style="font-size:0.76rem;">Keep discussions &amp; payments inside CeyloDesk Escrow.</div>
               </div>
-              <span class="shield-note">🛡 Anti-Circumvention Active</span>
+              <span class="shield-note">🛡 3-Strike Shield</span>
             </div>
             <div class="chat-messages" id="chatMessages">
               <div class="msg msg-system">Loading conversation...</div>
             </div>
             <div class="chat-warning" id="chatWarning"></div>
             <form class="chat-form" id="chatForm">
-              <input type="text" class="chat-input" id="chatInput" placeholder="Write a message about your project..." autocomplete="off" />
+              <input type="text" class="chat-input" id="chatInput" placeholder="Write a message..." autocomplete="off" />
               <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
             </form>
           </div>
@@ -273,7 +226,7 @@
                 <label for="reviewComment">Review Comment</label>
                 <textarea class="textarea" id="reviewComment" placeholder="Share what went well..."></textarea>
               </div>
-              <button type="button" class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+              <button type="button" class="btn btn-primary" id="submitReviewBtn" style="width:100%;">Submit Review</button>
             </div>
             <div id="reviewDoneWrap" style="display:none;">
               <div class="unlock-banner">✓ Thank you! Your review has been submitted and the gig rating has been updated.</div>
@@ -282,7 +235,8 @@
           </div>
         </div>
 
-        <div>
+        <!-- SUMMARY & PAYMENT PANE -->
+        <div class="col-pane" data-pane="summary">
           <div class="card">
             <div class="card-title">Order Summary</div>
             <div class="kv"><span class="k">Client</span><span class="v" id="sumClient">-</span></div>
@@ -301,21 +255,21 @@
           <div class="card" id="paymentCard" style="display:none;">
             <div class="card-title">
               <span>Escrow Payment Verification</span>
-              <span class="muted" style="font-size:0.72rem;">🔒 Private (Firestore)</span>
+              <span class="muted" style="font-size:0.72rem;">🔒 Private</span>
             </div>
-            <div class="bank-box" id="bankDetailsBox"></div>
+            <div class="bank-box" id="bankDetailsBox">Loading escrow bank details...</div>
 
             <div id="clientSlipUploadWrap" style="display:none;">
               <label class="upload-box">
                 <input type="file" id="slipFileInput" accept="image/*" />
-                <div style="font-weight:600;font-size:0.85rem;">📤 Click to select Payment Slip</div>
+                <div style="font-weight:600;font-size:0.85rem;">📤 Tap to select Payment Slip</div>
                 <div class="muted" style="font-size:0.74rem;margin-top:3px;">JPG / PNG • Auto-compressed privately</div>
               </label>
               <div class="upload-status" id="slipUploadStatus"></div>
               <img id="slipPreviewImg" class="slip-preview" style="display:none;" alt="Slip preview" />
               <div class="field" style="margin-top:10px;">
                 <label for="slipRefInput">Transfer Reference (Optional)</label>
-                <input type="text" class="input" id="slipRefInput" placeholder="e.g., BOC Ref #123456" />
+                <input type="text" class="input" id="slipRefInput" placeholder="e.g., Bank Ref #123456" />
               </div>
               <button type="button" class="btn btn-primary" id="submitSlipBtn" style="width:100%;">Submit Payment Slip for Review</button>
             </div>
@@ -326,13 +280,21 @@
             </div>
           </div>
 
+          <div class="card">
+            <div class="card-title">Project Requirements</div>
+            <p class="muted" id="orderBriefText" style="white-space:pre-wrap;">No additional brief provided.</p>
+          </div>
+        </div>
+
+        <!-- DELIVERY & VAULT PANE -->
+        <div class="col-pane" data-pane="delivery">
           <div class="card" id="rawVaultCard">
             <div class="card-title">
-              <span>📁 Raw Files / Project Assets Vault</span>
-              <span class="muted" style="font-size:0.7rem;">Large files (Drive / Dropbox)</span>
+              <span>📁 Raw Files Vault</span>
+              <span class="muted" style="font-size:0.7rem;">Drive / Dropbox</span>
             </div>
             <p class="muted" style="font-size:0.79rem;margin-bottom:10px;">
-              For large video raw footage (1–2 GB+) or design source packs, share a Google Drive / Dropbox / OneDrive link here instead of chat.
+              Share large video raw footage (1–2 GB+) or design packs via Google Drive / Dropbox / OneDrive.
             </p>
             <div class="vault-box" id="rawAssetsDisplay" style="display:none;">
               <div style="font-size:0.76rem;color:#7DD3FC;font-weight:700;margin-bottom:4px;">Client Assets Link</div>
@@ -346,7 +308,7 @@
               </div>
               <div class="field">
                 <label for="rawAssetsNoteInput">Asset Note (Optional)</label>
-                <input type="text" class="input" id="rawAssetsNoteInput" placeholder="e.g., 2GB 4K footage + brand logos" />
+                <input type="text" class="input" id="rawAssetsNoteInput" placeholder="e.g., 2GB 4K footage + logos" />
               </div>
               <button type="button" class="btn btn-info btn-sm" id="saveRawAssetsBtn" style="width:100%;">Save Assets Link</button>
             </div>
@@ -355,10 +317,10 @@
           <div class="card" id="designerDeliveryCard" style="display:none;">
             <div class="card-title">
               <span>Deliver Final Work</span>
-              <span class="r2-pill">⚡ R2 • 25MB / Drive Link</span>
+              <span class="r2-pill">⚡ R2 • 25MB / Drive</span>
             </div>
             <div class="field">
-              <label>1. Upload Final File to R2 (≤ 25 MB) — or paste Drive link below</label>
+              <label>1. Upload Final File to R2 (≤ 25 MB)</label>
               <label class="upload-box">
                 <input type="file" id="r2FinalInput" />
                 <div style="font-weight:600;font-size:0.84rem;">☁️ Upload Final Deliverable to R2</div>
@@ -368,25 +330,25 @@
               <div class="upload-status" id="r2FinalStatus"></div>
             </div>
             <div class="field">
-              <label for="deliveryFileUrl">Final Deliverable URL (Locked until Client Approval)</label>
-              <input type="url" class="input" id="deliveryFileUrl" placeholder="R2 URL auto-fills here — or paste 1-2GB Drive/Dropbox link" />
+              <label for="deliveryFileUrl">Final Deliverable URL</label>
+              <input type="url" class="input" id="deliveryFileUrl" placeholder="R2 URL auto-fills or paste Drive link" />
             </div>
             <div class="field">
-              <label>2. Optional Preview Image (R2 — visible before approval)</label>
+              <label>2. Optional Preview Image (R2)</label>
               <label class="upload-box" style="padding:10px;">
                 <input type="file" id="r2PreviewInput" accept="image/*" />
-                <div style="font-weight:600;font-size:0.81rem;">🖼 Upload Watermarked Preview Image</div>
+                <div style="font-weight:600;font-size:0.81rem;">🖼 Upload Watermarked Preview</div>
               </label>
               <div class="upload-status" id="r2PreviewStatus"></div>
               <img id="deliveryPreviewThumb" class="slip-preview" style="display:none;max-height:150px;" alt="Preview" />
             </div>
             <div class="field">
               <label for="deliveryPreviewLink">3. Live / Video Preview Link (Optional)</label>
-              <input type="url" class="input" id="deliveryPreviewLink" placeholder="https://www.figma.com/... or https://youtu.be/..." />
+              <input type="url" class="input" id="deliveryPreviewLink" placeholder="https://www.figma.com/..." />
             </div>
             <div class="field">
               <label for="deliveryNote">Delivery Message</label>
-              <textarea class="textarea" id="deliveryNote" placeholder="Summarize what's included in this delivery..."></textarea>
+              <textarea class="textarea" id="deliveryNote" placeholder="Summarize what's included..."></textarea>
             </div>
             <button type="button" class="btn btn-primary" id="submitDeliveryBtn" style="width:100%;">Submit Delivery to Client</button>
           </div>
@@ -401,7 +363,7 @@
             <img id="deliveryImgView" class="slip-preview" style="display:none;" alt="Work preview" />
             <div id="lockedFileBox" class="lock-banner" style="display:none;">
               🔒 <strong>Final File Locked</strong><br/>
-              Inspect the preview above carefully. Click <strong>Approve Delivery</strong> to unlock the final deliverable URL and complete the order.
+              Inspect the preview above carefully. Click <strong>Approve Delivery</strong> to unlock the final deliverable.
             </div>
             <div id="unlockedFileBox" class="unlock-banner" style="display:none;">
               <div style="font-weight:700;margin-bottom:8px;">✅ Final Deliverable Ready</div>
@@ -419,11 +381,6 @@
               </div>
               <div id="revisionLimitMsg" class="lock-banner" style="display:none;">Revision limit reached for this package. Approve delivery or open a Support ticket.</div>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">Project Requirements</div>
-            <p class="muted" id="orderBriefText" style="white-space:pre-wrap;">No additional brief provided.</p>
           </div>
         </div>
       </div>
@@ -459,13 +416,15 @@
     let pendingSlipBase64 = "", uploadedPreviewUrl = "", uploadedFinalName = "";
     let selectedRating = 5;
 
-    let paySettings = {
-      bankName: "Bank of Ceylon (BOC)", branch: "Peradeniya",
-      accountName: "Lakmal Madhushan Kumara", accountNumber: "91493785",
-      wiseEmail: "lakmalvivo@gmail.com", payoneerEmail: "lakmalvivo@gmail.com",
-      accounts: []
-    };
+    let paySettings = null;
     let feeSettings = { clearanceHours: 24, clientFeeRate: 0.06, designerFeeRate: 0.15 };
+
+    // Mobile tab switching (keeps desktop grid untouched)
+    document.querySelectorAll(".m-tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      const target = btn.dataset.pane;
+      document.querySelectorAll(".m-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === target));
+      document.querySelectorAll(".col-pane").forEach(p => p.classList.toggle("m-active", p.dataset.pane === target));
+    }));
 
     function showToast(msg, type = "ok") { const t = $("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => { t.className = "toast"; }, 3600); }
     function showError(title, desc) { $("loadingState").style.display = "none"; $("roomContent").style.display = "none"; $("errorTitle").textContent = title; $("errorDesc").textContent = desc; $("errorState").style.display = "block"; }
@@ -485,11 +444,7 @@
 
     async function logChatViolation(messageText, reason) {
       try {
-        await addDoc(collection(db, "chat_flags"), {
-          orderId, userId: currentUser.uid, userEmail: currentUser.email || "",
-          userName: currentUserData?.name || currentUser.displayName || "User",
-          message: messageText, reason, createdAt: serverTimestamp()
-        });
+        await addDoc(collection(db, "chat_flags"), { orderId, userId: currentUser.uid, userEmail: currentUser.email || "", userName: currentUserData?.name || currentUser.displayName || "User", message: messageText, reason, createdAt: serverTimestamp() });
         const uRef = doc(db, "users", currentUser.uid);
         const uSnap = await getDoc(uRef);
         const newStrikes = Number(uSnap.data()?.strikes || 0) + 1;
@@ -522,34 +477,32 @@
     async function uploadToR2(file, folder = "deliveries") {
       if (file.size > R2_MAX_BYTES) throw new Error(`File too large (${(file.size/1024/1024).toFixed(1)} MB). Max 25 MB on R2.`);
       const fd = new FormData(); fd.append("file", file); fd.append("folder", folder);
-      const res = await fetch(R2_UPLOAD_URL, { method: "POST", body: fd });
+      const res = await fetch(R2_WORKER_URL, { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok || !data.url) throw new Error(data.error || `Upload failed (${res.status})`);
       return data;
     }
 
     function getActiveBank() {
+      if (!paySettings) return null;
       const list = Array.isArray(paySettings.accounts) ? paySettings.accounts : [];
       const active = list.find(a => a.active);
       if (active) return active;
-      return { bankName: paySettings.bankName, branch: paySettings.branch, accountName: paySettings.accountName, accountNumber: paySettings.accountNumber };
+      if (paySettings.accountNumber) return { bankName: paySettings.bankName || "", branch: paySettings.branch || "", accountName: paySettings.accountName || "", accountNumber: paySettings.accountNumber };
+      return null;
     }
 
     function renderBankDetails(method) {
       const box = $("bankDetailsBox");
+      if (!paySettings) { box.innerHTML = `<div class="muted">Loading escrow bank details...</div>`; return; }
       if (method === "WISE_USD") {
-        box.innerHTML = `<div style="font-weight:700;color:var(--accent);margin-bottom:5px;">Wise Transfer (USD Escrow)</div><div>Send exact total to: <strong>${esc(paySettings.wiseEmail)}</strong></div><div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>`;
+        box.innerHTML = `<div style="font-weight:700;color:var(--accent);margin-bottom:5px;">Wise Transfer (USD Escrow)</div><div>Send exact total to: <strong>${esc(paySettings.wiseEmail || "Not configured in Admin")}</strong></div><div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>`;
       } else if (method === "PAYONEER_USD") {
-        box.innerHTML = `<div style="font-weight:700;color:var(--accent);margin-bottom:5px;">Payoneer Transfer (USD Escrow)</div><div>Send exact total to: <strong>${esc(paySettings.payoneerEmail)}</strong></div><div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>`;
+        box.innerHTML = `<div style="font-weight:700;color:var(--accent);margin-bottom:5px;">Payoneer Transfer (USD Escrow)</div><div>Send exact total to: <strong>${esc(paySettings.payoneerEmail || "Not configured in Admin")}</strong></div><div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>`;
       } else {
         const bk = getActiveBank();
-        box.innerHTML = `
-          <div style="font-weight:700;color:var(--accent);margin-bottom:5px;">${esc(bk.bankName)} — Escrow Account</div>
-          <div><strong>Branch:</strong> ${esc(bk.branch)}</div>
-          <div><strong>Account Name:</strong> ${esc(bk.accountName)}</div>
-          <div><strong>Account No:</strong> <span style="font-family:monospace;font-size:0.95rem;">${esc(bk.accountNumber)}</span></div>
-          <div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>
-        `;
+        if (!bk) { box.innerHTML = `<div class="muted">No active bank account configured yet. Please contact Support.</div>`; return; }
+        box.innerHTML = `<div style="font-weight:700;color:var(--accent);margin-bottom:5px;">${esc(bk.bankName)} — Escrow Account</div><div><strong>Branch:</strong> ${esc(bk.branch)}</div><div><strong>Account Name:</strong> ${esc(bk.accountName)}</div><div><strong>Account No:</strong> <span style="font-family:monospace;font-size:0.95rem;">${esc(bk.accountNumber)}</span></div><div class="muted" style="font-size:0.77rem;margin-top:4px;">Reference: <strong>${esc(orderId)}</strong></div>`;
       }
     }
 
@@ -564,7 +517,7 @@
       $("orderRoleBadge").textContent = userRoleInOrder === "admin" ? "Viewing as Admin" : userRoleInOrder === "designer" ? "Viewing as Designer" : "Viewing as Client";
       $("navBackBtn").href = userRoleInOrder === "designer" ? "designer-dashboard.html" : userRoleInOrder === "admin" ? "admin.html" : "client-dashboard.html";
 
-      const badgeMap = { pending_payment: ["Pending Payment", "badge-pending"], payment_review: ["Payment Under Review", "badge-review"], in_progress: ["In Progress", "badge-progress"], delivered: ["Delivered — Awaiting Approval", "badge-delivered"], completed: ["Completed", "badge-completed"], cancelled: ["Cancelled / Refunded", "badge-cancelled"] };
+      const badgeMap = { pending_payment: ["Pending Payment", "badge-pending"], payment_review: ["Payment Under Review", "badge-review"], in_progress: ["In Progress", "badge-progress"], delivered: ["Delivered", "badge-delivered"], completed: ["Completed", "badge-completed"], cancelled: ["Cancelled", "badge-cancelled"] };
       const [lbl, cls] = badgeMap[status] || [status, "badge-pending"];
       $("statusBadge").textContent = lbl; $("statusBadge").className = `badge ${cls}`;
 
@@ -572,11 +525,8 @@
       const cur = stages[status] ?? 0;
       for (let i = 1; i <= 4; i++) { const el = $(`st${i}`); el.classList.remove("active", "done"); if (i < cur) el.classList.add("done"); else if (i === cur) el.classList.add("active"); }
 
-      const maxRev = Number(o.revisions ?? 2);
-      const revUsed = Number(o.revisionsUsed ?? 0);
-      const isUnlimitedRev = maxRev >= 99;
-      const revLeft = isUnlimitedRev ? "Unlimited" : Math.max(0, maxRev - revUsed);
-      $("sumRevisions").textContent = isUnlimitedRev ? "Unlimited" : `${revLeft} / ${maxRev}`;
+      const maxRev = Number(o.revisions ?? 2), revUsed = Number(o.revisionsUsed ?? 0), isUnlimitedRev = maxRev >= 99;
+      $("sumRevisions").textContent = isUnlimitedRev ? "Unlimited" : `${Math.max(0, maxRev - revUsed)} / ${maxRev}`;
 
       const cPct = Math.round(Number(o.clientFeeRate ?? feeSettings.clientFeeRate) * 1000) / 10;
       const dPct = Math.round(Number(o.designerFeeRate ?? feeSettings.designerFeeRate) * 1000) / 10;
@@ -788,7 +738,7 @@
       } catch (err) { showToast(err.message, "err"); } finally { btn.disabled = false; }
     });
 
-    onSnapshot(doc(db, "site_settings", "payment"), s => { if (s.exists()) { paySettings = { ...paySettings, ...s.data() }; if (currentOrder) renderBankDetails(currentOrder.paymentMethod || "BOC_LKR"); } });
+    onSnapshot(doc(db, "site_settings", "payment"), s => { paySettings = s.exists() ? s.data() : {}; if (currentOrder) renderBankDetails(currentOrder.paymentMethod || "BOC_LKR"); });
     onSnapshot(doc(db, "site_settings", "fees"), s => { if (s.exists()) { feeSettings = { ...feeSettings, ...s.data() }; if (currentOrder) renderOrder(currentOrder); } });
     onSnapshot(doc(db, "site_settings", "theme"), s => { if (s.exists() && s.data()?.accentColor) document.documentElement.style.setProperty("--accent", s.data().accentColor); });
 
