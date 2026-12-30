@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About Us — CeyloDesk Corporate (Pvt) Ltd</title>
+  <meta name="description" content="Learn about CeyloDesk Corporate (Pvt) Ltd, our escrow-protected Sri Lankan creative marketplace, and our founding team." />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="apple-touch-icon" href="favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-2: #161F33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(0, 208, 132, 0.35);
+      --accent: #00D084;
+      --accent-hover: #00b372;
+      --accent-soft: rgba(0, 208, 132, 0.12);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --max-w: 1220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(0, 208, 132, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.05), transparent 32%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 18px; width: 100%; }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+
+    .navbar { position: sticky; top: 0; z-index: 60; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.04em; display: inline-flex; align-items: baseline; }
+    .brand .ceylo, .brand .dot { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 6px 4px; }
+    .nav-link:hover { color: var(--text); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; min-height: 42px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background: var(--accent); color: #062117; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--border-strong); color: var(--accent); }
+
+    .hero {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(0, 208, 132, 0.12), rgba(17, 24, 39, 0.96) 58%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    @media (min-width: 768px) { .hero { padding: 40px 42px; } }
+    .corp-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.6rem, 4.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; max-width: 820px; }
+    .hero p { color: #CBD5E1; font-size: 0.98rem; max-width: 760px; margin-top: 14px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+    .section { margin-top: 38px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .section-head h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 0.88rem; }
+
+    /* 4-Image Showcase Grid */
+    .media-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 980px) { .media-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .media-grid-4 { grid-template-columns: 1fr; } }
+
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .showcase-media {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .showcase-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .showcase-body { padding: 15px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .role-chip { display: inline-block; width: fit-content; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .showcase-title { font-size: 1rem; font-weight: 800; }
+    .showcase-sub { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+    .showcase-desc { font-size: 0.84rem; color: var(--muted); }
+
+    .info-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .info-grid-3 { grid-template-columns: 1fr; } }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .info-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--accent); }
+    .info-card p { font-size: 0.88rem; color: #CBD5E1; }
+
+    .disclosure-note {
+      margin-top: 28px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer { margin-top: auto; border-top: 1px solid var(--border); background: rgba(17, 24, 39, 0.7); padding: 22px 18px; color: var(--muted); font-size: 0.84rem; }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="CeyloDesk Home">
+        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
+      </a>
+      <nav class="nav-right">
+        <a href="index.html" class="nav-link">Marketplace</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="support.html" class="nav-link">Support</a>
+        <a href="auth.html" class="btn btn-primary" style="min-height:36px;padding:7px 14px;font-size:0.82rem;">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="corp-tag">CeyloDesk Corporate (Pvt) Ltd • Parent Platform</span>
+      <h1>Sri Lanka’s Escrow-Protected Creative &amp; Digital Services Marketplace</h1>
+      <p>
+        <strong>CeyloDesk</strong> is our primary commercial platform—engineered in Kandy &amp; Peradeniya to connect
+        clients with verified Sri Lankan specialists under structured escrow workflows, transparent fees, and
+        multi-tier delivery rooms. Other ventures (including <strong>Pixel Craft Studio</strong> and <strong>QuadraLK</strong>)
+        operate under the <strong>CeyloDesk Corporate (Pvt) Ltd</strong> umbrella.
+      </p>
+      <div class="hero-actions">
+        <a href="explore.html" class="btn btn-primary">Browse Active Gigs</a>
+        <a href="designer-apply.html" class="btn btn-outline">Apply as a Designer</a>
+        <a href="terms.html" class="btn btn-outline">Escrow &amp; Terms</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Founding Leadership &amp; Marketplace Studios</h2>
+          <p>Four distinct contributor tracks operating inside CeyloDesk</p>
+        </div>
+      </div>
+
+      <!-- 4 Images Showcase Grid (Replace URLs with your Cloudflare R2 / about/ assets) -->
+      <div class="media-grid-4">
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img id="imgFounder" src="https://res.cloudinary.com/z2eznpxz/image/upload/v1798611711/Transform_photo_into_corporate_h__4f513702.jpg" alt="Lakmal Madhushan Kumara — Founder and Pixel Craft Studio" />
+          </div>
+          <div class="showcase-body">
+            <span class="role-chip">Founder &amp; Designer</span>
+            <div class="showcase-title">Lakmal Madhushan</div>
+            <div class="showcase-sub">Pixel Craft Studio</div>
+            <p class="showcase-desc">Platform founder and active marketplace designer delivering branding, UI/UX, web, and promotional media.</p>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img id="imgDhananjaya" src="https://res.cloudinary.com/z2eznpxz/image/upload/v1798611711/Creating_luxury_minimalist_corpo__347ec179.jpg" alt="Dhananjaya — Video Editing and Creative Operations" />
+          </div>
+          <div class="showcase-body">
+            <span class="role-chip">Creator Track</span>
+            <div class="showcase-title">Dhananjaya Madhusanka</div>
+            <div class="showcase-sub">Editing &amp; Media Delivery</div>
+            <p class="showcase-desc">Handles video editing, post-production workflows, and client-ready digital assets inside the marketplace.</p>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img id="imgShane" src="https://res.cloudinary.com/z2eznpxz/image/upload/v1798611712/Transform_photo_into_corporate_h__60caa2a3.jpg" alt="Shane Sansoni — Independent Designer Track" />
+          </div>
+          <div class="showcase-body">
+            <span class="role-chip">Independent Track</span>
+            <div class="showcase-title">Shane Sansoni</div>
+            <div class="showcase-sub">Independent Brand Label</div>
+            <p class="showcase-desc">Operates an independent creative storefront on CeyloDesk with dedicated packages and client orders.</p>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img id="imgPasindu" src="https://res.cloudinary.com/z2eznpxz/image/upload/v1798611711/Person_wearing_sunglasses_and_bl__3263b4ec.jpg" alt="Pasindu Fonseka — Typing and Document Services" />
+          </div>
+          <div class="showcase-body">
+            <span class="role-chip">Specialized Track</span>
+            <div class="showcase-title">Pasindu Fonseka</div>
+            <div class="showcase-sub">Typing &amp; Data Entry</div>
+            <p class="showcase-desc">Focuses strictly on structured typing, formatting, and document preparation—separate from graphic/video/web gigs.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid-3">
+        <div class="info-card">
+          <h3>Corporate Structure</h3>
+          <p><strong>CeyloDesk Corporate (Pvt) Ltd</strong> is the flagship business. Affiliated studios and partner storefronts are clearly separated so clients always know which creator fulfills their order.</p>
+        </div>
+        <div class="info-card">
+          <h3>Escrow &amp; Verification</h3>
+          <p>Orders move through structured stages—briefing, slip verification, R2/vault delivery, revision limits, and client approval—before payout clearance begins.</p>
+        </div>
+        <div class="info-card">
+          <h3>Fair Marketplace Rules</h3>
+          <p>KYC checks, anti-circumvention chat protection, and transparent commission tiers protect both buyers and independent creators.</p>
+        </div>
+      </div>
+
+      <div class="disclosure-note">
+        <strong>Transparency Note:</strong> Founding team members also participate as active sellers on CeyloDesk (for example, Pixel Craft Studio and independent storefronts). All orders, deliverables, and reviews remain logged inside each Order Room.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 <strong>CeyloDesk Corporate (Pvt) Ltd</strong> (ceylodesk.com).</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
