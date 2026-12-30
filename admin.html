@@ -381,13 +381,13 @@
           <div id="bankAccountsList" style="margin-bottom:14px;"></div>
           <form id="addBankForm">
             <div class="form-grid-3">
-              <div class="field"><label>Owner Label</label><input class="input" id="bkOwner" placeholder="Lakmal Savings / Partner A" required /></div>
-              <div class="field"><label>Bank Name</label><input class="input" id="bkName" placeholder="Bank of Ceylon (BOC)" required /></div>
-              <div class="field"><label>Branch</label><input class="input" id="bkBranch" placeholder="Peradeniya" required /></div>
+              <div class="field"><label>Owner Label</label><input class="input" id="bkOwner" placeholder="Savings / Partner Account" required /></div>
+              <div class="field"><label>Bank Name</label><input class="input" id="bkName" placeholder="Bank Name" required /></div>
+              <div class="field"><label>Branch</label><input class="input" id="bkBranch" placeholder="Branch" required /></div>
             </div>
             <div class="form-grid-2">
               <div class="field"><label>Account Name</label><input class="input" id="bkAccName" placeholder="Account Holder Name" required /></div>
-              <div class="field"><label>Account Number</label><input class="input" id="bkAccNo" placeholder="91493785" required /></div>
+              <div class="field"><label>Account Number</label><input class="input" id="bkAccNo" placeholder="Account Number" required /></div>
             </div>
             <button type="submit" class="btn btn-gold">+ Add Account to Rotation</button>
           </form>
@@ -397,8 +397,8 @@
           <div class="card-head"><div class="card-title">🌐 Global Escrow Emails (<code>site_settings/payment</code>)</div></div>
           <form id="paySettingsForm">
             <div class="form-grid-2">
-              <div class="field"><label>Wise Email (USD)</label><input class="input" id="psWise" value="lakmalvivo@gmail.com" /></div>
-              <div class="field"><label>Payoneer Email (USD)</label><input class="input" id="psPayoneer" value="lakmalvivo@gmail.com" /></div>
+              <div class="field"><label>Wise Email (USD)</label><input class="input" id="psWise" placeholder="wise@example.com" /></div>
+              <div class="field"><label>Payoneer Email (USD)</label><input class="input" id="psPayoneer" placeholder="payoneer@example.com" /></div>
             </div>
             <button type="submit" class="btn btn-primary">Save Global Emails</button>
           </form>
@@ -431,7 +431,7 @@
 
     let orders = [], gigs = [], kycs = [], kycHashes = [], payouts = [], promos = [], tickets = [], flags = [], users = [];
     let categories = [], selectedEventGigs = [], bankAccounts = [];
-    let payDoc = { bankName: "Bank of Ceylon (BOC)", branch: "Peradeniya", accountName: "Lakmal Madhushan Kumara", accountNumber: "91493785", wiseEmail: "lakmalvivo@gmail.com", payoneerEmail: "lakmalvivo@gmail.com" };
+    let payDoc = { bankName: "", branch: "", accountName: "", accountNumber: "", wiseEmail: "", payoneerEmail: "" };
     let feeSettings = { clientFeeRate: 0.06, designerFeeRate: 0.15, minPayoutLkr: 1000, clearanceHours: 24, introOrderLimit: 10, introDesignerFeeRate: 0.10 };
     let revChart = null;
 
@@ -594,7 +594,7 @@
 
     function renderBankAccounts() {
       const box = $("bankAccountsList");
-      if (!bankAccounts.length) { box.innerHTML = `<div class="muted">No accounts in rotation yet. Add your savings or partner accounts below.</div>`; return; }
+      if (!bankAccounts.length) { box.innerHTML = `<div class="muted">No accounts configured yet. Add your receiving account below.</div>`; return; }
       box.innerHTML = bankAccounts.map((a, i) => `
         <div class="bank-card ${a.active ? "active-bank" : ""}">
           <div>
@@ -752,8 +752,8 @@
       onSnapshot(doc(db,"site_settings","payment"), s => {
         if (!s.exists()) { renderBankAccounts(); return; } const d=s.data();
         payDoc = { ...payDoc, ...d };
-        bankAccounts = Array.isArray(d.accounts) ? d.accounts : (d.accountNumber ? [{ ownerLabel:"Primary Account", bankName:d.bankName||"Bank", branch:d.branch||"", accountName:d.accountName||"", accountNumber:d.accountNumber, active:true }] : []);
-        $("psWise").value=d.wiseEmail||"lakmalvivo@gmail.com"; $("psPayoneer").value=d.payoneerEmail||"lakmalvivo@gmail.com";
+        bankAccounts = Array.isArray(d.accounts) ? d.accounts : (d.accountNumber ? [{ ownerLabel:"Primary Account", bankName:d.bankName||"", branch:d.branch||"", accountName:d.accountName||"", accountNumber:d.accountNumber, active:true }] : []);
+        $("psWise").value=d.wiseEmail||""; $("psPayoneer").value=d.payoneerEmail||"";
         renderBankAccounts();
       });
       onSnapshot(doc(db,"site_settings","events"), s => {
