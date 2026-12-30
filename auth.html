@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sign In / Join — CeyloDesk</title>
     <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-<link rel="apple-touch-icon" href="favicon.jpg" />
-<meta property="og:image" content="logo.png" />
-    <link rel="icon" type="image/png" href="Favicon.png">
+    <link rel="apple-touch-icon" href="favicon.jpg" />
+    <meta property="og:image" content="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -170,7 +169,7 @@
             border-radius: 11px;
             padding: 12px 14px;
             color: var(--text);
-            font-size: 0.95rem;
+            font-size: 16px;
             font-family: 'Inter', sans-serif;
             outline: none;
             transition: border-color 0.2s;
@@ -284,7 +283,6 @@
         <div id="alertBox" class="alert"></div>
 
         <form id="authForm">
-            <!-- Role Picker (Signup only) -->
             <div id="signupOnlyFields" style="display:none;">
                 <label style="margin-bottom:8px;">I want to join as a:</label>
                 <div class="role-picker">
@@ -334,7 +332,7 @@
         </button>
 
         <p class="terms-note">
-            By continuing, you agree to CeyloDesk's <a href="terms.html">Terms & Anti-Circumvention Policy</a>.
+            By continuing, you agree to CeyloDesk's <a href="terms.html">Terms &amp; Anti-Circumvention Policy</a>.
         </p>
     </div>
 
@@ -343,12 +341,8 @@
         window.selectedRole = 'client';
 
         const params = new URLSearchParams(window.location.search);
-        if (params.get('mode') === 'signup') {
-            window.authMode = 'signup';
-        }
-        if (params.get('role') === 'designer') {
-            window.selectedRole = 'designer';
-        }
+        if (params.get('mode') === 'signup') window.authMode = 'signup';
+        if (params.get('role') === 'designer') window.selectedRole = 'designer';
 
         function syncUI() {
             const isSignup = window.authMode === 'signup';
@@ -435,6 +429,11 @@
         }
 
         async function redirectByRole(uid) {
+            const nextParam = new URLSearchParams(window.location.search).get('next');
+            if (nextParam) {
+                window.location.href = nextParam;
+                return;
+            }
             const snap = await getDoc(doc(db, 'users', uid));
             if (!snap.exists()) {
                 window.location.href = 'client-dashboard.html';
@@ -444,7 +443,7 @@
             if (data.role === 'admin') {
                 window.location.href = 'admin.html';
             } else if (data.role === 'designer') {
-                window.location.href = data.designerStatus === 'approved'
+                window.location.href = data.kycVerified
                     ? 'designer-dashboard.html'
                     : 'designer-apply.html';
             } else {
@@ -452,17 +451,7 @@
             }
         }
 
-        // Handle already signed-in users
-        onAuthStateChanged(auth, async (user) => {
-            if (user && !window._handlingAuth) {
-                try {
-                    await redirectByRole(user.uid);
-                } catch (err) {
-                    console.error(err);
-                }
-            }
-        });
-
+        // Matches hardened firestore.rules exactly
         async function ensureUserDoc(user, preferredRole, fullName) {
             const ref = doc(db, 'users', user.uid);
             const existing = await getDoc(ref);
@@ -472,21 +461,37 @@
                 await setDoc(ref, {
                     uid: user.uid,
                     role: role,
+                    name: name,
                     displayName: name,
                     username: makeUsername(name, user.email),
                     email: user.email,
                     photoURL: user.photoURL || '',
                     country: role === 'designer' ? 'LK' : '',
-                    preferredCurrency: localStorage.getItem('cd_currency') || 'USD',
+                    preferredCurrency: localStorage.getItem('cd_currency') || 'LKR',
+                    kycVerified: false,
+                    designerBadge: '',
+                    customerBadge: '',
                     designerStatus: 'none',
                     strikes: 0,
-                    isBanned: false,
+                    banned: false,
                     ratingAvg: 0,
                     ratingCount: 0,
                     createdAt: serverTimestamp()
                 });
             }
         }
+
+        // Handle already signed-in users & ensure missing Firestore profile doc is created
+        onAuthStateChanged(auth, async (user) => {
+            if (user && !window._handlingAuth) {
+                try {
+                    await ensureUserDoc(user, window.selectedRole, user.displayName);
+                    await redirectByRole(user.uid);
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
 
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -503,9 +508,7 @@
             try {
                 if (window.authMode === 'signup') {
                     const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    if (fullName) {
-                        await updateProfile(cred.user, { displayName: fullName });
-                    }
+                    if (fullName) await updateProfile(cred.user, { displayName: fullName });
                     await ensureUserDoc(cred.user, window.selectedRole, fullName);
                     await redirectByRole(cred.user.uid);
                 } else {
@@ -520,6 +523,7 @@
                 if (code === 'auth/email-already-in-use') msg = 'This email is already registered. Try signing in instead.';
                 else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') msg = 'Invalid email or password.';
                 else if (code === 'auth/weak-password') msg = 'Password must be at least 6 characters.';
+                else if (code === 'permission-denied') msg = 'Profile setup was blocked by Firestore rules. Contact support.';
                 showAlert(msg, 'error');
                 btn.disabled = false;
                 btn.textContent = window.authMode === 'signup' ? 'Create Free Account' : 'Sign In';
@@ -536,7 +540,16 @@
                 await redirectByRole(cred.user.uid);
             } catch (err) {
                 console.error(err);
-                showAlert('Google sign-in was cancelled or blocked. Make sure Google provider is enabled in Firebase.', 'error');
+                const code = err.code || '';
+                if (code === 'permission-denied') {
+                    showAlert('Signed in with Google, but Firestore profile creation was blocked by security rules.', 'error');
+                } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                    showAlert('Google sign-in popup was closed before finishing.', 'error');
+                } else if (code === 'auth/unauthorized-domain') {
+                    showAlert('This domain is not authorized in Firebase Authentication.', 'error');
+                } else {
+                    showAlert(`Google sign-in failed (${code || 'unknown error'}).`, 'error');
+                }
                 window._handlingAuth = false;
             }
         };
