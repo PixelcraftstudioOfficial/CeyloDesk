@@ -3,445 +3,467 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Designer Hub &amp; ERP — CeyloDesk</title>
+  <title>My Profile &amp; Orders — CeyloDesk</title>
+  <meta name="description" content="Manage your CeyloDesk client profile, active orders, order history, and saved gigs." />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="apple-touch-icon" href="favicon.jpg" />
+  <meta property="og:image" content="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
-    :root { --bg:#0B0F19; --surface:#111827; --surface-2:#161f33; --border:rgba(148,163,184,.14); --border-strong:rgba(0,208,132,.35); --accent:#00D084; --accent-hover:#00b372; --accent-soft:rgba(0,208,132,.12); --text:#F8FAFC; --muted:#94A3B8; --gold:#F59E0B; --gold-soft:rgba(245,158,11,.14); --info:#38BDF8; --info-soft:rgba(56,189,248,.14); --danger:#EF4444; --danger-soft:rgba(239,68,68,.14); --radius:14px; --max-w:1260px; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; line-height:1.55; min-height:100vh; display:flex; flex-direction:column; padding-bottom:env(safe-area-inset-bottom); }
-    h1,h2,h3,h4,.brand { font-family:'Plus Jakarta Sans','Inter',sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    .container { max-width:var(--max-w); margin:0 auto; padding:0 16px; width:100%; }
-    @media (min-width:768px) { .container { padding:0 24px; } }
-    .navbar { position:sticky; top:0; z-index:70; background:rgba(11,15,25,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
-    .nav-inner { max-width:var(--max-w); margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    @media (min-width:768px) { .nav-inner { padding:13px 24px; } }
-    .brand { font-size:1.38rem; font-weight:800; letter-spacing:-.04em; display:inline-flex; align-items:center; flex-wrap:wrap; }
-    .brand .ceylo,.brand .dot { color:var(--accent); }
-    .hub-tag { margin-left:8px; font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:3px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); }
-    .nav-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .nav-link { color:var(--muted); font-size:.86rem; font-weight:500; padding:6px 4px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; min-height:42px; border-radius:10px; font-family:inherit; font-weight:700; font-size:.86rem; border:none; cursor:pointer; white-space:nowrap; }
-    .btn-primary { background:var(--accent); color:#062117; }
-    .btn-primary:hover:not(:disabled) { background:var(--accent-hover); }
-    .btn-primary:disabled { opacity:.55; cursor:not-allowed; }
-    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
-    .btn-outline:hover { border-color:var(--border-strong); color:var(--accent); }
-    .btn-danger { background:var(--danger-soft); color:#FCA5A5; border:1px solid rgba(239,68,68,.35); }
-    .btn-sm { padding:7px 11px; min-height:36px; font-size:.78rem; border-radius:8px; }
-    .hero-card { margin-top:20px; background:linear-gradient(135deg,rgba(0,208,132,.12),rgba(17,24,39,.96) 55%); border:1px solid var(--border); border-radius:18px; padding:20px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    @media (min-width:768px) { .hero-card { margin-top:26px; padding:24px 28px; } }
-    .hero-left { display:flex; align-items:center; gap:16px; flex:1; min-width:0; }
-    .avatar-lg { width:64px; height:64px; border-radius:50%; background:var(--accent); color:#062117; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.55rem; font-weight:800; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
-    @media (min-width:768px) { .avatar-lg { width:72px; height:72px; font-size:1.7rem; } }
-    .avatar-lg img { width:100%; height:100%; object-fit:cover; }
-    .hero-left h1 { font-size:clamp(1.18rem,4vw,1.45rem); font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .hero-meta { font-size:.83rem; color:var(--muted); margin-top:4px; display:flex; gap:10px 14px; flex-wrap:wrap; word-break:break-word; }
-    .badge { display:inline-block; font-size:.7rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; white-space:nowrap; }
-    .b-emerald { background:var(--accent-soft); color:var(--accent); border:1px solid var(--border-strong); }
-    .b-gold { background:var(--gold-soft); color:var(--gold); border:1px solid rgba(245,158,11,.35); }
-    .b-danger { background:var(--danger-soft); color:var(--danger); }
-    .kyc-banner { display:none; margin-top:14px; padding:14px 16px; border-radius:12px; background:var(--gold-soft); border:1px solid rgba(245,158,11,.35); color:#FEF3C7; font-size:.87rem; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .kyc-banner.show { display:flex; }
-    .kpi-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:18px; }
-    .kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:15px 16px; }
-    .kpi-label { font-size:.75rem; color:var(--muted); font-weight:600; margin-bottom:5px; }
-    .kpi-val { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.32rem; font-weight:800; line-height:1.2; word-break:break-word; }
-    .kpi-val.emerald { color:var(--accent); } .kpi-val.gold { color:var(--gold); } .kpi-sub { font-size:.73rem; color:var(--muted); margin-top:4px; }
-    .tabs { display:flex; gap:4px; margin-top:22px; border-bottom:1px solid var(--border); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-    .tabs::-webkit-scrollbar { display:none; }
-    .tab-btn { background:none; border:none; border-bottom:2px solid transparent; color:var(--muted); font-family:inherit; font-size:.9rem; font-weight:600; padding:12px 15px; min-height:44px; cursor:pointer; white-space:nowrap; }
-    .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
-    .tab-count { margin-left:6px; font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--surface-2); color:var(--muted); }
-    .tab-panel { display:none; padding:20px 0 56px; } .tab-panel.active { display:block; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:18px; }
-    @media (min-width:768px) { .card { padding:22px 24px; } }
-    .table-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
-    .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    table { width:100%; min-width:560px; border-collapse:collapse; text-align:left; font-size:.86rem; }
-    th,td { padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
-    th { background:var(--surface-2); color:var(--muted); font-size:.74rem; text-transform:uppercase; font-weight:700; white-space:nowrap; }
-    .gig-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .gig-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
-    .gig-card.promoted { border-color:rgba(245,158,11,.6); }
-    .gig-media { position:relative; aspect-ratio:16/10; background:var(--surface-2); overflow:hidden; }
-    .gig-media img { width:100%; height:100%; object-fit:cover; display:block; }
-    .gig-badge-top { position:absolute; top:10px; left:10px; display:flex; gap:6px; flex-wrap:wrap; }
-    .gig-body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-    .gig-actions { margin-top:auto; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:6px; flex-wrap:wrap; }
-    .payout-grid { display:grid; grid-template-columns:1fr 1.35fr; gap:18px; align-items:start; }
-    .balance-big { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.85rem; font-weight:800; color:var(--accent); margin:6px 0; }
-    .countdown { font-size:.76rem; font-weight:700; color:var(--gold); background:var(--gold-soft); padding:3px 8px; border-radius:6px; display:inline-block; }
-    .empty-state { text-align:center; padding:42px 20px; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); color:var(--muted); }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(5,8,15,.82); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; z-index:120; }
-    .modal-backdrop.open { display:flex; }
-    .modal-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:100%; max-width:780px; max-height:92vh; overflow-y:auto; padding:20px; }
-    @media (min-width:768px) { .modal-box { padding:26px; } }
-    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
-    .close-btn { background:none; border:none; color:var(--muted); font-size:1.5rem; cursor:pointer; min-width:36px; min-height:36px; }
-    .form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .row-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:10px; }
-    .pkg-box { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; }
-    .pkg-box h4 { font-size:.92rem; color:var(--accent); margin-bottom:10px; }
-    .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
-    label { font-size:.78rem; font-weight:600; color:#CBD5E1; }
-    input,select,textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:var(--text); font-family:inherit; font-size:16px; outline:none; }
-    @media (min-width:768px) { input,select,textarea { font-size:.88rem; padding:9px 11px; } }
-    .upload-zone { border:1px dashed var(--border-strong); border-radius:12px; padding:14px; background:rgba(0,208,132,.04); margin-bottom:12px; }
-    .upload-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
-    #gCoverPreview { width:128px; height:80px; object-fit:cover; border-radius:8px; border:1px solid var(--border); display:none; }
-    .toast { position:fixed; bottom:20px; left:14px; right:14px; max-width:420px; margin-left:auto; background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text); padding:12px 16px; border-radius:12px; font-size:.85rem; font-weight:600; display:none; z-index:150; }
-    .toast.show { display:block; }
-    footer { margin-top:auto; border-top:1px solid var(--border); background:rgba(17,24,39,.6); padding:20px 16px; color:var(--muted); font-size:.83rem; }
-    .footer-inner { max-width:var(--max-w); margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:1080px){ .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .gig-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .payout-grid{grid-template-columns:1fr;} }
-    @media (max-width:760px){ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .row-3,.form-grid-2,.gig-grid{grid-template-columns:1fr;} .hero-left{align-items:flex-start;} }
-    @media print { .navbar,.tabs,.btn,.kyc-banner,footer,.modal-backdrop{display:none!important;} body{background:#fff;color:#000;} .tab-panel{display:none!important;} #tab-earnings{display:block!important;} }
+    :root {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(0, 208, 132, 0.35);
+      --accent: #00D084;
+      --accent-hover: #00b372;
+      --accent-soft: rgba(0, 208, 132, 0.12);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+      --max-w: 1220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(0, 208, 132, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.05), transparent 32%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 16px; width: 100%; }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+
+    .navbar { position: sticky; top: 0; z-index: 70; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (min-width: 768px) { .nav-inner { padding: 13px 24px; } }
+    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.04em; display: inline-flex; align-items: baseline; }
+    .brand .ceylo, .brand .dot { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); font-size: 0.86rem; font-weight: 500; padding: 6px 4px; }
+    .nav-link:hover { color: var(--text); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; min-height: 42px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+    .btn-primary { background: var(--accent); color: #062117; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--border-strong); color: var(--accent); }
+    .btn-danger { background: var(--danger-soft); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; min-height: 36px; font-size: 0.8rem; border-radius: 8px; }
+
+    .profile-card { margin-top: 20px; background: linear-gradient(135deg, rgba(0, 208, 132, 0.1), rgba(17, 24, 39, 0.96) 55%); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (min-width: 768px) { .profile-card { margin-top: 28px; padding: 26px 28px; } }
+    .profile-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .avatar-lg { width: 68px; height: 68px; border-radius: 50%; background: var(--accent); color: #062117; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 3px solid rgba(0, 208, 132, 0.35); }
+    @media (min-width: 768px) { .avatar-lg { width: 78px; height: 78px; font-size: 1.9rem; } }
+    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-info h1 { font-size: clamp(1.22rem, 4.2vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .buyer-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); display: none; }
+    .buyer-pill.show { display: inline-block; }
+    .verified-pill { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: var(--info-soft); color: var(--info); border: 1px solid rgba(56, 189, 248, 0.35); display: none; }
+    .verified-pill.show { display: inline-block; }
+
+    .profile-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px 12px; word-break: break-word; }
+    .profile-bio { font-size: 0.89rem; color: #CBD5E1; margin-top: 8px; max-width: 640px; }
+    .profile-actions { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 340px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.48rem; font-weight: 800; color: var(--text); line-height: 1.2; word-break: break-word; }
+    .kpi-val.emerald { color: var(--accent); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+    .tabs { display: flex; gap: 4px; margin-top: 22px; border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 12px 15px; min-height: 44px; cursor: pointer; white-space: nowrap; transition: all 0.18s ease; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-count { margin-left: 6px; font-size: 0.74rem; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .tab-btn.active .tab-count { background: var(--accent-soft); color: var(--accent); }
+
+    .tab-panel { display: none; padding: 20px 0 56px; }
+    .tab-panel.active { display: block; }
+
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 580px; border-collapse: collapse; text-align: left; font-size: 0.87rem; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--surface-2); color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .order-id { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--accent); font-size: 0.85rem; }
+    .promo-tag { display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--gold-soft); color: var(--gold); }
+
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .b-pending { background: var(--gold-soft); color: var(--gold); }
+    .b-review { background: var(--info-soft); color: var(--info); }
+    .b-progress { background: rgba(167, 139, 250, 0.16); color: #C4B5FD; }
+    .b-delivered { background: var(--accent-soft); color: var(--accent); }
+    .b-completed { background: rgba(0, 208, 132, 0.2); color: var(--accent); }
+    .b-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+    .gig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .gig-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .gig-cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); display: block; }
+    .gig-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .gig-title { font-size: 0.94rem; font-weight: 700; line-height: 1.35; }
+    .gig-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .settings-card h3 { font-size: 1.04rem; margin-bottom: 6px; }
+    .settings-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+
+    .empty-state { text-align: center; padding: 42px 20px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+    .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1.05rem; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 120; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; padding: 22px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h2 { font-size: 1.18rem; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.45rem; cursor: pointer; min-width: 36px; min-height: 36px; }
+    .close-btn:hover { color: var(--text); }
+
+    .form-group { margin-bottom: 13px; display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.83rem; font-weight: 600; color: #E2E8F0; }
+    input, select, textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-family: inherit; font-size: 16px; outline: none; }
+    @media (min-width: 768px) { input, select, textarea { font-size: 0.9rem; } }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 82px; }
+
+    .toast { position: fixed; bottom: 20px; left: 14px; right: 14px; max-width: 420px; margin-left: auto; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); padding: 12px 16px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; display: none; z-index: 150; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .toast.show { display: block; }
+
+    footer { margin-top: auto; border-top: 1px solid var(--border); background: rgba(17, 24, 39, 0.6); padding: 20px 16px; color: var(--muted); font-size: 0.83rem; }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gig-grid, .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid, .gig-grid, .settings-grid { grid-template-columns: 1fr; } .profile-left { flex-direction: column; align-items: flex-start; } .profile-card { padding: 18px; } }
   </style>
 </head>
 <body>
+
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand"><span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span><span class="hub-tag">Designer ERP</span></a>
+      <a href="index.html" class="brand" aria-label="CeyloDesk Home">
+        <span class="ceylo">ceylo</span><span>desk</span><span class="dot">.</span>
+      </a>
       <nav class="nav-right">
-        <a href="index.html" class="nav-link">Marketplace</a>
+        <a href="index.html" class="nav-link">Browse Gigs</a>
+        <a href="explore.html" class="nav-link">Explore</a>
         <a href="support.html" class="nav-link">Support</a>
-        <button type="button" id="openGigModalBtn" class="btn btn-primary btn-sm">+ Create Gig</button>
-        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Sign Out</button>
+        <button type="button" id="topLogoutBtn" class="btn btn-outline btn-sm">Sign Out</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-card">
-      <div class="hero-left">
-        <div id="dAvatar" class="avatar-lg">D</div>
-        <div>
+    <section class="profile-card">
+      <div class="profile-left">
+        <div id="avatarLg" class="avatar-lg">U</div>
+        <div class="profile-info">
           <h1>
-            <span id="dName">Loading...</span>
-            <span id="kycBadge" class="badge b-gold">Checking KYC...</span>
-            <span id="levelBadge" class="badge b-gold" style="display:none;">★ Level</span>
+            <span id="pName">Loading...</span>
+            <span id="pRole" class="role-pill">Client</span>
+            <span id="pVerified" class="verified-pill">✓ Verified</span>
+            <span id="pBuyerBadge" class="buyer-pill">★ Buyer</span>
           </h1>
-          <div class="hero-meta">
-            <span id="dEmail">...</span>
-            <span id="feeMetaText">15% Platform Commission</span>
-            <span>⚡ 24h Fast Payout</span>
+          <div class="profile-meta">
+            <span id="pEmail">...</span>
+            <span id="pLocation">📍 Location not set</span>
+            <span id="pJoined">Member since ...</span>
           </div>
+          <p id="pBio" class="profile-bio">Add a short bio so designers know your brand style and project goals.</p>
         </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;width:100%;max-width:340px;"><a href="designer-apply.html" class="btn btn-outline" style="flex:1;">KYC Profile</a><button type="button" id="heroCreateGigBtn" class="btn btn-primary" style="flex:1;">+ Create Gig</button></div>
+      <div class="profile-actions">
+        <button type="button" id="editProfileBtn" class="btn btn-outline" style="flex:1;">Edit Profile</button>
+        <a href="index.html" class="btn btn-primary" style="flex:1;">+ New Order</a>
+      </div>
     </section>
-
-    <div id="kycBanner" class="kyc-banner"><div id="kycBannerText">Complete &amp; get approved on private Designer KYC (NIC + Bank Details) to post gigs and unlock payouts.</div><a href="designer-apply.html" class="btn btn-primary btn-sm">Complete KYC →</a></div>
 
     <section class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Active Orders</div><div id="kpiActive" class="kpi-val gold">0</div><div class="kpi-sub">In progress / delivered</div></div>
-      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val">0</div><div id="kpiIntroSub" class="kpi-sub">Boosts gig ranking</div></div>
-      <div class="kpi-card"><div class="kpi-label">Available Balance</div><div id="kpiAvailable" class="kpi-val emerald" style="font-size:1.12rem;">Rs. 0</div><div class="kpi-sub">Ready for payout</div></div>
-      <div class="kpi-card"><div class="kpi-label">In 24h Clearance</div><div id="kpiClearing" class="kpi-val gold" style="font-size:1.12rem;">Rs. 0</div><div class="kpi-sub">24h post-approval</div></div>
-      <div class="kpi-card"><div class="kpi-label">Total Net Earned</div><div id="kpiTotalEarned" class="kpi-val" style="font-size:1.12rem;">Rs. 0</div><div class="kpi-sub">After commission</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Orders</div><div id="kpiTotal" class="kpi-val">0</div><div class="kpi-sub">All-time CeyloDesk orders</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Orders</div><div id="kpiActive" class="kpi-val gold">0</div><div class="kpi-sub">In progress or awaiting review</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed Orders</div><div id="kpiCompleted" class="kpi-val emerald">0</div><div class="kpi-sub">Approved &amp; unlocked deliveries</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Spent</div><div id="kpiSpent" class="kpi-val" style="font-size:1.18rem;">Rs. 0</div><div id="kpiSpentSub" class="kpi-sub">LKR / USD tracked separately</div></div>
     </section>
 
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="orders">Orders <span id="cntOrders" class="tab-count">0</span></button>
-      <button type="button" class="tab-btn" data-tab="gigs">My Gigs <span id="cntGigs" class="tab-count">0</span></button>
-      <button type="button" class="tab-btn" data-tab="earnings">Earnings &amp; Analytics</button>
-      <button type="button" class="tab-btn" data-tab="payouts">Payouts (24h) <span id="cntPayouts" class="tab-count">0</span></button>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="active">Active Orders <span id="cntActive" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="history">Order History <span id="cntHistory" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="saved">Saved Gigs <span id="cntSaved" class="tab-count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="settings">Account Settings</button>
     </div>
 
-    <section id="tab-orders" class="tab-panel active"><div id="ordersContainer"><div class="empty-state">Loading orders...</div></div></section>
-    <section id="tab-gigs" class="tab-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-        <p style="font-size:.88rem;color:var(--muted);">Upload cover images directly to Cloudflare R2. Click <strong>Edit</strong> anytime to update pricing or details.</p>
-        <button type="button" id="tabCreateGigBtn" class="btn btn-primary btn-sm">+ Create New Gig</button>
-      </div>
-      <div id="gigsContainer" class="gig-grid"><div class="empty-state" style="grid-column:1/-1;">Loading gigs...</div></div>
-    </section>
-    <section id="tab-earnings" class="tab-panel">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
-          <div><h2>Monthly Net Earnings</h2><p style="font-size:.84rem;color:var(--muted);">Completed order net earnings after commission.</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="chartCurrency" style="width:auto;padding:7px 12px;"><option value="LKR">LKR</option><option value="USD">USD</option></select><button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print Statement</button></div>
-        </div>
-        <div style="height:290px;position:relative;"><canvas id="earningsChart"></canvas></div>
-      </div>
-    </section>
-    <section id="tab-payouts" class="tab-panel">
-      <div class="payout-grid">
-        <div class="card">
-          <h3>Request Bank Payout</h3>
-          <p style="font-size:.84rem;color:var(--muted);margin-top:4px;">Minimum: <strong>Rs. 1,000</strong>. Sent to your verified Sri Lankan bank account.</p>
-          <div style="margin:18px 0;padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
-            <div style="font-size:.78rem;color:var(--muted);font-weight:600;">Available LKR Balance</div>
-            <div id="payAvailLKR" class="balance-big">Rs. 0</div>
-            <div id="payAvailUSD" style="font-size:.82rem;color:var(--muted);">USD Cleared: $0</div>
+    <section id="tab-active" class="tab-panel active"><div id="activeContainer"><div class="empty-state">Loading active orders...</div></div></section>
+    <section id="tab-history" class="tab-panel"><div id="historyContainer"><div class="empty-state">Loading order history...</div></div></section>
+    <section id="tab-saved" class="tab-panel"><div id="savedContainer" class="gig-grid"><div class="empty-state" style="grid-column:1/-1;">Loading saved gigs...</div></div></section>
+
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Display Currency Preference</h3>
+          <p>Choose your default currency across the homepage and gig pages.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="prefLKR" class="btn btn-outline" style="flex:1;">LKR (Rs.)</button>
+            <button type="button" id="prefUSD" class="btn btn-outline" style="flex:1;">USD ($)</button>
           </div>
-          <form id="payoutForm">
-            <div class="form-group"><label>Amount (LKR) *</label><input type="number" id="payAmount" min="1000" step="50" required /></div>
-            <div class="form-group"><label>Note (Optional)</label><input type="text" id="payNote" placeholder="Bank note" maxlength="100" /></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Request Bank Payout</button>
-          </form>
         </div>
-        <div class="table-card"><div style="padding:18px 20px;border-bottom:1px solid var(--border);"><h3>Payout History</h3><p style="font-size:.82rem;color:var(--muted);">Target SLA: Within 24 hours after approval.</p></div><div id="payoutsContainer">Loading...</div></div>
+        <div class="settings-card">
+          <h3>Security &amp; Password</h3>
+          <p>Send a password reset link to your registered email address.</p>
+          <button type="button" id="resetPassBtn" class="btn btn-outline" style="width:100%;">Send Password Reset Email</button>
+        </div>
+        <div class="settings-card">
+          <h3>Become a Verified Designer</h3>
+          <p>Want to sell your design services on CeyloDesk with 24-hour fast payouts?</p>
+          <a href="designer-apply.html" class="btn btn-primary" style="width:100%;">Apply as a Designer</a>
+        </div>
+        <div class="settings-card">
+          <h3>Session &amp; Support</h3>
+          <p>Need help with an order dispute or payment slip? Visit our Support Center.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="support.html" class="btn btn-outline" style="flex:1;">Open Support</a>
+            <button type="button" id="settingsLogoutBtn" class="btn btn-danger" style="flex:1;">Sign Out</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div id="gigModal" class="modal-backdrop">
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <div class="modal-box">
-      <div class="modal-head"><h2 id="gigModalTitle">Create New Gig</h2><button type="button" id="closeGigModal" class="close-btn">×</button></div>
-      <form id="gigForm">
-        <input type="hidden" id="editingGigId" value="" />
-        <div class="form-grid-2">
-          <div class="form-group"><label>Gig Title *</label><input type="text" id="gTitle" placeholder="I will design a modern minimalist logo" required maxlength="90" /></div>
-          <div class="form-group"><label>Category *</label><select id="gCategory" required><option value="Logo & Branding">Logo &amp; Branding</option></select></div>
+      <div class="modal-head">
+        <h2 id="editModalTitle">Edit Profile</h2>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">×</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="form-group"><label for="fName">Display Name *</label><input type="text" id="fName" required maxlength="60" /></div>
+        <div class="form-group"><label for="fCity">City</label><input type="text" id="fCity" placeholder="e.g., Kandy, Colombo" maxlength="50" /></div>
+        <div class="form-group"><label for="fCountry">Country</label><input type="text" id="fCountry" placeholder="e.g., Sri Lanka, USA" maxlength="50" /></div>
+        <div class="form-group"><label for="fBio">Short Bio / Brand Note</label><textarea id="fBio" placeholder="Tell designers about your business or preferred style..." maxlength="220"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
         </div>
-
-        <div class="upload-zone">
-          <label style="margin-bottom:8px;display:block;color:var(--accent);">Cover Image Upload (Cloudflare R2 — JPG/PNG/WebP)</label>
-          <div class="upload-row">
-            <img id="gCoverPreview" alt="Cover preview" />
-            <div style="flex:1;min-width:200px;">
-              <input type="file" id="gCoverFile" accept="image/*" style="margin-bottom:6px;" />
-              <div id="uploadStatus" style="font-size:.78rem;color:var(--muted);">Or paste an image URL below:</div>
-              <input type="url" id="gCover" placeholder="https://pub-...r2.dev/gigs/..." required style="margin-top:6px;" />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group"><label>Description *</label><textarea id="gDesc" rows="3" required></textarea></div>
-        <div class="row-3">
-          <div class="pkg-box"><h4>Basic</h4><div class="form-group"><label>USD</label><input type="number" id="bUSD" value="15" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="bLKR" value="4500" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="bDays" value="3" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="bRevs" value="2" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="bDesc" value="1 concept + PNG/JPG" required /></div></div>
-          <div class="pkg-box"><h4>Standard</h4><div class="form-group"><label>USD</label><input type="number" id="sUSD" value="30" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="sLKR" value="9000" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="sDays" value="5" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="sRevs" value="4" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="sDesc" value="2 concepts + Source" required /></div></div>
-          <div class="pkg-box"><h4>Premium</h4><div class="form-group"><label>USD</label><input type="number" id="pUSD" value="55" min="1" required /></div><div class="form-group"><label>LKR</label><input type="number" id="pLKR" value="16500" min="100" required /></div><div class="form-group"><label>Days</label><input type="number" id="pDays" value="7" min="1" required /></div><div class="form-group"><label>Revisions</label><input type="number" id="pRevs" value="99" min="1" required /></div><div class="form-group"><label>Details</label><input type="text" id="pDesc" value="Full kit + Priority" required /></div></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap;"><button type="button" id="cancelGigModal" class="btn btn-outline">Cancel</button><button type="submit" id="publishGigBtn" class="btn btn-primary">Publish Gig</button></div>
       </form>
     </div>
   </div>
+
   <div id="toast" class="toast"></div>
-  <footer><div class="footer-inner"><div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com).</div><div style="display:flex;gap:18px;flex-wrap:wrap;"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div></div></footer>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 <strong>CeyloDesk</strong> (ceylodesk.com). All rights reserved.</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">Home</a><a href="explore.html">Explore</a><a href="terms.html">Terms &amp; Policies</a><a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, addDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signOut, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const R2_UPLOAD_URL = "https://ceylodesk-upload.lakmalvivo.workers.dev";
-    const firebaseConfig = { apiKey:"AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain:"ceylodesk.firebaseapp.com", projectId:"ceylodesk", storageBucket:"ceylodesk.firebasestorage.app", messagingSenderId:"668943767347", appId:"1:668943767347:web:63f7f953d9479e5f8d5046", measurementId:"G-3KVGMPNH0W" };
-    const DEFAULT_CATS=['Logo & Branding','Social Media','UI/UX Design','Video Editing','Print & Flyers','Thumbnails','Web Design','Typing & Data Entry','Business Cards'];
-    const MIN_PAYOUT_LKR=1000;
-    const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-
-    let currentUser=null, userProfile={}, designerName='Designer', kycStatus='none', ordersCache=[], payoutsCache=[], gigsCache=[], earningsChart=null, isUploading=false;
-    let feeConfig={ designerFeeRate:0.15, introOrderLimit:10, introDesignerFeeRate:0.10 };
-    function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
-    function escapeHtml(s=""){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-    function isKycApproved(){ return kycStatus==='approved' || Boolean(userProfile.kycVerified); }
-
-    async function uploadToR2(file, folder='gigs'){
-      const fd = new FormData(); fd.append('file', file); fd.append('folder', folder);
-      const res = await fetch(R2_UPLOAD_URL, { method:'POST', body:fd });
-      const data = await res.json();
-      if(!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
-      return data.url;
-    }
-
-    document.getElementById('gCoverFile').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0]; if(!file) return;
-      const status = document.getElementById('uploadStatus'), btn = document.getElementById('publishGigBtn'), prev = document.getElementById('gCoverPreview');
-      isUploading = true; btn.disabled = true; status.style.color = 'var(--gold)'; status.textContent = 'Uploading image to Cloudflare R2...';
-      try {
-        const url = await uploadToR2(file, 'gigs');
-        document.getElementById('gCover').value = url; prev.src = url; prev.style.display = 'block';
-        status.style.color = 'var(--accent)'; status.textContent = '✓ Uploaded to R2 successfully!';
-      } catch(err) { status.style.color = 'var(--danger)'; status.textContent = 'Upload failed: ' + err.message; }
-      finally { isUploading = false; btn.disabled = false; }
-    });
-
-    document.getElementById('gCover').addEventListener('input', (e) => {
-      const prev = document.getElementById('gCoverPreview');
-      if(e.target.value.trim()) { prev.src = e.target.value.trim(); prev.style.display = 'block'; }
-      else prev.style.display = 'none';
-    });
-
-    onSnapshot(doc(db,'site_settings','categories'),snap=>{
-      const list=snap.exists()&&Array.isArray(snap.data().list)&&snap.data().list.length?snap.data().list:DEFAULT_CATS;
-      const sel=document.getElementById('gCategory'); const currVal=sel.value;
-      sel.innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if(currVal && list.includes(currVal)) sel.value=currVal;
-    },()=>{ document.getElementById('gCategory').innerHTML=DEFAULT_CATS.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); });
-
-    onSnapshot(doc(db,'site_settings','fees'),snap=>{
-      if(!snap.exists()) return; const d=snap.data();
-      feeConfig={ designerFeeRate:Number(d.designerFeeRate ?? (Number(d.designerFeePct??15)/100)), introOrderLimit:Number(d.introOrderLimit ?? 10), introDesignerFeeRate:Number(d.introDesignerFeeRate ?? 0.10) };
-      recalc();
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
-      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-      if(btn.dataset.tab==='earnings') renderEarningsChart();
-    }));
-    document.getElementById('logoutBtn').addEventListener('click',async()=>{ await signOut(auth); location.href='index.html'; });
-
-    const gigModal=document.getElementById('gigModal');
-    function openCreateModal(){
-      if(!isKycApproved()){ showToast('KYC verification must be approved before publishing a gig.'); return; }
-      document.getElementById('editingGigId').value='';
-      document.getElementById('gigModalTitle').textContent='Create New Gig';
-      document.getElementById('publishGigBtn').textContent='Publish Gig';
-      document.getElementById('gigForm').reset();
-      document.getElementById('gCoverPreview').style.display='none';
-      document.getElementById('uploadStatus').textContent='Or paste an image URL below:';
-      document.getElementById('uploadStatus').style.color='var(--muted)';
-      gigModal.classList.add('open');
-    }
-    window.openEditGig = (id) => {
-      const g = gigsCache.find(x => x.id === id); if(!g) return;
-      document.getElementById('editingGigId').value = id;
-      document.getElementById('gigModalTitle').textContent = 'Edit Gig';
-      document.getElementById('publishGigBtn').textContent = 'Save Changes';
-      document.getElementById('gTitle').value = g.title || '';
-      document.getElementById('gCategory').value = g.category || DEFAULT_CATS[0];
-      document.getElementById('gCover').value = g.coverImage || g.cover || '';
-      document.getElementById('gDesc').value = g.description || '';
-      const prev = document.getElementById('gCoverPreview');
-      if(g.coverImage || g.cover){ prev.src = g.coverImage || g.cover; prev.style.display = 'block'; }
-      const b=g.packages?.basic||{}, s=g.packages?.standard||{}, p=g.packages?.premium||{};
-      bUSD.value=b.usd??15; bLKR.value=b.lkr??4500; bDays.value=b.days??3; bRevs.value=b.revisions??2; bDesc.value=b.desc||'';
-      sUSD.value=s.usd??30; sLKR.value=s.lkr??9000; sDays.value=s.days??5; sRevs.value=s.revisions??4; sDesc.value=s.desc||'';
-      pUSD.value=p.usd??55; pLKR.value=p.lkr??16500; pDays.value=p.days??7; pRevs.value=p.revisions??99; pDesc.value=p.desc||'';
-      gigModal.classList.add('open');
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqin77Z-JqEwBVyquY_5geRoFA9JgKPDs", authDomain: "ceylodesk.firebaseapp.com", projectId: "ceylodesk",
+      storageBucket: "ceylodesk.firebasestorage.app", messagingSenderId: "668943767347", appId: "1:668943767347:web:63f7f953d9479e5f8d5046", measurementId: "G-3KVGMPNH0W"
     };
-    ['openGigModalBtn','heroCreateGigBtn','tabCreateGigBtn'].forEach(id=>document.getElementById(id).addEventListener('click',openCreateModal));
-    ['closeGigModal','cancelGigModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>gigModal.classList.remove('open')));
 
-    document.getElementById('gigForm').addEventListener('submit',async e=>{
-      e.preventDefault(); if(!currentUser || isUploading) return;
-      const editId = document.getElementById('editingGigId').value;
-      if(!editId && !isKycApproved()){ showToast('KYC approval required to publish a new gig.'); return; }
-      const btn=document.getElementById('publishGigBtn'); btn.disabled=true; btn.textContent=editId?'Saving...':'Publishing...';
-      const payload = {
-        title:document.getElementById('gTitle').value.trim(),
-        category:document.getElementById('gCategory').value,
-        coverImage:document.getElementById('gCover').value.trim(),
-        description:document.getElementById('gDesc').value.trim(),
-        packages:{
-          basic:{usd:Number(bUSD.value),lkr:Number(bLKR.value),days:Number(bDays.value),revisions:Number(bRevs.value),desc:bDesc.value.trim()},
-          standard:{usd:Number(sUSD.value),lkr:Number(sLKR.value),days:Number(sDays.value),revisions:Number(sRevs.value),desc:sDesc.value.trim()},
-          premium:{usd:Number(pUSD.value),lkr:Number(pLKR.value),days:Number(pDays.value),revisions:Number(pRevs.value),desc:pDesc.value.trim()}
-        }
-      };
-      try {
-        if(editId){ await updateDoc(doc(db,'gigs',editId), payload); showToast('Gig updated!'); }
-        else {
-          await addDoc(collection(db,'gigs'), { ...payload, designerId:currentUser.uid, designerName, status:'active', completedOrders:Number(userProfile.completedOrdersCount||0), rating:5.0, reviewCount:0, isPromoted:false, boostPriority:0, createdAt:serverTimestamp() });
-          showToast('Gig published live!');
-        }
-        gigModal.classList.remove('open');
-      } catch { showToast('Failed to save gig.'); } finally { btn.disabled=false; btn.textContent=editId?'Save Changes':'Publish Gig'; }
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    let currentUser = null, userDocData = {}, unsubOrders = null;
+
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
+    function escapeHtml(str = "") { return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active'); document.getElementById(`tab-${target}`).classList.add('active');
+      });
     });
 
-    window.toggleGigStatus=async(id,st)=>{ await updateDoc(doc(db,'gigs',id),{status:st==='active'?'paused':'active'}); showToast('Updated.'); };
-    window.deleteGig=async id=>{ if(confirm('Delete gig?')) await deleteDoc(doc(db,'gigs',id)); };
-
-    function getNet(o){
-      if(o.designerNet!==undefined&&o.designerNet!==null)return Number(o.designerNet);
-      if(o.designerEarning!==undefined&&o.designerEarning!==null)return Number(o.designerEarning);
-      const rate = Number(o.designerFeeRate ?? feeConfig.designerFeeRate);
-      return Math.round(Number(o.basePrice??o.subtotal??o.price??0)*(1-rate));
+    function refreshCurrencyPrefs() {
+      const curr = localStorage.getItem('cd_currency') || 'LKR';
+      document.getElementById('prefLKR').style.borderColor = curr === 'LKR' ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('prefLKR').style.color = curr === 'LKR' ? 'var(--accent)' : 'var(--text)';
+      document.getElementById('prefUSD').style.borderColor = curr === 'USD' ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('prefUSD').style.color = curr === 'USD' ? 'var(--accent)' : 'var(--text)';
     }
-    function formatClear(o){ if((o.status||'').toLowerCase()!=='completed')return'—'; const ms=o.clearanceAt?.toMillis?o.clearanceAt.toMillis():(o.clearanceAt?new Date(o.clearanceAt).getTime():0); if(!ms||ms<=Date.now())return'<span class="badge b-emerald">Cleared</span>'; return `<span class="countdown">⏳ ${Math.ceil((ms-Date.now())/36e5)}h left</span>`; }
+    document.getElementById('prefLKR').addEventListener('click', () => { localStorage.setItem('cd_currency', 'LKR'); refreshCurrencyPrefs(); loadSavedGigs(); showToast('Default currency set to LKR (Rs.)'); });
+    document.getElementById('prefUSD').addEventListener('click', () => { localStorage.setItem('cd_currency', 'USD'); refreshCurrencyPrefs(); loadSavedGigs(); showToast('Default currency set to USD ($)'); });
+    refreshCurrencyPrefs();
 
-    function recalc(){
-      let act=0,comp=0,eL=0,eU=0,cL=0,cU=0,clL=0,clU=0,now=Date.now();
-      ordersCache.forEach(o=>{
-        const st=(o.status||'').toLowerCase(), curr=(o.currency||'LKR').toUpperCase(), net=getNet(o);
-        if(st==='completed'){
-          comp++; if(curr==='USD')eU+=net; else eL+=net;
-          const ms=o.clearanceAt?.toMillis?o.clearanceAt.toMillis():(o.clearanceAt?new Date(o.clearanceAt).getTime():0);
-          if(ms&&ms>now){ if(curr==='USD')cU+=net; else cL+=net; } else { if(curr==='USD')clU+=net; else clL+=net; }
-        } else if(!['cancelled','refunded'].includes(st)) act++;
-      });
-      let resL=0; payoutsCache.forEach(p=>{ if((p.status||'').toLowerCase()!=='rejected') resL+=Number(p.amount||0); });
-      const availL=Math.max(0,clL-resL); window._availL=availL;
-      const inIntro = comp < feeConfig.introOrderLimit;
-      const activeRatePct = Math.round((inIntro ? feeConfig.introDesignerFeeRate : feeConfig.designerFeeRate) * 1000) / 10;
-      document.getElementById('feeMetaText').textContent = `${activeRatePct}% Platform Commission${inIntro ? ` (Intro: first ${feeConfig.introOrderLimit} orders)` : ''}`;
-      document.getElementById('kpiIntroSub').textContent = inIntro ? `Intro rate: ${comp}/${feeConfig.introOrderLimit} orders used` : 'Boosts gig ranking';
+    async function handleLogout() { await signOut(auth); window.location.href = 'index.html'; }
+    document.getElementById('topLogoutBtn').addEventListener('click', handleLogout);
+    document.getElementById('settingsLogoutBtn').addEventListener('click', handleLogout);
 
-      document.getElementById('kpiActive').textContent=act; document.getElementById('kpiCompleted').textContent=comp;
-      document.getElementById('kpiAvailable').textContent=`Rs. ${availL.toLocaleString()}`+(clU?` • $${clU}`:'');
-      document.getElementById('kpiClearing').textContent=`Rs. ${cL.toLocaleString()}`+(cU?` • $${cU}`:'');
-      document.getElementById('kpiTotalEarned').textContent=`Rs. ${eL.toLocaleString()}`+(eU?` • $${eU}`:'');
-      document.getElementById('payAvailLKR').textContent=`Rs. ${availL.toLocaleString()}`;
-      document.getElementById('payAvailUSD').textContent=`USD Cleared: $${clU.toLocaleString()}`;
-      document.getElementById('cntOrders').textContent=ordersCache.length;
-
-      document.getElementById('ordersContainer').innerHTML=!ordersCache.length?'<div class="empty-state"><h3>No orders yet</h3></div>':`<div class="table-card"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Gig</th><th>Net Earning</th><th>Status</th><th>24h Payout</th><th>Action</th></tr></thead><tbody>${ordersCache.map(o=>{
-        const curr=(o.currency||'LKR').toUpperCase(), n=getNet(o);
-        return `<tr><td><strong style="color:var(--accent);">${escapeHtml(o.id)}</strong></td><td>${escapeHtml(o.gigTitle||'Order')}</td><td style="font-weight:700;color:var(--accent);">${curr==='USD'?'$'+n.toLocaleString():'Rs. '+n.toLocaleString()}</td><td><span class="badge ${o.status==='completed'?'b-emerald':'b-gold'}">${escapeHtml(o.status||'pending')}</span></td><td>${formatClear(o)}</td><td><a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Room</a></td></tr>`;
-      }).join('')}</tbody></table></div></div>`;
-      renderEarningsChart();
-    }
-
-    function renderEarningsChart(){
-      const ctx=document.getElementById('earningsChart'); if(!ctx)return;
-      const curr=document.getElementById('chartCurrency').value, months=[], totals={}, now=new Date();
-      for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; months.push({k,l:d.toLocaleDateString('en-US',{month:'short',year:'2-digit'})}); totals[k]=0; }
-      ordersCache.forEach(o=>{ if((o.status||'').toLowerCase()!=='completed'||(o.currency||'LKR').toUpperCase()!==curr)return; const dt=o.createdAt?.toDate?o.createdAt.toDate():new Date(); const k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; if(totals[k]!==undefined)totals[k]+=getNet(o); });
-      if(earningsChart)earningsChart.destroy();
-      earningsChart=new Chart(ctx,{type:'bar',data:{labels:months.map(m=>m.l),datasets:[{label:`Net (${curr})`,data:months.map(m=>totals[m.k]),backgroundColor:'rgba(0,208,132,.72)',borderColor:'#00D084',borderWidth:1,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#CBD5E1'}}},scales:{x:{ticks:{color:'#94A3B8'},grid:{color:'rgba(148,163,184,.08)'}},y:{beginAtZero:true,ticks:{color:'#94A3B8'},grid:{color:'rgba(148,163,184,.08)'}}}}});
-    }
-    document.getElementById('chartCurrency').addEventListener('change',renderEarningsChart);
-
-    document.getElementById('payoutForm').addEventListener('submit',async e=>{
-      e.preventDefault();
-      if(!isKycApproved()){showToast('Verify your KYC before requesting payouts.');return;}
-      const amt=Number(document.getElementById('payAmount').value);
-      if(amt<MIN_PAYOUT_LKR||amt>Number(window._availL||0)){showToast('Check minimum Rs. 1,000 & available balance.');return;}
-      await addDoc(collection(db,'payouts'),{designerId:currentUser.uid,designerName,amount:amt,currency:'LKR',note:document.getElementById('payNote').value.trim(),status:'requested',transferRef:null,createdAt:serverTimestamp()});
-      document.getElementById('payoutForm').reset(); showToast('Payout requested!');
+    document.getElementById('resetPassBtn').addEventListener('click', async () => {
+      if (!currentUser?.email) return;
+      try { await sendPasswordResetEmail(auth, currentUser.email); showToast('Password reset link sent to ' + currentUser.email); }
+      catch (err) { showToast('Could not send reset email: ' + err.message); }
     });
 
-    onAuthStateChanged(auth,async user=>{
-      if(!user){location.href='auth.html?next=designer-dashboard.html';return;}
-      currentUser=user; designerName=user.displayName||user.email?.split('@')[0]||'Designer';
-      document.getElementById('dName').textContent=designerName; document.getElementById('dEmail').textContent=user.email||'';
-      const av=document.getElementById('dAvatar'); if(user.photoURL)av.innerHTML=`<img src="${escapeHtml(user.photoURL)}" />`; else av.textContent=designerName.charAt(0).toUpperCase();
-      try {
-        const uSnap = await getDoc(doc(db,'users',user.uid));
-        userProfile = uSnap.exists() ? uSnap.data() : {};
-        const k=await getDoc(doc(db,'designer_kyc',user.uid)); const b=document.getElementById('kycBadge'), bn=document.getElementById('kycBanner');
-        if(k.exists()){ kycStatus=(k.data().status||'pending').toLowerCase(); }
-        if(isKycApproved()){ b.className='badge b-emerald'; b.textContent='✓ NIC Verified'; bn.classList.remove('show'); }
-        else { b.className='badge b-gold'; b.textContent='KYC '+(kycStatus||'required'); bn.classList.add('show'); }
+    const modal = document.getElementById('editModal');
+    function openModal() {
+      document.getElementById('fName').value = userDocData.name || currentUser?.displayName || '';
+      document.getElementById('fCity').value = userDocData.city || '';
+      document.getElementById('fCountry').value = userDocData.country || '';
+      document.getElementById('fBio').value = userDocData.bio || '';
+      modal.classList.add('open');
+    }
+    function closeModal() { modal.classList.remove('open'); }
+    document.getElementById('editProfileBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-        const lvl = document.getElementById('levelBadge');
-        if(userProfile.designerBadge){ lvl.textContent = `★ ${userProfile.designerBadge}`; lvl.style.display = 'inline-block'; }
-      } catch {}
-      onSnapshot(query(collection(db,'orders'),where('designerId','==',user.uid)),s=>{ ordersCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); recalc(); });
-      onSnapshot(query(collection(db,'gigs'),where('designerId','==',user.uid)),s=>{
-        gigsCache=s.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('cntGigs').textContent=gigsCache.length;
-        document.getElementById('gigsContainer').innerHTML=!gigsCache.length?'<div class="empty-state" style="grid-column:1/-1;"><h3>No gigs yet</h3></div>':gigsCache.map(g=>{
-          const cover=g.coverImage||g.cover||'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
-          const promo=g.isPromoted&&(!g.promotedUntil||(g.promotedUntil.toMillis?g.promotedUntil.toMillis():new Date(g.promotedUntil).getTime())>Date.now());
-          return `<article class="gig-card ${promo?'promoted':''}"><div class="gig-media"><img src="${escapeHtml(cover)}" /><div class="gig-badge-top"><span class="badge ${g.status==='active'?'b-emerald':'b-gold'}">${escapeHtml(g.status||'active')}</span>${promo?'<span class="badge" style="background:#F59E0B;color:#1a1200;">★ Promoted</span>':''}</div></div><div class="gig-body"><div style="font-weight:700;">${escapeHtml(g.title)}</div><div style="font-size:.8rem;color:var(--muted);">${escapeHtml(g.category||'')} • ${Number(g.completedOrders||0)} orders</div><div class="gig-actions"><button type="button" class="btn btn-primary btn-sm" onclick="openEditGig('${escapeHtml(g.id)}')">Edit</button><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-sm">View</a><button type="button" class="btn btn-outline btn-sm" onclick="toggleGigStatus('${escapeHtml(g.id)}','${escapeHtml(g.status||'active')}')">${g.status==='active'?'Pause':'Enable'}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteGig('${escapeHtml(g.id)}')">Del</button></div></div></article>`;
-        }).join('');
+    document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); if (!currentUser) return;
+      const saveBtn = document.getElementById('saveProfileBtn');
+      const name = document.getElementById('fName').value.trim(), city = document.getElementById('fCity').value.trim(), country = document.getElementById('fCountry').value.trim(), bio = document.getElementById('fBio').value.trim();
+      saveBtn.disabled = true; saveBtn.textContent = 'Saving...';
+      try {
+        await setDoc(doc(db, 'users', currentUser.uid), { name, city, country, bio }, { merge: true });
+        await updateProfile(currentUser, { displayName: name });
+        userDocData = { ...userDocData, name, city, country, bio };
+        renderProfile(); closeModal(); showToast('Profile updated successfully!');
+      } catch { showToast('Failed to update profile.'); } finally { saveBtn.disabled = false; saveBtn.textContent = 'Save Changes'; }
+    });
+
+    function renderProfile() {
+      const name = userDocData.name || currentUser?.displayName || currentUser?.email?.split('@')[0] || 'Client';
+      const role = userDocData.role || 'client';
+      document.getElementById('pName').textContent = name;
+      document.getElementById('pRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+      const vPill = document.getElementById('pVerified');
+      vPill.classList.toggle('show', Boolean(userDocData.kycVerified));
+      const bPill = document.getElementById('pBuyerBadge');
+      if (userDocData.customerBadge) { bPill.textContent = `★ ${userDocData.customerBadge}`; bPill.classList.add('show'); }
+      else bPill.classList.remove('show');
+
+      document.getElementById('pEmail').textContent = currentUser?.email || '';
+      const locParts = [userDocData.city, userDocData.country].filter(Boolean);
+      document.getElementById('pLocation').textContent = locParts.length ? `📍 ${locParts.join(', ')}` : '📍 Location not set';
+      const createdTime = currentUser?.metadata?.creationTime ? new Date(currentUser.metadata.creationTime).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '2026';
+      document.getElementById('pJoined').textContent = `Member since ${createdTime}`;
+      document.getElementById('pBio').textContent = userDocData.bio || 'Add a short bio so designers know your brand style and project goals.';
+      const av = document.getElementById('avatarLg');
+      if (currentUser?.photoURL) av.innerHTML = `<img src="${escapeHtml(currentUser.photoURL)}" alt="${escapeHtml(name)}" />`;
+      else av.textContent = name.charAt(0).toUpperCase();
+    }
+
+    function statusBadge(status = '') {
+      const s = status.toLowerCase();
+      if (s === 'completed') return '<span class="badge b-completed">Completed</span>';
+      if (s === 'delivered') return '<span class="badge b-delivered">Delivered</span>';
+      if (s === 'in progress' || s === 'in_progress') return '<span class="badge b-progress">In Progress</span>';
+      if (s === 'payment_review') return '<span class="badge b-review">Payment Review</span>';
+      if (s === 'cancelled' || s === 'refunded') return `<span class="badge b-cancelled">${escapeHtml(s)}</span>`;
+      return '<span class="badge b-pending">Awaiting Slip</span>';
+    }
+
+    function formatOrderTotal(o) {
+      const curr = (o.currency || 'LKR').toUpperCase();
+      const total = Number(o.totalAmount ?? o.clientTotal ?? o.price ?? 0);
+      return curr === 'USD' ? `$${total.toLocaleString()}` : `Rs. ${total.toLocaleString()}`;
+    }
+
+    function buildOrdersTable(list, isHistory = false) {
+      if (!list.length) {
+        return `<div class="empty-state"><h3>${isHistory ? 'No completed orders yet' : 'No active orders right now'}</h3><p style="margin-bottom:14px;">${isHistory ? 'Your finished projects will appear here once you approve delivery.' : 'Explore verified Sri Lankan designers to start your first project.'}</p><a href="index.html" class="btn btn-primary">Browse Gigs</a></div>`;
+      }
+      return `<div class="table-card"><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Service</th><th>Package</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>${list.map((o) => `<tr><td><span class="order-id">${escapeHtml(o.id)}</span></td><td><div style="font-weight:600;color:var(--text);">${escapeHtml(o.gigTitle || 'Design Order')}</div><div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(o.paymentMethod || 'Escrow')}${o.promoCode ? `<span class="promo-tag">PROMO: ${escapeHtml(o.promoCode)}</span>` : ''}</div></td><td style="text-transform:capitalize;">${escapeHtml(o.package || o.tier || 'Standard')}</td><td style="font-weight:700;">${formatOrderTotal(o)}</td><td>${statusBadge(o.status)}</td><td><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="order-room.html?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">Open Room</a>${isHistory && o.gigId ? `<a href="gig.html?id=${encodeURIComponent(o.gigId)}" class="btn btn-outline btn-sm">Re-order</a>` : ''}</div></td></tr>`).join('')}</tbody></table></div></div>`;
+    }
+
+    function listenOrders(uid) {
+      if (unsubOrders) unsubOrders();
+      const q = query(collection(db, 'orders'), where('clientId', '==', uid));
+      unsubOrders = onSnapshot(q, (snap) => {
+        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const active = all.filter((o) => !['completed', 'cancelled', 'refunded'].includes((o.status || '').toLowerCase()));
+        const history = all.filter((o) => ['completed', 'cancelled', 'refunded'].includes((o.status || '').toLowerCase()));
+        let spentLKR = 0, spentUSD = 0;
+        all.forEach((o) => {
+          if (['cancelled', 'refunded'].includes((o.status || '').toLowerCase())) return;
+          const amt = Number(o.totalAmount ?? o.clientTotal ?? o.price ?? 0);
+          if ((o.currency || 'LKR').toUpperCase() === 'USD') spentUSD += amt; else spentLKR += amt;
+        });
+        document.getElementById('kpiTotal').textContent = all.length;
+        document.getElementById('kpiActive').textContent = active.length;
+        document.getElementById('kpiCompleted').textContent = all.filter((o) => (o.status || '').toLowerCase() === 'completed').length;
+        const spentParts = [];
+        if (spentLKR > 0 || spentUSD === 0) spentParts.push(`Rs. ${spentLKR.toLocaleString()}`);
+        if (spentUSD > 0) spentParts.push(`$${spentUSD.toLocaleString()}`);
+        document.getElementById('kpiSpent').textContent = spentParts.join(' • ');
+        document.getElementById('cntActive').textContent = active.length;
+        document.getElementById('cntHistory').textContent = history.length;
+        document.getElementById('activeContainer').innerHTML = buildOrdersTable(active, false);
+        document.getElementById('historyContainer').innerHTML = buildOrdersTable(history, true);
       });
-      onSnapshot(query(collection(db,'payouts'),where('designerId','==',user.uid)),s=>{
-        payoutsCache=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-        document.getElementById('cntPayouts').textContent=payoutsCache.length; recalc();
-        document.getElementById('payoutsContainer').innerHTML=!payoutsCache.length?'<div style="padding:24px;text-align:center;color:var(--muted);">No payouts yet.</div>':`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Status</th><th>Ref</th></tr></thead><tbody>${payoutsCache.map(p=>`<tr><td>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleDateString():'Today'}</td><td style="font-weight:700;">Rs. ${Number(p.amount||0).toLocaleString()}</td><td><span class="badge ${p.status==='paid'?'b-emerald':'b-gold'}">${escapeHtml(p.status)}</span></td><td>${escapeHtml(p.transferRef||'Pending')}</td></tr>`).join('')}</tbody></table></div>`;
-      });
+    }
+
+    window.removeSaved = function(gigId) {
+      const saved = new Set(JSON.parse(localStorage.getItem('cd_saved_gigs') || '[]'));
+      saved.delete(gigId); localStorage.setItem('cd_saved_gigs', JSON.stringify([...saved]));
+      loadSavedGigs(); showToast('Removed from Saved Gigs');
+    };
+
+    async function loadSavedGigs() {
+      const ids = JSON.parse(localStorage.getItem('cd_saved_gigs') || '[]');
+      const container = document.getElementById('savedContainer');
+      document.getElementById('cntSaved').textContent = ids.length;
+      if (!ids.length) { container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No saved gigs yet</h3><p style="margin-bottom:14px;">Tap the ♥ icon on any gig on the homepage to save it for later.</p><a href="index.html" class="btn btn-primary">Explore Gigs</a></div>`; return; }
+      const curr = localStorage.getItem('cd_currency') || 'LKR', cards = [];
+      for (const id of ids) {
+        try {
+          const snap = await getDoc(doc(db, 'gigs', id)); if (!snap.exists()) continue;
+          const g = { id: snap.id, ...snap.data() };
+          const cover = g.coverImage || g.cover || g.image || 'https://placehold.co/640x400/111827/00D084?text=CeyloDesk';
+          const basic = g.packages?.basic || {}, usd = Number(basic.usd ?? g.priceUSD ?? 0), lkr = Number(basic.lkr ?? g.priceLKR ?? (usd ? usd * 300 : 0));
+          const priceStr = curr === 'USD' ? `$${usd.toLocaleString()}` : `Rs. ${lkr.toLocaleString()}`;
+          cards.push(`<article class="gig-card"><a href="gig.html?id=${encodeURIComponent(g.id)}"><img src="${escapeHtml(cover)}" alt="${escapeHtml(g.title || 'Gig')}" class="gig-cover" /></a><div class="gig-body"><div style="font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;">${escapeHtml(g.category || 'Design')}</div><a href="gig.html?id=${encodeURIComponent(g.id)}" class="gig-title">${escapeHtml(g.title || 'Untitled Gig')}</a><div class="gig-footer"><strong style="font-family:'Plus Jakarta Sans',sans-serif;">${priceStr}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="removeSaved('${escapeHtml(g.id)}')">Remove</button><a href="gig.html?id=${encodeURIComponent(g.id)}" class="btn btn-primary btn-sm">View</a></div></div></div></article>`);
+        } catch {}
+      }
+      container.innerHTML = cards.length ? cards.join('') : '<div class="empty-state" style="grid-column:1/-1;">Saved gigs could not be found.</div>';
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = 'auth.html?next=client-dashboard.html'; return; }
+      currentUser = user;
+      try { const uSnap = await getDoc(doc(db, 'users', user.uid)); userDocData = uSnap.exists() ? uSnap.data() : {}; } catch { userDocData = {}; }
+      renderProfile(); listenOrders(user.uid); loadSavedGigs();
     });
   </script>
 </body>
